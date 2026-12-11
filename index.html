@@ -4710,7 +4710,7 @@ const WORDS_NORMAL = [
   { t: "セキュ情になちゃった", k: "せきゅじょうになちゃった" },
   { t: "ゴールデン免許", k: "ごーるでんめんきょ" },
   { t: "猫ふーん・ふんふん", k: "ねこふーん・ふんふん" },
-  { t: "不可能の2文字", k: "ふかのうの2もじ", a: [{ t: "不可能の2文字", k: "ふかのうのふたもじ" }, { t: "不可能の2文字", k: "ふかのうのにもじ" }] },   // 読み方は3通り(どれで打っても正解)
+  { t: "不可能の2文字", k: "ふかのうの2もじ" },
 ];
 const WORDS_HARD = [
   { t: "あなたに分けてあげることはできません", k: "あなたにわけてあげることはできません" },
@@ -4970,6 +4970,7 @@ const CUSTOM_CHUNKS={
   "4かい":["4kai","yonnkai","yonkai"], // 「4回」はよんかいでもOK
   "2しゅるい":["2syurui","2shurui","nisyurui","nishurui"], // 「2種類」はにしゅるいでもOK
   "2げん":["2genn","2gen","nigenn","nigen"], // 「2限」はにげんでもOK
+  "2もじ":["2mozi","2moji","futamozi","futamoji","hutamozi","hutamoji","nimozi","nimoji"], // 「2文字」はふたもじ・にもじでもOK
   "3げん":["3genn","3gen","sangenn","sangen","sanngenn","sanngen"], // 「3限」はさんげんでもOK
   "3ぷん":["3punn","3pun","sanpunn","sanpun","sannpunn","sannpun","3hunn","3hun","sanhunn","sanhun","sannhunn","sannhun","3funn","3fun","sanfunn","sanfun","sannfunn","sannfun"], // 「3分」はさんぷん、ふんでもOK
 };
@@ -5444,7 +5445,7 @@ function setCurrentWord(w){
   $("wordText").textContent=w.t; dkWrap();
   $("wordKana").textContent=w.t===w.k?"\u00a0":w.k;
   wbCands=null;
-  if(w.k2 || (w.a && w.a.length)){   // よみがなが2つある・別解がある: どれで打っても正解(単語帳と、読み方が何通りかある語録)
+  if(diff==="book" && (w.k2 || (w.a && w.a.length))){   // よみがなが2つある・別解がある: どれで打っても正解
     const a=tkSave(); wbCands=[{ k:w.k, t:w.t, st:a }];
     for(const x of [...(w.k2?[{ k:w.k2, t:w.t2||w.t }]:[]), ...(w.a||[]).filter(x=>x.k)]){ setWord(x.k); wbCands.push({ k:x.k, t:x.t, st:tkSave() }); }
     wbCands=wbCands.filter(c=>!wbCands.some(o=>o.k.length>c.k.length && o.k.startsWith(c.k)));   // ほかの答えの頭と同じ答え(365／365日など)は、途中で終わらないように長いほうだけを打つ
