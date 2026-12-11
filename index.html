@@ -4614,6 +4614,7 @@ const WORDS_EASY = [
   { t: "朝草", k: "あさくさ" },
   { t: "セウト", k: "せうと" },
   { t: "前泊サイゼ", k: "ぜんぱくさいぜ" },
+  { t: "いんふぉすろせ", k: "いんふぉすろせ" },
 ];
 const WORDS_NORMAL = [
   { t: "5.5ふぇむとbit", k: "5.5ふぇむとbit" },
@@ -4709,6 +4710,7 @@ const WORDS_NORMAL = [
   { t: "セキュ情になちゃった", k: "せきゅじょうになちゃった" },
   { t: "ゴールデン免許", k: "ごーるでんめんきょ" },
   { t: "猫ふーん・ふんふん", k: "ねこふーん・ふんふん" },
+  { t: "不可能の2文字", k: "ふかのうの2もじ", a: [{ t: "不可能の2文字", k: "ふかのうのふたもじ" }, { t: "不可能の2文字", k: "ふかのうのにもじ" }] },   // 読み方は3通り(どれで打っても正解)
 ];
 const WORDS_HARD = [
   { t: "あなたに分けてあげることはできません", k: "あなたにわけてあげることはできません" },
@@ -5442,7 +5444,7 @@ function setCurrentWord(w){
   $("wordText").textContent=w.t; dkWrap();
   $("wordKana").textContent=w.t===w.k?"\u00a0":w.k;
   wbCands=null;
-  if(diff==="book" && (w.k2 || (w.a && w.a.length))){   // よみがなが2つある・別解がある: どれで打っても正解
+  if(w.k2 || (w.a && w.a.length)){   // よみがなが2つある・別解がある: どれで打っても正解(単語帳と、読み方が何通りかある語録)
     const a=tkSave(); wbCands=[{ k:w.k, t:w.t, st:a }];
     for(const x of [...(w.k2?[{ k:w.k2, t:w.t2||w.t }]:[]), ...(w.a||[]).filter(x=>x.k)]){ setWord(x.k); wbCands.push({ k:x.k, t:x.t, st:tkSave() }); }
     wbCands=wbCands.filter(c=>!wbCands.some(o=>o.k.length>c.k.length && o.k.startsWith(c.k)));   // ほかの答えの頭と同じ答え(365／365日など)は、途中で終わらないように長いほうだけを打つ
@@ -8066,6 +8068,9 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-11", t:"語録", items:[
+    "語録を2語追加しました",
+  ]},
   { d:"2026-12-07", t:"語録", items:[
     "語録を1語追加しました",
   ]},
