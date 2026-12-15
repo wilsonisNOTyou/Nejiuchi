@@ -2631,6 +2631,15 @@ body:has(#screen-garden .modal.open){overflow:hidden}
 @keyframes g-gxr{to{filter:hue-rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){ #screen-garden .gcard.GXR{animation:none} }
 #screen-garden .gsumsec.GXR{position:relative; overflow:hidden}
+/* GUrrrR・GXrrrR(薔薇ガチャ): 巻き舌のように、ぶるぶる震える枠 */
+#screen-garden .gcard.GUrrrR{border-color:#e0203f; background:linear-gradient(135deg,#fff0f2,#ffe0e6 45%,#fff6f0); box-shadow:0 0 30px rgba(224,32,63,.8), 0 0 12px rgba(255,170,90,.8); animation:g-rrr .18s linear infinite}
+#screen-garden .gcard.GUrrrR .gtag{background:linear-gradient(90deg,#e0203f,#ff8a5a,#e0203f)}
+#screen-garden .gcard.GXrrrR{border-color:#8a1028; background:linear-gradient(135deg,#ffe8ee,#f8d0dc 40%,#fff0f4 70%,#ffe0e8); box-shadow:0 0 36px rgba(138,16,40,.9), 0 0 16px rgba(255,90,130,.9); animation:g-rrr .12s linear infinite}
+#screen-garden .gcard.GXrrrR .gtag{background:linear-gradient(90deg,#8a1028,#ff5a8a,#ffb84a,#8a1028)}
+@keyframes g-rrr{0%,100%{translate:0 0}25%{translate:-1px 0}50%{translate:1px 0}75%{translate:0 1px}}
+@media (prefers-reduced-motion:reduce){ #screen-garden .gcard.GUrrrR, #screen-garden .gcard.GXrrrR{animation:none} }
+#screen-garden .gsumsec.GUrrrR, #screen-garden .gsumsec.GXrrrR{position:relative; overflow:hidden}
+#screen-garden .tlist.tpair{grid-template-columns:1fr 1fr}
 /* 薔薇の紋章・薔薇色の名前(チャット・番付) */
 .rrow{border:1px solid transparent; font-weight:800; isolation:isolate}   /* 番付・ランキングの行(薔薇色の名前): 行全体をその薔薇の色に */
 .rrow:not(.rrow-clear) *{color:inherit!important}
@@ -3196,6 +3205,7 @@ html.mobile #screen-garden .book .booklist{max-height:none; overflow:auto}
 html.mobile #screen-garden .bookdetail{overflow:auto; min-height:0; padding:.8rem}
 html.mobile #screen-garden .btab{padding:.3rem .8rem; font-size:.85rem; cursor:pointer}
 html.mobile #screen-garden .tlist{grid-template-columns:1fr}
+html.mobile #screen-garden .tlist.tpair{grid-template-columns:1fr 1fr}
 
 /* 番付: 説明を省いて、ランキングの表を広く */
 html.mobile #screen-garden .rk-desc{display:none}
@@ -3789,6 +3799,8 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
       <button class="btn" id="tab-normal">ノーマル</button>
       <button class="btn" id="tab-hard">ハード</button>
       <button class="btn bara" id="tab-barabara" hidden>バラバラ</button>
+      <button class="btn bara" id="tab-barar3" hidden>バrrrラバrrrラ</button>
+      <button class="btn bara" id="tab-barar5" hidden>ラrrrバラrrrバ</button>
     </div>
     <p class="tab-group-label">タイムアタック(タイム)</p>
     <div class="rank-tabs">
@@ -4871,14 +4883,14 @@ const GAME_SECONDS = 60;
 const SCREWS_PER_PLATE = 8;
 const WORD_SETS = { easy: WORDS_EASY, normal: WORDS_NORMAL, hard: WORDS_HARD };
 const DIFF_LABEL = {
-  easy:"イージー", normal:"ノーマル", hard:"ハード", barabara:"バラバラ",
+  easy:"イージー", normal:"ノーマル", hard:"ハード", barabara:"バラバラ", barar3:"バrrrラバrrrラ", barar5:"ラrrrバラrrrバ",
   "ta-easy":"タイムアタック イージー", "ta-normal":"タイムアタック ノーマル", "ta-hard":"タイムアタック ハード",
   oneshot:"一本勝負"
 };
-const MISS_PENALTY = { easy: 10, normal: 7, hard: 5, barabara: 7 }; // このミス数ごとにネジ-1本
+const MISS_PENALTY = { easy: 10, normal: 7, hard: 5, barabara: 7, barar3: 7, barar5: 7 }; // このミス数ごとにネジ-1本
 const DICT_TABS = ["easy","normal","hard"];            // 辞典に並べる難易度
 /* ランキングのタブ: スコアアタック → タイムアタック → 一本勝負 → ネジの詩 の順 */
-const RANK_TABS = ["easy","normal","hard","barabara","ta-easy","ta-normal","ta-hard","oneshot", ...POEMS.map(POEM_KEY), "toeic-choice","toeic-fill","toeic-rev","toeic-listen", "g-tqw","g-tqf","g-tql", "g-money","g-earn","g-harvest","g-field","g-book","g-dbook","g-rose","g-goal"];
+const RANK_TABS = ["easy","normal","hard","barabara","barar3","barar5","ta-easy","ta-normal","ta-hard","oneshot", ...POEMS.map(POEM_KEY), "toeic-choice","toeic-fill","toeic-rev","toeic-listen", "g-tqw","g-tqf","g-tql", "g-money","g-earn","g-harvest","g-field","g-book","g-dbook","g-rose","g-goal"];
 DIFF_LABEL["toeic-type"]="TOEIC 一本勝負 入力"; DIFF_LABEL["toeic-choice"]="TOEIC 一本勝負 4択"; DIFF_LABEL["toeic-fill"]="TOEIC 一本勝負 穴埋め4択"; DIFF_LABEL["toeic-rev"]="TOEIC 一本勝負 逆4択"; DIFF_LABEL["toeic-listen"]="TOEIC 一本勝負 リスニング";
 const isGardenRank = d => d==="g-money" || d==="g-harvest" || d==="g-book" || d==="g-earn" || d==="g-dbook" || d==="g-rose" || d==="g-goal" || d==="g-field" || d==="g-tqw" || d==="g-tqf" || d==="g-tql";
 const gRankUnit = d => d==="g-tqw"||d==="g-tqf" ? "語" : d==="g-tql" ? "問" : d==="g-field" ? "枚" : (d==="g-money"||d==="g-earn") ? "ネジ" : (d==="g-book"||d==="g-dbook" ? "項目" : d==="g-rose" ? "色" : "個");
@@ -5447,6 +5459,7 @@ function buildTaQueue(d){
 
 function setCurrentWord(w){
   if(gameBara) w=baraWord(w);
+  if(gameRoll) w=rWord(w,gameRoll);   // 巻き舌(逆さまの言葉にも、逆さまにしたあとで付ける)
   currentWord=w;
   setWord(w.k);
   $("wordText").textContent=w.t; dkWrap();
@@ -5583,7 +5596,7 @@ function renderNextWord(){
   if(!isQ(diff)){ el.innerHTML="&nbsp;"; return; }
   if(nextWord){
     el.innerHTML='<span class="lbl">NEXT</span>';
-    el.appendChild(document.createTextNode(nextWord.q||nextWord.t));   // 単語帳の問題は、答えではなく問題を見せる
+    el.appendChild(document.createTextNode(nextWord.q||(gameRoll?rollStr(nextWord.t,gameRoll):nextWord.t)));   // 単語帳の問題は、答えではなく問題を見せる
   }else{
     el.innerHTML='<span class="lbl">NEXT</span>— ラスト1本 —';
   }
@@ -5638,7 +5651,11 @@ function clearWordPanel(){
    言葉はすべてのモードからばらばらに出て、ときどき逆さま(5回に1回)・バラバラの薔薇(5%)・TOEIC の4択(5回に1回)が混ざる。
    ネジの色がばらばら・ネジが勝手に外れる・板が逆さま・正解とミスの音が入れ替わる。記録はバラバラのランキング1つにまとめて載せる */
 const baraOn = () => { try{ return !!Garden.baraOn(); }catch(e){ return false; } };
-let gameBara=false, baraQ=null, baraN=0;
+const rollOn = () => { try{ return Garden.rollN()||0; }catch(e){ return 0; } };   // 巻き舌のローズティー: r をいくつ足すか(0 なし)
+/* バラバラ・巻き舌のランキング: バラバラ / 巻き舌(変異) / 巻き舌でバラバラ(超変異) */
+const RB_BOARDS = { barabara:"バラバラ", barar3:"バrrrラバrrrラ", barar5:"ラrrrバラrrrバ" };
+const rbBoard = (bara,roll) => roll ? (bara ? "barar5" : "barar3") : bara ? "barabara" : "";
+let gameBara=false, gameRoll=0, baraQ=null, baraN=0;
 /* お酒: ほろ酔いのときは、言葉を1文字ずつ包んで波打たせる */
 function dkWrap(){ const el=$("wordText"); if(!el || !document.body.classList.contains("dk-hor")) return; const t=el.textContent; el.innerHTML=[...t].map((c,i)=>`<span class="dkc" style="--i:${i}">${escH(c)}</span>`).join(""); }
 const drunkNowG = () => { try{ return Garden.drunkNow(); }catch(e){ return { any:false }; } };
@@ -5654,6 +5671,15 @@ const baraShuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.random()*
 /* 逆さまの言葉(小さい「ゃ」などは前の字とまとめて逆にする。打てない形になるときは逆にしない) */
 const BARA_SMALL="ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ";
 const baraRevStr = t => { const u=[]; for(const c of Array.from(t)){ if(BARA_SMALL.includes(c) && u.length) u[u.length-1]+=c; else u.push(c); } return u.reverse().join(""); };
+/* 巻き舌: ら行のかな(ひらがな・カタカナ)と英字の r の前に、r を n 個。漢字の中に隠れたら行は、よみがなの側だけに付く */
+function rollStr(t,n){ if(!n || t==null) return t; const R="r".repeat(n); return String(t).replace(/[らりるれろラリルレロrR]/g,c=>R+c); }
+function rWord(w,n){ if(!n || !w) return w; const o=Object.assign({},w,{ t:rollStr(w.t,n), k:rollStr(w.k,n), orig:w.orig||w }); if(w.k2) o.k2=rollStr(w.k2,n); if(w.t2) o.t2=rollStr(w.t2,n); return o; }
+/* 絵に「rrr」を足す(back: 左右を裏返す) */
+function rrrArt(art,back){
+  const a=String(art), i=a.indexOf(">")+1, j=a.lastIndexOf("</svg>"), head=a.slice(0,i), body=a.slice(i,j);
+  return head+(back?`<g transform="translate(32 0) scale(-1 1)">${body}</g>`:body)
+    +`<text x="${back?7.6:24.4}" y="30.4" text-anchor="middle" font-size="7" font-weight="900" font-style="italic" fill="#fff" stroke="#8a1028" stroke-width="1.6" paint-order="stroke" font-family="sans-serif">rrr</text></svg>`;
+}
 function baraRev(w){
   const k=baraRevStr(w.k);
   if(k===w.k || /^[ーー]|[っッ]$/.test(k)) return null;
@@ -5768,8 +5794,9 @@ function xmasPlaySet(on){
 }
 function startGame(d){
   if(window.IS_MOBILE && !(d==="book" && wb4)) return;   // スマホではタイピングできない(単語帳の4択だけ遊べる)
-  if(d==="barabara") d="normal";
+  if(RB_BOARDS[d]) d="normal";
   gameBara = baraOn() && d!=="book" && !mtOn(); baraQ=null; baraN=0;   // 対戦中はバラバラにしない
+  gameRoll = d!=="book" && !mtOn() ? rollOn() : 0;   // 巻き舌(単語帳・対戦はなし)
   diff=d;
   xmasPlaySet(xmasPlayOn(d));   // 12月: クリスマスツリーの苗木が付いたモードは、プレイ画面がクリスマスに
   $("wordPanel").classList.toggle("bara", gameBara); $("wordPanel").classList.remove("quiz");
@@ -5863,11 +5890,11 @@ async function endGame(){
   const ta=isTA(diff);
   const value = ta ? Number(elapsed.toFixed(2)) : score;
   const best=await loadBest(diff);
-  const isNew=!gameBara && isBetterValue(value,best,diff);   // バラバラの間の記録は自己ベストに入れない
+  const isNew=!gameBara && !gameRoll && isBetterValue(value,best,diff);   // バラバラの間の記録は自己ベストに入れない
   if(isNew) await saveBest(diff,value);
   if(isNew && best!=null) wcAnnounce(`ネジ打ちの${DIFF_LABEL[diff]}で自己ベストを出しました(${isTA(diff)?fmtTime(value):value+"本"})`, 5);
   const shownBest = isNew ? value : best;
-  $("resultDiff").textContent=`— ${DIFF_LABEL[diff]}${gameBara?" ・ バラバラ":""} —`;
+  $("resultDiff").textContent=`— ${DIFF_LABEL[diff]}${gameBara||gameRoll?" ・ "+RB_BOARDS[rbBoard(gameBara,gameRoll)]:""} —`;
   $("resultCount").classList.toggle("ta",ta);
   if(ta){
     $("resultCaption").textContent=`${taGoal}本タイム`;
@@ -5897,7 +5924,7 @@ async function endGame(){
    スコアアタック・タイムアタック: イージー×1 / ノーマル×2 / ハード×3
    一本勝負: 1〜10語目は1語1本、11〜20語目は2本、21〜30語目は4本…と10語ごとに倍
    単語帳: 1語1本 / ネジの詩: 1行1本(finishPoem で渡す) */
-const SCREW_MULT={ easy:1, normal:2, hard:3, barabara:2, "ta-easy":1, "ta-normal":2, "ta-hard":3 };
+const SCREW_MULT={ easy:1, normal:2, hard:3, barabara:2, barar3:2, barar5:2, "ta-easy":1, "ta-normal":2, "ta-hard":3 };
 function gardenScrews(d,n){
   n=Math.max(0,n|0);
   if(d==="oneshot"){ let t=0; for(let i=0;i<n;i++) t+=2**Math.floor(i/10); return t; }
@@ -6050,7 +6077,7 @@ document.addEventListener("keydown",e=>{
     if((e.key==="w"||e.key==="W") && diff==="book" && !$("wbWrongBtn").hidden){ wbRetryWrong(); return; }
     if(e.key==="Escape"){ if(diff==="book") openBooks(); else show("title"); }
     if((e.key==="n"||e.key==="N") && !playerName){ e.preventDefault(); $("nameInput").focus(); $("nameInput").select&&$("nameInput").select(); }
-    if((e.key==="r"||e.key==="R") && playerName) openRanking(gameBara?"barabara":diff,playerName);
+    if((e.key==="r"||e.key==="R") && playerName) openRanking(rbBoard(gameBara,gameRoll)||diff,playerName);
     if(e.key==="g"||e.key==="G") openGarden();
     return;
   }
@@ -6257,8 +6284,8 @@ async function rankRedecoAll(){
 }
 setTimeout(rankRedecoAll,4000);
 /* バラバラのランキングに載せる(名前とモードごとに、数字が大きいほうを1件だけ残す) */
-async function submitBara(name,md,val,unit){
-  const ref=db.ref("nejiuchi/scores/barabara");
+async function submitBara(name,md,val,unit,board="barabara"){
+  const ref=db.ref("nejiuchi/scores/"+board);
   const snap=await ref.orderByChild("n").equalTo(name).once("value");
   const mine=[]; snap.forEach(c=>{ const v=c.val(); if((v.md||"")===md) mine.push({ key:c.key, s:v.s, v }); });
   mine.sort((a,b)=>b.s-a.s);
@@ -6267,12 +6294,13 @@ async function submitBara(name,md,val,unit){
   await ref.push(Object.assign({ n:name, s:val, t:Date.now(), o:myId(), md, u:unit }, rankDeco())); rankCache={};
   return {saved:true};
 }
-/* 名前の文字が、ときどき入れ替わって見える(保存されている名前はそのまま) */
+/* ランキングに出す名前: バラバラはときどき入れ替わる・巻き舌は r が付く・超変異は逆さま(保存されている名前はそのまま) */
+const rbName = (d,n) => d==="barar3" ? rollStr(n,3) : d==="barar5" ? baraRevStr(rollStr(n,3)) : d==="barabara" ? baraName(n) : n;
 const baraName = n => { const a=Array.from(n); if(a.length>1 && Math.random()<.5){ const i=Math.random()*(a.length-1)|0; [a[i],a[i+1]]=[a[i+1],a[i]]; } return a.join(""); };
 const baraEsc = v => String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function fetchRanking(d){
-  if(d==="barabara"){
-    const snap=await db.ref("nejiuchi/scores/barabara").orderByChild("s").limitToLast(RANKING_SIZE*5).once("value");
+  if(RB_BOARDS[d]){
+    const snap=await db.ref("nejiuchi/scores/"+d).orderByChild("s").limitToLast(RANKING_SIZE*5).once("value");
     const rows=[]; snap.forEach(c=>{ rows.push(c.val()); });
     rows.sort((a,b)=>(b.s-a.s) || (a.t-b.t));
     const per={};   // 1人(同じ名前)3つまで
@@ -6304,7 +6332,9 @@ let rankCache={};   // ランキングの読み込み結果(タブごと)。記�
 const RANK_CACHE_MS=30000;
 let rankReq=0;
 const baraSeen = () => { try{ return !!Garden.baraSeen(); }catch(e){ return false; } };   // 一度バラバラになったら、ランキングはずっと見られる
-const rankTabsNow = () => RANK_TABS.filter(t=>t!=="barabara" || baraSeen());
+const rollSeen = k => { try{ return !!Garden.rollSeen(k); }catch(e){ return false; } };   // 巻き舌のローズティーを飲んだことがあるか(3 変異 / 5 超変異)
+const rbSeen = t => t==="barabara" ? baraSeen() : t==="barar3" ? rollSeen(3) : t==="barar5" ? rollSeen(5) : true;
+const rankTabsNow = () => RANK_TABS.filter(rbSeen);
 /* ランキングのタブを切りかえたとき: 画面は動かさず、選んだタブの段が見えていなければ、見える位置まで少しだけ動かす */
 function rankKeepView(d){
   const btn=$("tab-"+d), row=btn && (btn.closest(".rank-pair") || btn.closest(".rank-tabs")); if(!row) return;
@@ -6313,8 +6343,8 @@ function rankKeepView(d){
   else if(top>vh*.6) window.scrollBy(0, top-vh*.25);
 }
 async function openRanking(d,highlight){
-  if(d==="barabara" && !baraSeen()) d="normal";
-  $("tab-barabara").hidden=!baraSeen();
+  if(RB_BOARDS[d] && !rbSeen(d)) d="normal";
+  for(const t in RB_BOARDS) $("tab-"+t).hidden=!rbSeen(t);
   rankCur=d;
   const myReq=++rankReq;   // 素早く切り替えたとき、古い読み込み結果を捨てる
   for(const t of RANK_TABS) $("tab-"+t).classList.toggle("active",d===t);
@@ -6345,8 +6375,8 @@ async function openRanking(d,highlight){
       const li=document.createElement("li");
       li.className="rank-row"+(i===0?" top1":"")+(highlight&&r.n===highlight?" me":"");
       let scoreText;
-      if(d==="barabara"){
-        scoreText = `${baraEsc(r.s)}${baraEsc(r.u||"")} <span style="color:var(--steel);font-size:.85em">${baraEsc(r.md||"バラバラ")}</span>`;
+      if(RB_BOARDS[d]){
+        scoreText = `${baraEsc(r.s)}${baraEsc(r.u||"")} <span style="color:var(--steel);font-size:.85em">${baraEsc(r.md||RB_BOARDS[d])}</span>`;
       }else if(isGardenRank(d)){
         scoreText = rankExact(r) + gRankUnit(d);
       }else if(isTimeRanked(d)){
@@ -6358,8 +6388,8 @@ async function openRanking(d,highlight){
         scoreText = d.startsWith("toeic-") ? `${r.s}問`+(r._lv?` <span style="color:var(--steel);font-size:.85em">${tqLvName(r._lv)}</span>`:"")+(r.w?` <span style="color:var(--steel);font-size:.85em">訳まで${r.w}秒</span>`:"") : `${r.s}本`;
       }
       li.innerHTML=`<span class="pos">${i+1}位</span><span class="pname"></span><span class="pscore">${scoreText}</span>`;
-      li.querySelector(".pname").textContent = d==="barabara" ? baraName(r.n) : r.n;
-      if(r.rk||r.rc||r.kc) try{ li.querySelector(".pname").innerHTML=Garden.roseNamePlate(d==="barabara"?baraName(r.n):r.n,r); const rs=Garden.roseRowStyle(r); if(rs){ li.className+=" "+Garden.roseRowCls(r); li.style.cssText=rs; } }catch(e){}   // 薔薇の紋章・薔薇色の名前
+      li.querySelector(".pname").textContent = rbName(d,r.n);
+      if(r.rk||r.rc||r.kc) try{ li.querySelector(".pname").innerHTML=Garden.roseNamePlate(rbName(d,r.n),r); const rs=Garden.roseRowStyle(r); if(rs){ li.className+=" "+Garden.roseRowCls(r); li.style.cssText=rs; } }catch(e){}   // 薔薇の紋章・薔薇色の名前
       // XSS対策でtextContent(バラバラは名前の文字がときどき入れ替わる)
       list.appendChild(li);
     });
@@ -6389,10 +6419,10 @@ async function registerResult(){
     const extra={s:score};
     if(isTA(diff)){ extra.e=Number(elapsed.toFixed(2)); extra.m=miss; }
     else if(diff==="oneshot"){ extra.e=Number(elapsed.toFixed(2)); }
-    const res = gameBara ? await submitBara(name, DIFF_LABEL[diff], isTA(diff)?Number(elapsed.toFixed(2)):score, $("resultUnit").textContent) : await submitScore(name,diff,extra);
+    const rb=rbBoard(gameBara,gameRoll), res = rb ? await submitBara(name, DIFF_LABEL[diff], isTA(diff)?Number(elapsed.toFixed(2)):score, $("resultUnit").textContent, rb) : await submitScore(name,diff,extra);
     if(res.saved){
       $("regStatus").innerHTML=`ランキングを更新しました! <button class="btn" id="regView">ランキングを見る (R)</button>`;
-      $("regView").onclick=()=>openRanking(gameBara?"barabara":diff,name);
+      $("regView").onclick=()=>openRanking(rbBoard(gameBara,gameRoll)||diff,name);
     }else{
       $("regStatus").textContent = isTA(diff)
         ? "ランキングの記録(自己ベスト)より遅かったので、ランキングはそのままです"
@@ -6419,7 +6449,7 @@ function showRegName(){
 
 /* ---------- プレイヤー名(ランキングと番付で共通) ----------
    一度決めた名前は固定。変えるときは、今までのランキングと番付の記録もまとめて新しい名前に移す */
-const SCORE_DIFFS=["easy","normal","hard","barabara","ta-easy","ta-normal","ta-hard","oneshot", ...POEMS.map(p=>POEM_KEY(p)),"toeic-choice-b1","toeic-choice-b2","toeic-choice-b3","toeic-choice-470","toeic-choice-630","toeic-choice-730","toeic-choice-860","toeic-choice-990","toeic-choice-i1","toeic-choice-i2","toeic-fill-b1","toeic-fill-b2","toeic-fill-b3","toeic-fill-470","toeic-fill-630","toeic-fill-730","toeic-fill-860","toeic-fill-990","toeic-fill-i1","toeic-fill-i2","toeic-rev-b1","toeic-rev-b2","toeic-rev-b3","toeic-rev-470","toeic-rev-630","toeic-rev-730","toeic-rev-860","toeic-rev-990","toeic-rev-i1","toeic-rev-i2","toeic-listen-ls"];
+const SCORE_DIFFS=["easy","normal","hard","barabara","barar3","barar5","ta-easy","ta-normal","ta-hard","oneshot", ...POEMS.map(p=>POEM_KEY(p)),"toeic-choice-b1","toeic-choice-b2","toeic-choice-b3","toeic-choice-470","toeic-choice-630","toeic-choice-730","toeic-choice-860","toeic-choice-990","toeic-choice-i1","toeic-choice-i2","toeic-fill-b1","toeic-fill-b2","toeic-fill-b3","toeic-fill-470","toeic-fill-630","toeic-fill-730","toeic-fill-860","toeic-fill-990","toeic-fill-i1","toeic-fill-i2","toeic-rev-b1","toeic-rev-b2","toeic-rev-b3","toeic-rev-470","toeic-rev-630","toeic-rev-730","toeic-rev-860","toeic-rev-990","toeic-rev-i1","toeic-rev-i2","toeic-listen-ls"];
 const myId = () => { try{ return Garden.ownerId(); }catch(e){ return ""; } };
 const nameKey = name => encodeURIComponent(name).replace(/\./g,"%2E");   // 番付の保存場所(庭の rankKey と同じ)
 const nameError = n => !n ? "名前を入れてください" : ([...n].length>10 ? "名前は10文字までです" : "");
@@ -6595,6 +6625,7 @@ function startPoem(p){
     const base=POEMS.find(x=>x.id===poem.id)||poem;
     poem=Object.assign({},base,{ bara:true, lines:baraShuffle(base.lines.slice()) });
   }
+  { const rn=rollOn(); if(rn) poem=Object.assign({},poem,{ roll:rn, lines:poem.lines.map(l=>rWord(l,rn)) }); }   // 巻き舌
   $("screen-poem").classList.toggle("bara",!!poem.bara);
   poemIdx=0; poemMiss=0; poemElapsed=0; gardenKeys=0;
   poemState="countdown";
@@ -6642,7 +6673,7 @@ function poemKey(e){
     if(Date.now()-resultAt<800) return;   // 詠み終えた直後に打ち続けたキーで、名前欄などが動かないように
     if(e.key==="Enter") startPoem(poem);
     if((e.key==="n"||e.key==="N") && !playerName){ e.preventDefault(); $("poemName").focus(); $("poemName").select&&$("poemName").select(); }
-    if((e.key==="r"||e.key==="R") && playerName){ stopPoem(); openRanking(poem.bara?"barabara":POEM_KEY(poem),playerName); }
+    if((e.key==="r"||e.key==="R") && playerName){ stopPoem(); openRanking(rbBoard(poem.bara,poem.roll)||POEM_KEY(poem),playerName); }
     if(e.key==="g"||e.key==="G"){ stopPoem(); openGarden(); }
     return;
   }
@@ -6684,7 +6715,7 @@ async function finishPoem(){
   const key=POEM_KEY(poem);
   const value=Number(poemElapsed.toFixed(2));
   const best=await loadBest(key);
-  const isNew=!poem.bara && isBetterValue(value,best,key);   // バラバラの間の記録は自己最速に入れない
+  const isNew=!poem.bara && !poem.roll && isBetterValue(value,best,key);   // バラバラの間の記録は自己最速に入れない
   if(isNew && best!=null) wcAnnounce(`ネジの詩「${poem.title}」で自己最速を出しました(${fmtTime(value)})`, 5);
   if(isNew) await saveBest(key,value);
   $("poemResTime").textContent=value.toFixed(2);
@@ -6718,10 +6749,10 @@ async function registerPoem(){
   showPoemRegName();
   st.textContent="記しています…";
   try{
-    const res = poem.bara ? await submitBara(name, `ネジの詩「${poem.title}」`, Number(poemElapsed.toFixed(2)), "秒") : await submitScore(name,key,{s:poem.lines.length, e:Number(poemElapsed.toFixed(2)), m:poemMiss});
+    const rb=rbBoard(poem.bara,poem.roll), res = rb ? await submitBara(name, `ネジの詩「${poem.title}」`, Number(poemElapsed.toFixed(2)), "秒", rb) : await submitScore(name,key,{s:poem.lines.length, e:Number(poemElapsed.toFixed(2)), m:poemMiss});
     if(res.saved){
       st.innerHTML=`番付に載りました <button class="w-btn" id="poemRegView">番付を見る (R)</button>`;
-      $("poemRegView").onclick=()=>{ stopPoem(); openRanking(poem.bara?"barabara":key,name); };
+      $("poemRegView").onclick=()=>{ stopPoem(); openRanking(rbBoard(poem.bara,poem.roll)||key,name); };
     }else{
       st.textContent="番付の記録(自己最速)より遅かったので、番付はそのままです";
     }
@@ -10226,11 +10257,18 @@ const ROSE_SEED = { id:"rose", name:"薔薇", icon:"🌹", seedOnly:true, gacha:
 /* 薔の種・薇の種(薔薇ガチャの GHR)。隣(上下左右)どうしに植えて、1分以内に実ると「バラバラの薔薇」になる。
    相方が隣にいないまま実ると、その場で消える。収穫はできない */
 const halfArt = (ch,c) => `<svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="11" ry="12.6" fill="#8a5a33"/><ellipse cx="16" cy="17" rx="9" ry="10.6" fill="#fff0f2"/><text x="16" y="23.4" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" font-family="serif">${ch}</text></svg>`;
+/* 巻き舌の薇: rrr薇(前に r)・薇rrr(後ろに r) */
+const halfArtR = back => `<svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="11" ry="12.6" fill="#8a5a33"/><ellipse cx="16" cy="17" rx="9" ry="10.6" fill="${back?"#ffe0e8":"#fff0f2"}"/>`
+  +`<text x="16" y="${back?18.6:26}" text-anchor="middle" font-size="12" font-weight="700" fill="${back?"#6a0a1e":"#8a1028"}" font-family="serif">薇</text>`
+  +`<text x="16" y="${back?27.4:13.4}" text-anchor="middle" font-size="7.4" font-weight="900" fill="#e0203f" font-family="sans-serif" font-style="italic">rrr</text></svg>`;
 const ROSE_HALF = [
   { id:"rose_hb", name:"薔", art:halfArt("薔","#c8203a") },
   { id:"rose_hr", name:"薇", art:halfArt("薇","#8a1028") },
+  { id:"rose_hr3", name:"rrr薇", art:halfArtR(false) },   // 巻き舌の薇(薔薇ガチャの GUrrrR)
+  { id:"rose_hr5", name:"薇rrr", art:halfArtR(true) },    // 裏返しの巻き舌の薇(GXrrrR)
 ].map(x=>Object.assign(x,{ half:true, gacha:true, icon:"🌱", cost:0, hours:6, price:1e9 }));
 const HALF_PAIR = 60000;   // 1分以内に植えた相方とだけ重なる
+const HALF_R = ["rose_hr","rose_hr3","rose_hr5"];   // 薔の相方になる薇(ふつう・巻き舌・裏返しの巻き舌)
 const HALF_KEEP = 24*HOUR;   // 相方が実るのを待つのは24時間まで
 const newCrop = id => CROP[id] && CROP[id].half ? { id, grown:0, plantAt:Date.now() } : { id, grown:0 };   // 薔・薇は植えた時刻を持つ
 const ROSE_MUT={}, ROSE_SUP={};
@@ -10308,6 +10346,9 @@ for(const r of ROSE_ALL){
   if(ROSE_MUT[r.id]){ ROSE_MUT[r.id].lore=L[1]; ROSE_SUP[r.id].lore=L[2]; }
   r.desc="薔薇の種から咲く";
 }
+{ const b=ROSE_SECRET.find(x=>x.id==="rose_barabara"), m="バrrrラバrrrラの薔rrr薇";
+  ROSE_MUT.rose_barabara={ name:m, lore:rollStr(b.lore,3), art:rrrArt(b.art,false) };
+  ROSE_SUP.rose_barabara={ name:baraRevStr(m), lore:baraRevStr(rollStr(b.lore,3)), art:rrrArt(b.art,true) }; }
 const CROP = Object.fromEntries(CROPS.concat(ROSE_ALL,[ROSE_SEED],ROSE_HALF).map(c=>[c.id,c]));
 /* UR以上の作物と貴重品は、絵文字ではなく描き起こした絵を使う
    (文字だけの場所では c.icon の絵文字を使う) */
@@ -11873,10 +11914,11 @@ function halfRipen(p,when){
   const ns=halfMates(f,KEYS.find(x=>f[x]===p));
   const mate=ns.find(x=>isRipe(f[x]) && f[x].crop.halfAt!=null);
   if(mate){
+    const hr = p.crop.id==="rose_hb" ? f[mate].crop.id : p.crop.id, q = hr==="rose_hr3" ? 3 : hr==="rose_hr5" ? 5 : 0;   // 巻き舌の薇と重なると、変異・超変異
     f[mate].crop=null; f[mate].emptySince=Date.now();
-    p.crop={ id:"rose_barabara", grown:CROP.rose_barabara.hours*HOUR, ripeAt:when, rolled:true };
+    p.crop={ id:"rose_barabara", grown:CROP.rose_barabara.hours*HOUR, ripeAt:when, rolled:true, mut:q>0, sup:q===5 };
     S.baraMade=(S.baraMade||0)+1;
-    try{ toast(`${ico(CROP.rose_barabara)} 薔と薇が重なって、${esc(CROP.rose_barabara.name)}が咲きました!`,"good mut sup",8000,true); }catch(e){}
+    try{ toast(`${q?icoQ(CROP.rose_barabara,q):ico(CROP.rose_barabara)} 薔と${esc(CROP[hr].name)}が重なって、${esc(qName("rose_barabara",q))}が咲きました!`,"good mut sup",8000,true); }catch(e){}
     return;
   }
   if(!ns.length){ halfGone(p); return; }   // 隣に相方がいない: 実った瞬間に消える
@@ -11884,8 +11926,8 @@ function halfRipen(p,when){
 }
 /* 薔・薇の相方: 上下左右にいる反対の字で、1分以内に植えたもの(村人の区画は除く。植えた時刻がない前の版の種は誰とでも) */
 function halfMates(f,k){
-  const p=f[k], want=p.crop.id==="rose_hb"?"rose_hr":"rose_hb", a=p.crop.plantAt;
-  return around(k,"cross").filter(x=>{ const c=f[x].crop; return c && c.id===want && !f[x].vil && (a==null || c.plantAt==null || Math.abs(c.plantAt-a)<=HALF_PAIR); });
+  const p=f[k], want=p.crop.id==="rose_hb"?HALF_R:["rose_hb"], a=p.crop.plantAt;
+  return around(k,"cross").filter(x=>{ const c=f[x].crop; return c && want.includes(c.id) && !f[x].vil && (a==null || c.plantAt==null || Math.abs(c.plantAt-a)<=HALF_PAIR); });
 }
 function halfGone(p){
   const nm=CROP[p.crop.id].name;
@@ -13419,7 +13461,7 @@ function magicFert(k,p,id){
   if(!(S[id]>0)){ nope(k,`${g.name}がありません`); return; }
   if(!p.crop){ nope(k,"作物が植わっていません"); return; }
   const c=CROP[p.crop.id];
-  if(c.treasure || p.crop.tut || !(id==="mfert"?hasSup(c.id):hasMut(c.id))){ nope(k,"この作物には使えません"); return; }
+  if(c.treasure || p.crop.tut || c.id==="rose_barabara" || !(id==="mfert"?hasSup(c.id):hasMut(c.id))){ nope(k,"この作物には使えません"); return; }
   if(p.crop.sup){ nope(k,"もう超変異が実ります"); return; }
   p.crop.plain=false;   // 素朴な肥料のあとに、不思議な肥料をまいたとき
   if(id==="mfert"){ p.crop.mut=true; p.crop.sup=true; p.crop.mutN=3; }
@@ -14088,20 +14130,22 @@ const RARITY={
   GSR:{ label:"GSR", rate:0.27, color:"#e2589b" },
   GHR:{ label:"GHR", rate:0.03, color:"#ff8a3d" },
   GUR:{ label:"GUR", rate:0.005, color:"#2fb8c9" },
+  GUrrrR:{ label:"GUrrrR", rate:0.005, color:"#e0203f" },   // 薔薇ガチャだけ(巻き舌の種)
   GXR:{ label:"GXR", rate:0.0001, color:"#c040ff" },   // 薔薇ガチャ・千両箱ガチャ
+  GXrrrR:{ label:"GXrrrR", rate:0.0001, color:"#8a1028" },   // 薔薇ガチャだけ(巻き舌の種)
   GZR:{ label:"GZR", rate:0.0002, color:"#ff3cac" },   // 千両箱ガチャだけのいちばん上
 };
-const RARITY_ORDER=["N","R","SR","HR","UR","GSR","GHR","GUR","GXR","GZR"];
+const RARITY_ORDER=["N","R","SR","HR","UR","GSR","GHR","GUR","GUrrrR","GXR","GXrrrR","GZR"];
 /* ガチャの台: n 種ガチャ / w わくわくガチャ(値段は10倍。確率は WAKU_RATES。GHR・GUR はわくわくガチャだけの中身) */
 const WAKU_RATES = { N:40.189, R:30, SR:25, HR:3, UR:1.7, GSR:0.1, GHR:0.01, GUR:0.001 };
 const MACHINES={
   n:{ name:"種ガチャ",       mult:1, order:RARITY_ORDER.slice(0,7) },
   w:{ name:"わくわくガチャ", mult:10, order:RARITY_ORDER.slice(0,8) },   // 1回 1,000ネジ
-  r:{ name:"薔薇ガチャ", mult:.1, order:RARITY_ORDER.slice(0,9), coin:true },
+  r:{ name:"薔薇ガチャ", mult:.1, order:RARITY_ORDER.slice(0,11), coin:true },
   y:{ name:"千両箱ガチャ", mult:10000, order:RARITY_ORDER },   // 1回 100万ネジ   // 1回 10コイン(薔薇ガチャコインで引く)
 };
 let gachaM="n";
-const ROSE_RATES = { N:50.4989, R:28.2, SR:17.19, HR:3, UR:1, GSR:0.1, GHR:0.01, GUR:0.001, GXR:0.0001 };   // 貴重品上限+料理2つでも、引き続けるとコインが少しずつ減る   // 薔薇ガチャ
+const ROSE_RATES = { N:50.4989, R:28.2, SR:17.19, HR:3, UR:1, GSR:0.1, GHR:0.01, GUR:0.001, GUrrrR:0.001, GXR:0.0001, GXrrrR:0.0001 };   // 貴重品上限+料理2つでも、引き続けるとコインが少しずつ減る   // 薔薇ガチャ
 const MACHINE_ORDER = ["n","w","r","y"];   // ← → で切り替える順
 const roseGachaOpen = () => roseGot()>=10;   // 薔薇を10色集めると解放(図鑑の色の数。変異・超変異も1色)
 const machineOpen = m => m==="w" ? cookOpen() : m==="r" ? roseGachaOpen() : m==="y" ? yzOpen() : true;
@@ -14910,8 +14954,8 @@ function gachaFlash(r,big){
   if(gachaM==="w") big = ri>=6;   // わくわくガチャの大きな虹の光は GHR・GUR だけ
   if(gachaM==="r") big = ri>=6;   // 薔薇ガチャの大きな光は GHR だけ
   if(gachaM==="y") big = ri>=5;   // 千両箱ガチャ: GSR 以上
-  f.className=""; void f.offsetWidth; f.className="on"+(big?" big":"")+(gachaM==="w"?" waku":gachaM==="r"?" rose":gachaM==="y"?" yz"+(ri>=9?" gzr":""):"");
-  if(gachaM==="y") yzCoinRain(ri>=9 ? 140 : ri>=8 ? 90 : ri>=6 ? 50 : ri>=5 ? 30 : ri>=4 ? 12 : 0);   // 小判の雨
+  f.className=""; void f.offsetWidth; f.className="on"+(big?" big":"")+(gachaM==="w"?" waku":gachaM==="r"?" rose":gachaM==="y"?" yz"+(r==="GZR"?" gzr":""):"");
+  if(gachaM==="y") yzCoinRain(r==="GZR" ? 140 : r==="GXR" ? 90 : ri>=6 ? 50 : ri>=5 ? 30 : ri>=4 ? 12 : 0);   // 小判の雨
   if(gachaM==="r") rosePetalStorm(ri>=6 ? 60 : ri>=5 ? 28 : ri>=4 ? 14 : 0);   // UR は少し・GSR は多め・GHR は嵐
   if(gachaM==="w") wakuConfetti(ri>=6 ? 40 : ri>=5 ? 18 : ri>=4 ? 10 : 0);   // UR は少しだけ、HR は紙ふぶきなし
 }
@@ -15179,6 +15223,16 @@ const RG_GHR = [
       rosePetals(); return `${ico(RKAMA)} 薔薇のかまどを手に入れました! 薔薇の花びらが舞います(貴重品(8)の「薔薇」で色を変えたり、オフにしたりできます)`; } },
 ];
 for(const x of RG_GHR) rgAdd("GHR",{ id:x.id, name:x.name, icon:"✨", art:x.art, give:x.give });
+/* GUrrrR・GXrrrR: 巻き舌の薇の種(薔の種と並べて咲かせると、バラバラの薔薇の変異・超変異) */
+const RG_RRR = [
+  { k:"hr3", r:"GUrrrR", id:"rg:half_hr3", name:"rrr薇の種", art:CROP.rose_hr3.art, lore:"握っていると、舌の奥がむずむずしてくる。耳をすますと、種の中で誰かが巻き舌で名前を呼んでいる。",
+    desc:"ふたつに割れた種の、もう片方。舌を巻いたまま眠っている。薔の種がすぐそばで同じときに目を覚ませば……", n:()=>S.seeds.rose_hr3||0,
+    give:()=>{ S.seeds.rose_hr3=(S.seeds.rose_hr3||0)+1; return `${ico(CROP.rose_hr3)} rrr薇の種を手に入れました。舌を巻く音が聞こえる……`; } },
+  { k:"hr5", r:"GXrrrR", id:"rg:half_hr5", name:"薇rrrの種", art:CROP.rose_hr5.art, lore:"字が裏返しに刻まれている。逆さまに読むと、知らない国の言葉に聞こえる。",
+    desc:"ふたつに割れた種の、もう片方。裏返しのまま、舌を巻いて眠っている。薔の種がすぐそばで同じときに目を覚ませば……", n:()=>S.seeds.rose_hr5||0,
+    give:()=>{ S.seeds.rose_hr5=(S.seeds.rose_hr5||0)+1; return `${ico(CROP.rose_hr5)} 薇rrrの種を手に入れました。る巻を舌……`; } },
+];
+for(const x of RG_RRR) rgAdd(x.r,{ id:x.id, name:x.name, icon:"✨", art:x.art, give:x.give });
 /* 薔薇ガチャの GXR: 集めるほど効く宝物(1つ +1%・100個で +100%。上限のあとは 100,000ネジに替わる) */
 const RG_GUR_MAX=100;
 const rgSvg = (bg,body) => `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="${bg}" opacity=".35"/>${body}</svg>`;
@@ -16049,7 +16103,13 @@ function renderRoseTre(){
       <div class="tnm">${seen?esc(x.name):"？？？"}${seen?`<span class="tn">×${fmtNum(n)}</span>`:""}</div>
       <div class="teff">${seen?esc(x.desc):"薔薇ガチャの GXR から出ます"}</div>
       ${seen?`<div class="teff glore">${esc(x.lore)}</div>`:""}
-      ${seen?`<div class="tsum">いまの効果 <b>+${rgGurPct(x.k)}%</b>${n>=RG_GUR_MAX?"(上限)":""}</div>`:""}</div></div>`; }).join("")+`</div>` : "");
+      ${seen?`<div class="tsum">いまの効果 <b>+${rgGurPct(x.k)}%</b>${n>=RG_GUR_MAX?"(上限)":""}</div>`:""}</div></div>`; }).join("")+`</div>` : "")
+  +`<div class="ghead">GUrrrR ・ GXrrrR<span>${RG_RRR.filter(x=>(S.got[x.id]||0)>0).length} / ${RG_RRR.length}</span></div><div class="tlist tpair">`+RG_RRR.map(x=>{   // 巻き舌の種: いちばん下に横並び
+    const seen=(S.got[x.id]||0)>0, n=x.n();
+    return `<div class="titem ${seen?"":"locked"}"><div class="tic">${seen?`<span class="cart">${x.art}</span>`:"✨"}</div><div class="tbody">
+      <div class="tnm">${seen?esc(x.name):"？？？"}${seen?`<span class="tn">×${fmtNum(n)}</span>`:""}</div>
+      <div class="teff">${seen?esc(x.desc):`薔薇ガチャの ${x.r} から出ます`}</div>
+      ${seen?`<div class="teff glore">${esc(x.lore)}</div>`:""}</div></div>`; }).join("")+`</div>`;
   const pick = b => { const i=[...$("g-treasBody").querySelectorAll(".titem")].indexOf(b.closest(".titem")); if(i>=0) rtCur=i; };   // ボタンを押した項目を選んだことにする
   $("g-treasBody").querySelectorAll("[data-rkd]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); pick(b); rkamAct(+b.dataset.rkd); }));
   $("g-treasBody").querySelectorAll("[data-gxo]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); pick(b); gxToggle(b.dataset.gxo); }));
@@ -16060,7 +16120,7 @@ function renderRoseTre(){
   $("g-treasBody").scrollTop=keepTop;
   const cur=its[rtCur]; if(cur && cur.scrollIntoView && treasScrolled!=="r"+rtCur){ treasScrolled="r"+rtCur; cur.scrollIntoView({block:"nearest"}); }   // 選んでいる項目が見えていなければ、そこまでだけ動かす
 }
-const ROSE_TRE_NOTE="薔薇ガチャの GSR・GHR・GUR・GXR から出る宝物です。花弁には、まだ誰も知らない色の薔薇の咲き方が書かれています(ほかの条件と重なると、別の色になることがあります)。";
+const ROSE_TRE_NOTE="薔薇ガチャの GSR・GHR・GUR・GUrrrR・GXR・GXrrrR から出る宝物です。花弁には、まだ誰も知らない色の薔薇の咲き方が書かれています(ほかの条件と重なると、別の色になることがあります)。";
 function renderTreas(){
   if(!treasTabs().includes(treasTab)) treasTab=0;
   $("g-treasTabs").hidden=treasTabs().length<2;
@@ -16692,10 +16752,14 @@ const ROSE_TEAS = ROSE_ALL.map(r=>{
     l5:`${r.s.name}の花びらを浮かべた紅茶。画面が${r.cn[2]}に染まり、収穫のたびに花火があがる。`,
     art:[teaSvg(r.c1,r.c2), teaSvg(r.m.c1,r.m.c2,{bg:r.m.c1}), teaSvg(r.s.c1,r.s.c2,{bg:r.s.c1,sp:"#fff6c8"})] };
 });
-{ const d=ROSE_TEAS.find(x=>x.id==="rt_barabara"); d.min=10;   // バラバラのローズティーは10分だけ(鉄のフライパンで延びる)
+{ const d=ROSE_TEAS.find(x=>x.id==="rt_barabara");   // 効果の時間は、ふつう・変異 10分、超変異 30分(ほかの料理と同じ)
+  d.one=false; d.n3=rollStr(d.name,3); d.n5=baraRevStr(rollStr(d.name,3));
   d.effTxt='ネジ打ちの世界がばらばらになる';
+  d.effTxtG={ 0:d.effTxt, 3:"タイピングが巻き舌になる", 5:"るなに舌き巻がグンピイタ" };
   d.art=[0,1,2].map(()=>`<svg viewBox="0 0 32 32"><defs><radialGradient id="btg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff6a80"/><stop offset="55%" stop-color="#c8183a"/><stop offset="100%" stop-color="#6a0a1e"/></radialGradient><linearGradient id="btc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#f2e6e8"/></linearGradient></defs><circle cx="16" cy="15" r="15" fill="#ff8aa0" opacity=".28"/><ellipse cx="15.4" cy="27.6" rx="12.6" ry="2.6" fill="#f6eef0" stroke="#c8a0a8" stroke-width=".5"/><ellipse cx="15.4" cy="27.4" rx="8" ry="1.3" fill="none" stroke="#e8c070" stroke-width=".5"/><path d="M23.6 16.4c3.2-.4 4.6 1 4.4 2.8-.2 1.8-2 3-4.8 3.2" stroke="#e8c070" stroke-width="1.7" fill="none"/><path d="M5.6 14.6h9.4l-1 2.2 1.4 1.6-1 2.4 1.2 1.8-.8 4.6c-5.2-.2-9.2-4.2-9.2-9.4z" fill="url(#btc)" stroke="#c8a0a8" stroke-width=".6" transform="translate(-.5 0) rotate(-3 10 20)"/><path d="M15.8 14.6h9.4v3.2c0 5.2-4 9.2-9.2 9.4l.8-4.6-1.2-1.8 1-2.4-1.4-1.6z" fill="url(#btc)" stroke="#c8a0a8" stroke-width=".6" transform="translate(.5 0) rotate(3 21 20)"/><path d="M7.4 20.6c1.4 1 3 1.2 4.4.6M19.6 21.2c1.4.6 3 .4 4.2-.6" stroke="#e8384f" stroke-width=".7" fill="none" stroke-linecap="round"/><ellipse cx="15.4" cy="14.7" rx="9.6" ry="2.3" fill="url(#btg)" stroke="#e8c070" stroke-width=".6"/><path d="M11 14.6c1.4-1.6 4.4-1.8 6-.4 1.2 1 .2 2-1.2 1.6" stroke="#ff9aaa" stroke-width=".6" fill="none" stroke-linecap="round"/><g fill="#e8384f"><path d="M9.6 8.4c1.4-1.6 3.4-1.4 4 0-1.4 1.2-3.2 1.2-4 0z"/><path d="M18.2 5.2c1.6-1 3.4-.2 3.6 1.2-1.6.8-3.2.2-3.6-1.2z" fill="#ff6a80"/><path d="M13.4 3.4c1-1.2 2.6-1 3 0-1 1-2.4 1-3 0z" fill="#c81e3e"/><path d="M21.8 10c1.4-.6 2.8.2 2.8 1.4-1.4.6-2.6 0-2.8-1.4z" fill="#ff8a9a"/><path d="M5.6 11.4c1-1.2 2.6-1.2 3 0-1 .8-2.4.8-3 0z" fill="#a8122e"/></g><path d="M12.6 12c-.4-.8-.2-1.6.4-2.2M16.4 11.6c.2-1 0-1.8-.6-2.4M19.4 12.2c.6-.6.8-1.4.6-2.2" stroke="#ffb0bc" stroke-width=".6" fill="none" stroke-linecap="round"/><path d="M3.4 5.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z M27.6 4l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4z M26.4 13l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="#ffe27a"/></svg>`);
-  d.l0='バラバラの薔薇の花びらを浮かべた、ひびの入ったカップの紅茶。飲むとしばらくのあいだ、ネジ打ちの世界がばらばらになり、あらゆる言葉がでたらめに飛び出してくる。'; }
+  d.l0='バラバラの薔薇の花びらを浮かべた、ひびの入ったカップの紅茶。飲むとしばらくのあいだ、ネジ打ちの世界がばらばらになり、あらゆる言葉がでたらめに飛び出してくる。';
+  d.l3=rollStr(d.l0,3).replace(rollStr("バラバラの薔薇",3),ROSE_MUT.rose_barabara.name); d.l5=baraRevStr(d.l3);
+  d.art=[d.art[0], rrrArt(d.art[0],false), rrrArt(d.art[0],true)]; }
 const gradesOf = d => d.one ? [0] : DISH_GRADES;      // シークレットのローズティーは、ふつうだけ
 /* レシピ: ローズティーのレシピは1つ(お店のレシピの一番下)。持っていれば、収穫したことのある色の薔薇で作れる */
 const ROSE_TEA_COST = 50000;
@@ -17198,7 +17262,7 @@ function workMake(wid,times){
 }
 /* 画面の色の料理は、何色になるかを具体的に書く(変異・超変異でも色は同じ) */
 const M_COLOR = { strawmilk:"ピンク", sherbet:"赤", lemonade:"黄色", melonsoda:"緑", bluetart:"青", grapejuice:"紫", chips:"濃い紫", vanillaice:"クリーム色" };
-const effText = (d,g) => { if(d.effTxt) return d.effTxt;   // 決まった効果の文があるもの(バラバラのローズティー)
+const effText = (d,g) => { if(d.effTxtG && d.effTxtG[g]) return d.effTxtG[g]; if(d.effTxt) return d.effTxt;   // 決まった効果の文があるもの(バラバラのローズティー)
   const e=EFFS[d.eff], t = g===3 && e.m ? e.m : isMutT(g) ? e.s : e.n;   // m: 変異だけ強さが違う効果(食べた瞬間に効くもの)
   return d.eff==="M" && (d.cn||M_COLOR[d.id]) ? t.replace("料理の色", d.cn ? d.cn[g===5?2:g===3?1:0] : M_COLOR[d.id]) : t; };
 function cookStep(id,dir){
@@ -17294,7 +17358,7 @@ function cookMake(id,times){
 }
 function cookEat(id,g){
   const d=DISH[id], st=S.dishes[id]; if(!d||!st||!(st[g]>0)) return;
-  if(id==="rt_barabara") S.baraSeen=true;
+  if(id==="rt_barabara"){ if(g!==3) S.baraSeen=true; if(g===3||g===5) S["rollSeen"+g]=true; }   // ランキングのタブを出す
   if(d.eff==="P8" && !buffList().length){ sfx.nope(); toast("今かかっている料理の効果がないので、延ばせません","warn",3200); return; }
   if(/^Z[1-4]$/.test(d.eff) && !drinkList().length){ sfx.nope(); toast(d.eff==="Z4"?"今はお酒の効果がかかっていません":"お酒の効果がかかっていないので、おつまみは食べられません","warn",3200); return; }
   st[g]--; S.ateCount=(S.ateCount||0)+1; FXS("g:eat",{ c:(d.colors && d.colors[g])||d.accent||d.tint||d.color||"" });
@@ -17374,7 +17438,7 @@ function wcReceive(m){
     for(const x of bs) x.until+=add*60000;
     msg=`かかっている効果が ${fmtMin(add)} 延びました`;
   }else{
-    if(m.d==="rt_barabara") S.baraSeen=true;
+    if(m.d==="rt_barabara"){ if(g!==3) S.baraSeen=true; if(g===3||g===5) S["rollSeen"+g]=true; }
     const old=giftNow(), dm=m.pr?dishMinOf(d,g):wcGiftMin(d,g);
     S.gift={ d:m.d, t:g, until:Date.now()+dm*60000, from:String(m.n||"").slice(0,10) };
     msg=`${effText(d,g)}(${fmtMin(dm)})`+(old?` ・ 前にもらった ${dishName(DISH[old.d],old.t)} と入れ替わりました`:"");
@@ -17835,7 +17899,8 @@ const bestCropPrice = () => CROPS.reduce((m,c)=>c.treasure||!(S.harvestBy[c.id]>
 const screwMul = () => { const x=eff("N"); return (x ? Math.max(1, bestCropPrice())*(x===2?2:1) : 1)*otsuMul("Z1"); };   // 燻製たまご: 酔っている間
 const charmLives = () => ev("V",1,3,0);
 /* バラバラのローズティーが効いているか(ネジ打ちがバラバラになる)・残り時間(ミリ秒) */
-const baraBuff = () => buffList().find(b=>b.d==="rt_barabara");
+const baraBuff = () => buffList().find(b=>b.d==="rt_barabara" && b.t!==3);   // 変異のローズティーは巻き舌だけ(バラバラにはならない)
+const rollN = () => buffList().some(b=>b.d==="rt_barabara" && (b.t===3||b.t===5)) ? 3 : 0;   // 巻き舌: ら行・r の前に打つ r の数
 const baraOn = () => !!baraBuff();
 const baraSeen = () => !!S.baraSeen || baraOn();   // 一度でもバラバラになったか(ランキングを見られる)
 const baraLeft = () => { const b=baraBuff(); return b ? Math.max(0,b.until-Date.now()) : 0; };
@@ -17856,7 +17921,7 @@ function colorPick(box,detail,cur,full){
   h.innerHTML=detail(true);
   cells.forEach((c,i)=>c.classList.toggle("on",i===cur));   // 大きな絵を見ながら選べるよう、スクロールはしない
 }
-const roseCells = () => ROSES.flatMap(r=>[[r.id,0],[r.id,3],[r.id,5]]).concat(ROSE_SECRET.map(r=>[r.id,0]));   // 色ごとに ふつう・変異・超変異。最後にシークレット(咲かせるまで ？)
+const roseCells = () => ROSES.flatMap(r=>[[r.id,0],[r.id,3],[r.id,5]]).concat(ROSE_SECRET.map(r=>[r.id,0]), [["rose_barabara",3],["rose_barabara",5]]);   // バラバラの薔薇の変異・超変異は、いちばん最後   // 色ごとに ふつう・変異・超変異。最後にシークレット(咲かせるまで ？)
 const roseGot = () => roseCells().filter(([id,t])=>roseSeen(id,t)).length;
 let roseCur=0;
 function roseBookDetail(quick){
@@ -17864,7 +17929,7 @@ function roseBookDetail(quick){
   const [id,t]=cells[roseCur], r=CROP[id], n=qCount(id,t), got=roseSeen(id,t);
   const grid=cells.map(([cid,ct],i)=>{ const k=roseSeen(cid,ct);
     return `<span class="rcell${i===roseCur?" on":""}${ct===3?" mut":ct===5?" sup":""}${CROP[cid].secret?" sec":""}" data-rc="${i}">${k?icoQ(CROP[cid],ct):"❔"}</span>`; }).join("");
-  const cond = r.id==="rose_barabara" ? (got ? "ふたつに割れた種が、すぐそばで同じときに目を覚ますと咲くという" : "？？？")
+  const cond = r.id==="rose_barabara" ? (!got ? "？？？" : t===3 ? "薔の種と rrr薇の種が、すぐそばで同じときに目を覚ますと咲くという" : t===5 ? "薔の種と 薇rrrの種が、すぐそばで同じときに目を覚ますと咲くという" : "ふたつに割れた種が、すぐそばで同じときに目を覚ますと咲くという")
     : r.secret ? "特別な育て方をした薔薇の種から、まれに咲きます"
     : t===0 ? (/^u/.test(r.lv) ? "薔薇ガチャの UR から出る種から咲きます" : r.lv==="ls"||r.lv==="lt" ? "TOEIC リスニングでもらえる薔薇の種から咲きます" : `TOEIC 英単語の${ROSE_LVNAME[r.lv]}でもらえる薔薇の種から咲きます`)
     : `${ROSE_LVNAME[r.lv]}の薔薇の種が咲くとき、${t===5?+(pSup(mutK(r.id))*100).toFixed(2):+(pMut(mutK(r.id))*100).toFixed(1)}% の確率で${t===5?"超変異":"変異"}します`;
@@ -19226,7 +19291,7 @@ function debugStart2(){
   save();
 }
 function alive(){ if(kitN("fridge")>0){ fridgeKeep(); save(); } }
-return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, xmasArt:()=>({ tree:btArt("xmas",5,0,200,200,140,226), cake:DISH.xmascake.art[0] }), wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
+return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, xmasArt:()=>({ tree:btArt("xmas",5,0,200,200,140,226), cake:DISH.xmascake.art[0] }), wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, rollN, rollSeen:k=>!!S["rollSeen"+k] || rollN()===k || (k===5 && rollN() && baraOn()), baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
   wcGoalPicks:()=>[
     { name:"不思議な肥料と摩訶不思議な肥料", ic:ico(GUR.mfert), give:()=>{ S.sfert=(S.sfert||0)+1; S.mfert=(S.mfert||0)+1; } },
     { name:GUR.bento.name, ic:ico(GUR.bento), give:()=>{ S.bento=(S.bento||0)+1; } },
@@ -21104,7 +21169,7 @@ function tqStart(lv){
   if(tqFmt==="listen" && !tqSynth){ sndMiss(); return; }
   if(tqFmt==="listen") tqWarm();
   if(!tqCan(lv)){ sndMiss(); return; }
-  tqBara=baraOn(); tqBaseFmt=tqFmt;
+  tqBara=baraOn(); tqRoll=tqBara?rollOn():0; tqBaseFmt=tqFmt;
   tqLv=lv; tqWords=[]; tqI=0; tqPts=0; tqMin=0; tqRoseN=0; tqMiss=0; tqLog=[]; gardenKeys=0; tqOver=false;
   if(tqKind==="set"){ tqWords=tqPick(lv); }
   else{
@@ -21166,9 +21231,10 @@ function tqNext(){
   card.classList.toggle("listen",tqFmt==="listen");
   if(tqFmt==="word"){   // バラバラ: タイピングゲームの言葉を打つ(打ち終えると正解。打ちまちがいはミスに数えるだけ)
     $("tqPos").hidden=true; $("tqOpts").innerHTML=""; $("tqBarW").style.display="none";
-    $("tqWord").textContent=w.t;
-    $("tqMean").className="tq-mean"; $("tqMean").textContent = w.t===w.k ? "" : w.k;
-    setWord(w.k); tqRenderWord();
+    const rw=rWord(w,tqRoll);   // 巻き舌(超変異)
+    $("tqWord").textContent=rw.t;
+    $("tqMean").className="tq-mean"; $("tqMean").textContent = rw.t===rw.k ? "" : rw.k;
+    setWord(rw.k); tqRenderWord();
     $("tqHint").textContent="タイピングの言葉が混ざりました ・ ローマ字で打つ(打ち終えると正解) ・ Esc やめる";
     return;
   }
@@ -21240,7 +21306,8 @@ function tqCandsOf(w){
 /* ローマ字の判定(ネジ打ちと同じしくみ)を、訳の候補ごとに持つ */
 const tkSave = () => ({ chunks, chunkIdx, buf, typedRomaji, nAmbig });
 function tkLoad(t){ chunks=t.chunks; chunkIdx=t.chunkIdx; buf=t.buf; typedRomaji=t.typedRomaji; nAmbig=t.nAmbig; }
-function tkNew(k){ setWord(k); return tkSave(); }
+let tqRoll=0;   // TOEIC: 巻き舌(超変異のローズティー)なら、打つ答えのら行・r の前に r
+function tkNew(k){ setWord(tqRoll?rollStr(k,tqRoll):k); return tkSave(); }
 /* 「じゅうらい」と「じゅうらいの」のように、短い訳を打ち終えても長い訳の途中なら、少し待って続きを打てるようにする
    (続けて打てば長い訳で、そのまま止まるか Enter で短い訳で正解。打ち終えた時点で「訳が出る前」かを決める) */
 let tqPend=null, tqPendTimer=null;
@@ -21568,7 +21635,7 @@ async function tqRegister(){
   box.textContent="ランキングに登録しています...";
   try{
     const extra={s:n, l:tqLadder[0]}; if(tqFmt==="type") extra.w=tqSec;   // 始めたレベル・訳が出るまでの秒数も載せる
-    const res = tqBara ? await submitBara(playerName, 'TOEIC '+tqFmtName(tqFmt)+' 一本勝負', n, "問") : await submitScore(playerName,d,extra);
+    const res = tqBara ? await submitBara(playerName, 'TOEIC '+tqFmtName(tqFmt)+' 一本勝負', n, "問", rbBoard(true,tqRoll)) : await submitScore(playerName,d,extra);
     box.innerHTML=(res.saved ? "ランキングを更新しました! " : "ランキングの記録(自己ベスト)を超えられなかったので、ランキングはそのままです ")+viewBtn;
   }catch(e){ box.textContent = /permission/i.test(String(e&&(e.code||e.message)||"")) ? "登録できませんでした(ランキングの保存先の設定が、まだこの記録に対応していません)" : "登録に失敗しました。通信環境を確認してください。"; }
 }
@@ -21576,7 +21643,7 @@ let tqRegWait=false;   // 名前を決めたあとに登録する
 function tqRegName(){ if(!playerName){ tqRegWait=true; openNameWin(); } else tqRegister(); }
 /* R: いま選んでいる出題形式のランキングへ(結果からは、その記録のランキング) */
 function tqRankOpen(){ window.tqFromRank=true; tqRankLv=tqRankGroupOf(tqLv); openRanking(tqFmt==="listen" ? "toeic-listen" : "toeic-"+(tqFmt==="fill"?"fill":tqFmt==="rev"?"rev":"choice"), playerName); }
-function tqRankView(){ window.tqFromRank=true; tqRankLv=tqRankGroupOf(tqLadder[0]); openRanking(tqBara?"barabara":"toeic-"+tqFmt, playerName); }
+function tqRankView(){ window.tqFromRank=true; tqRankLv=tqRankGroupOf(tqLadder[0]); openRanking(tqBara?rbBoard(true,tqRoll):"toeic-"+tqFmt, playerName); }
 /* みんなのランキング: 出題形式のタブ(toeic-type など)は、下のレベルのボタンで選んだレベルの記録を出す */
 /* レベルは3つのまとまりで1つのランキングにする(記録はこれまでどおりレベルごとに保存し、見るときに集める) */
 const TQ_RANK_GROUPS=[["base","基本",["b1","b2","b3"]],["score","470〜990点",["470","630","730","860","990"]],["idiom","熟語",["i1","i2"]]];
@@ -22649,7 +22716,7 @@ function openPanel(){
 }
 
 /* ---------------------------------------------------------------- ガチャ・バラバラの演出 */
-const RAR=["N","R","SR","HR","UR","GSR","GHR","GUR","GXR","GZR"];
+const RAR=["N","R","SR","HR","UR","GSR","GHR","GUR","GUrrrR","GXR","GXrrrR","GZR"];
 const rgbOf=el=>{ const m=/(\d+)[, ]+(\d+)[, ]+(\d+)/.exec(getComputedStyle(el).borderTopColor||""); return m ? `${m[1]},${m[2]},${m[3]}` : "255,214,110"; };
 let popAt=0, rareAt=0;
 function gachaPop(el){
