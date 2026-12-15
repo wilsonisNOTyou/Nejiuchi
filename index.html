@@ -16744,7 +16744,7 @@ const ROSE_TEAS = ROSE_ALL.map(r=>{
     art:[teaSvg(r.c1,r.c2), teaSvg(r.m.c1,r.m.c2,{bg:r.m.c1}), teaSvg(r.s.c1,r.s.c2,{bg:r.s.c1,sp:"#fff6c8"})] };
 });
 { const d=ROSE_TEAS.find(x=>x.id==="rt_barabara");   // 効果の時間は、ふつう・変異 10分、超変異 30分(ほかの料理と同じ)
-  d.one=false; d.n3=rollStr(d.name,3); d.n5=baraRevStr(rollStr(d.name,3));
+  d.one=false; d.sec=true; d.n3=rollStr(d.name,3); d.n5=baraRevStr(rollStr(d.name,3));
   d.effTxt='ネジ打ちの世界がばらばらになる';
   d.effTxtG={ 0:d.effTxt, 3:"タイピングが巻き舌になる", 5:"るなに舌き巻がグンピイタ" };
   d.effNmG={ 0:"バラバラ", 3:"巻き舌", 5:"巻き舌バラバラ" };   // 効果の帯に出す名前(画面の色ではなく)
@@ -16771,14 +16771,14 @@ const dishesAll = () => DISHES.filter(d=>!d.bt && !d.ev).concat(ROSE_TEAS.filter
 /* 料理図鑑: ローズティーは料理のあとに1行にまとめ、色のマスを ← → で選ぶ(シークレットは作ってから載る) */
 const TEA_BOOK = { id:"teabook", teabook:true, name:"ローズティー", icon:"🌹", eff:"M", ing:[], art:ROSE_TEAS[4].art };
 const DBK = () => DISHES.filter(d=>!d.bt && !d.ev).concat([TEA_BOOK], DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev && dishMadeAny(d)));   // 期間限定の料理は一番下(作ってはじめて載る)
-const teaCells = () => ROSE_TEAS.filter(d=>!d.one).flatMap(d=>[[d,0],[d,3],[d,5]]).concat(ROSE_TEAS.filter(d=>d.one).map(d=>[d,0]));
+const teaCells = () => ROSE_TEAS.filter(d=>!d.one && !d.sec).flatMap(d=>[[d,0],[d,3],[d,5]]).concat(ROSE_TEAS.filter(d=>d.one||d.sec).map(d=>[d,0]), ROSE_TEAS.filter(d=>d.sec).flatMap(d=>[[d,3],[d,5]]));   // シークレットのあと、いちばん最後にバラバラのローズティーの変異・超変異
 const teaMadeQ = () => ({0:teaCells().some(([d,t])=>t===0&&(S.dishMade[d.id]||{})[0]), 3:teaCells().some(([d,t])=>t===3&&(S.dishMade[d.id]||{})[3]), 5:teaCells().some(([d,t])=>t===5&&(S.dishMade[d.id]||{})[5])});
 let teaCur=0;
 function teaBookDetail(quick){
   const cells=teaCells(); teaCur=Math.max(0,Math.min(teaCur,cells.length-1));
   const [d,t]=cells[teaCur], made=!!(S.dishMade[d.id]||{})[t];
   const grid=cells.map(([x,ct],i)=>{ const k=!!(S.dishMade[x.id]||{})[ct];
-    return `<span class="rcell${i===teaCur?" on":""}${ct===3?" mut":ct===5?" sup":""}${x.one?" sec":""}" data-tc="${i}">${k?dishIco(x,ct):"❔"}</span>`; }).join("");
+    return `<span class="rcell${i===teaCur?" on":""}${ct===3?" mut":ct===5?" sup":""}${x.one||x.sec?" sec":""}" data-tc="${i}">${k?dishIco(x,ct):"❔"}</span>`; }).join("");
   const lore = t===5 ? d.l5 : t===3 ? d.l3 : d.l0;
   const head=`<div class="btabs"><span class="btab on">ローズティー ${roseTeaN()} / ${cells.length}色</span></div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
@@ -17329,7 +17329,7 @@ function cookMake(id,times){
     const plan=cookPlan(d.ing,g); if(!plan) break;
     if(Math.random()<ev("P2",.2,.5,0)) saved++; else consume(plan.take);   // 料理: 材料の節約
     grade=plan.grade;
-    if(S.sumiOn && S[fuel]>0 && grade!==5 && !d.one){   // 梅の炭: ふつう → 変異 10%・超変異 1%、変異 → 超変異 10% / 備長炭: 30%・3%、30%
+    if(S.sumiOn && S[fuel]>0 && grade!==5 && !d.one && !d.sec){   // 梅の炭: ふつう → 変異 10%・超変異 1%、変異 → 超変異 10% / 備長炭: 30%・3%、30%
       S[fuel]--; sumiUsed++; const r=Math.random(), ng = grade===3 ? (r<fp.up?5:3) : (r<fp.s?5:r<fp.s+fp.m?3:grade);
       if(ng!==grade){ ups[ng]=(ups[ng]||0)+1; upFrom=grade; grade=ng; sumiUp++; }
     }
