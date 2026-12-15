@@ -5729,17 +5729,21 @@ function baraPetalRain(){
   document.body.appendChild(el); setTimeout(()=>el.remove(),4800);
 }
 /* タイトル: ロゴが反転・モードの四角がときどき割れる・説明の文字が入れ替わる */
-function baraTitle(on){
+const rollTf = (roll,bara) => !roll ? (t=>t) : bara ? (t=>baraRevStr(rollStr(t,roll))) : (t=>rollStr(t,roll));   // 巻き舌の文字(超変異は逆さま)
+function baraTitle(on,roll){
   document.body.classList.toggle("baraT",on);
+  const tf=rollTf(roll,on);
   document.querySelectorAll("#screen-title .diff-btn").forEach(b=>{
     b.classList.remove("bcrack");
+    const nm=b.querySelector(".name"), tn=nm && [...nm.childNodes].find(x=>x.nodeType===3 && x.nodeValue.trim());   // モードの名前(キーの数字はそのまま)
+    if(tn){ if(tn.origText==null) tn.origText=tn.nodeValue; tn.nodeValue=tf(tn.origText); }
     const d=b.querySelector(".desc"); if(!d) return;
     if(d.dataset.orig==null) d.dataset.orig=d.innerHTML;
-    d.innerHTML=d.dataset.orig;
+    d.innerHTML=roll ? d.dataset.orig.split("<br>").map(tf).join("<br>") : d.dataset.orig;
     if(!on) return;
     if(Math.random()<.2) b.classList.add("bcrack");
     if(Math.random()<.4){   // 説明の文字を2か所入れ替える(<br> はそのまま)
-      const parts=d.dataset.orig.split("<br>").map(t=>{ const a=Array.from(t); for(let n=0;n<2&&a.length>2;n++){ const i=Math.random()*(a.length-1)|0; [a[i],a[i+1]]=[a[i+1],a[i]]; } return a.join(""); });
+      const parts=d.dataset.orig.split("<br>").map(tf).map(t=>{ const a=Array.from(t); for(let n=0;n<2&&a.length>2;n++){ const i=Math.random()*(a.length-1)|0; [a[i],a[i+1]]=[a[i+1],a[i]]; } return a.join(""); });
       d.innerHTML=parts.join("<br>");
     }
   });
@@ -5747,10 +5751,11 @@ function baraTitle(on){
 let baraTitleOn=null;   // タイトルのひびを決めたときの状態(開き直すまで同じひびのまま)
 function refreshBara(reroll){
   const el=$("baraNote"); if(!el) return;
-  const left=(()=>{ try{ return Garden.baraLeft(); }catch(e){ return 0; } })();
+  const bl=(()=>{ try{ return Garden.baraLeft(); }catch(e){ return 0; } })(), rl=(()=>{ try{ return Garden.rollLeft(); }catch(e){ return 0; } })();
+  const bara=bl>0, roll=rl>0 ? 3 : 0, left=Math.max(bl,rl), key=(bara?"b":"")+(roll?"r":"");
   el.hidden=!(left>0);
-  if(left>0) el.innerHTML='🌹 ネジ打ちの世界がばらばらになっちゃう!? あと '+Math.ceil(left/60000)+'分 ・ どのモードも、なにかがおかしい……';
-  if(reroll || baraTitleOn!==(left>0)){ baraTitleOn=left>0; baraTitle(left>0); }
+  if(left>0) el.innerHTML=baraEsc(rollTf(roll,bara)('🌹 ネジ打ちの世界がばらばらになっちゃう!? あと '+Math.ceil(left/60000)+'分 ・ どのモードも、なにかがおかしい……'));
+  if(reroll || baraTitleOn!==key){ baraTitleOn=key; baraTitle(bara,roll); }
 }
 setInterval(()=>{ if(scene==="title") refreshBara(); },15000);
 /* ---- クリスマスの演出: 12月、日替わりのご褒美にクリスマスツリーの苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになる ---- */
@@ -15211,14 +15216,13 @@ const RG_GHR = [
 ];
 for(const x of RG_GHR) rgAdd("GHR",{ id:x.id, name:x.name, icon:"✨", art:x.art, give:x.give });
 /* GUrrrR・GXrrrR: 巻き舌の薇の種(薔の種と並べて咲かせると、バラバラの薔薇の変異・超変異) */
-const RG_RRR = [
-  { k:"hr3", r:"GUrrrR", id:"rg:half_hr3", name:"rrr薇の種", art:CROP.rose_hr3.art, lore:"握っていると、舌の奥がむずむずしてくる。耳をすますと、種の中で誰かが巻き舌で名前を呼んでいる。",
-    desc:"ふたつに割れた種の、もう片方。舌を巻いたまま眠っている。薔の種がすぐそばで同じときに目を覚ませば……", n:()=>S.seeds.rose_hr3||0,
-    give:()=>{ S.seeds.rose_hr3=(S.seeds.rose_hr3||0)+1; return `${ico(CROP.rose_hr3)} rrr薇の種を手に入れました。舌を巻く音が聞こえる……`; } },
-  { k:"hr5", r:"GXrrrR", id:"rg:half_hr5", name:"薇rrrの種", art:CROP.rose_hr5.art, lore:"字が裏返しに刻まれている。逆さまに読むと、知らない国の言葉に聞こえる。",
-    desc:"ふたつに割れた種の、もう片方。裏返しのまま、舌を巻いて眠っている。薔の種がすぐそばで同じときに目を覚ませば……", n:()=>S.seeds.rose_hr5||0,
-    give:()=>{ S.seeds.rose_hr5=(S.seeds.rose_hr5||0)+1; return `${ico(CROP.rose_hr5)} 薇rrrの種を手に入れました。る巻を舌……`; } },
-];
+const RG_RRR = (()=>{ const hr=RG_GHR.find(x=>x.k==="hr"), rv=t=>baraRevStr(rollStr(t,3));
+  return [
+  { k:"hr3", r:"GUrrrR", id:"rg:half_hr3", name:"rrr薇の種", art:CROP.rose_hr3.art, lore:rollStr(hr.lore,3), desc:rollStr(hr.desc,3), n:()=>S.seeds.rose_hr3||0,
+    give:()=>{ S.seeds.rose_hr3=(S.seeds.rose_hr3||0)+1; return `${ico(CROP.rose_hr3)} rrr薇の種を手に入れました。${rollStr("どこかに、この種の片割れがいるらしい……",3)}`; } },
+  { k:"hr5", r:"GXrrrR", id:"rg:half_hr5", name:"薇rrrの種", art:CROP.rose_hr5.art, lore:rv(hr.lore), desc:rv(hr.desc), n:()=>S.seeds.rose_hr5||0,
+    give:()=>{ S.seeds.rose_hr5=(S.seeds.rose_hr5||0)+1; return `${ico(CROP.rose_hr5)} 薇rrrの種を手に入れました。${rv("どこかに、この種の片割れがいるらしい……")}`; } },
+]; })();
 for(const x of RG_RRR) rgAdd(x.r,{ id:x.id, name:x.name, icon:"✨", art:x.art, give:x.give });
 /* 薔薇ガチャの GXR: 集めるほど効く宝物(1つ +1%・100個で +100%。上限のあとは 100,000ネジに替わる) */
 const RG_GUR_MAX=100;
@@ -17893,6 +17897,7 @@ const rollN = () => buffList().some(b=>b.d==="rt_barabara" && (b.t===3||b.t===5)
 const baraOn = () => !!baraBuff();
 const baraSeen = () => !!S.baraSeen || baraOn();   // 一度でもバラバラになったか(ランキングを見られる)
 const baraLeft = () => { const b=baraBuff(); return b ? Math.max(0,b.until-Date.now()) : 0; };
+const rollLeft = () => Math.max(0,...buffList().filter(b=>b.d==="rt_barabara" && (b.t===3||b.t===5)).map(b=>b.until-Date.now()));   // 巻き舌の残り時間
 
 /* ---------- 図鑑 ----------
    作物ごとに ふつう / ☆ / ☆☆ の3項目(全27項目)。
@@ -17918,7 +17923,7 @@ function roseBookDetail(quick){
   const [id,t]=cells[roseCur], r=CROP[id], n=qCount(id,t), got=roseSeen(id,t);
   const grid=cells.map(([cid,ct],i)=>{ const k=roseSeen(cid,ct);
     return `<span class="rcell${i===roseCur?" on":""}${ct===3?" mut":ct===5?" sup":""}${CROP[cid].secret?" sec":""}" data-rc="${i}">${k?icoQ(CROP[cid],ct):"❔"}</span>`; }).join("");
-  const cond = r.id==="rose_barabara" ? (!got ? "？？？" : t===3 ? "薔の種と rrr薇の種が、すぐそばで同じときに目を覚ますと咲くという" : t===5 ? "薔の種と 薇rrrの種が、すぐそばで同じときに目を覚ますと咲くという" : "ふたつに割れた種が、すぐそばで同じときに目を覚ますと咲くという")
+  const cond = r.id==="rose_barabara" ? (!got ? "？？？" : t===3 ? "薔の種と rrr薇の種が、すぐそばで同じときに目を覚ますと咲くという" : t===5 ? "薇rrrの種と 薔の種が、すぐそばで同じときに目を覚ますと咲くという" : "ふたつに割れた種が、すぐそばで同じときに目を覚ますと咲くという")
     : r.secret ? "特別な育て方をした薔薇の種から、まれに咲きます"
     : t===0 ? (/^u/.test(r.lv) ? "薔薇ガチャの UR から出る種から咲きます" : r.lv==="ls"||r.lv==="lt" ? "TOEIC リスニングでもらえる薔薇の種から咲きます" : `TOEIC 英単語の${ROSE_LVNAME[r.lv]}でもらえる薔薇の種から咲きます`)
     : `${ROSE_LVNAME[r.lv]}の薔薇の種が咲くとき、${t===5?+(pSup(mutK(r.id))*100).toFixed(2):+(pMut(mutK(r.id))*100).toFixed(1)}% の確率で${t===5?"超変異":"変異"}します`;
@@ -19280,7 +19285,7 @@ function debugStart2(){
   save();
 }
 function alive(){ if(kitN("fridge")>0){ fridgeKeep(); save(); } }
-return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, xmasArt:()=>({ tree:btArt("xmas",5,0,200,200,140,226), cake:DISH.xmascake.art[0] }), wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, rollN, rollSeen:k=>!!S["rollSeen"+k] || rollN()===k || (k===5 && rollN() && baraOn()), baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
+return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, xmasArt:()=>({ tree:btArt("xmas",5,0,200,200,140,226), cake:DISH.xmascake.art[0] }), wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, rollLeft, rollN, rollSeen:k=>!!S["rollSeen"+k] || rollN()===k || (k===5 && rollN() && baraOn()), baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
   wcGoalPicks:()=>[
     { name:"不思議な肥料と摩訶不思議な肥料", ic:ico(GUR.mfert), give:()=>{ S.sfert=(S.sfert||0)+1; S.mfert=(S.mfert||0)+1; } },
     { name:GUR.bento.name, ic:ico(GUR.bento), give:()=>{ S.bento=(S.bento||0)+1; } },
