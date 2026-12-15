@@ -5254,7 +5254,7 @@ function refreshEvent(){
 }
 function refreshDaily(){
   try{ refreshEvent(); }catch(e){}
-  const day=dbDay(), bon=baraOn() ? {} : myBonus(day); if(!bon) return;   // バラバラ中はもらえないので出さない   // 読めないときは、出ている表示をそのまま残す
+  const day=dbDay(), bon=baraOn()||rollOn() ? {} : myBonus(day); if(!bon) return;   // バラバラ中はもらえないので出さない   // 読めないときは、出ている表示をそのまま残す
   const sig=JSON.stringify(bon)+"|"+(()=>{ try{ return Garden.dailySapLeft()+"/"+Garden.dailyXmasLeft(); }catch(e){ return ""; } })()+"|"+dbNeji(2);
   const lost=Object.keys(bon).some(d=>{ const b=document.querySelector(`#screen-title .diff-btn[data-diff="${d}"]`); return b && !b.querySelector(".dbtag"); });   // 表示が消えていたら描き直す
   if(sig===dbShown && !lost) return; dbShown=sig;
@@ -5678,7 +5678,7 @@ function rWord(w,n){ if(!n || !w) return w; const o=Object.assign({},w,{ t:rollS
 function rrrArt(art,back){
   const a=String(art), i=a.indexOf(">")+1, j=a.lastIndexOf("</svg>"), head=a.slice(0,i), body=a.slice(i,j);
   return head+(back?`<g transform="translate(32 0) scale(-1 1)">${body}</g>`:body)
-    +`<text x="${back?7.6:24.4}" y="30.4" text-anchor="middle" font-size="7" font-weight="900" font-style="italic" fill="#fff" stroke="#8a1028" stroke-width="1.6" paint-order="stroke" font-family="sans-serif">rrr</text></svg>`;
+    +`<text x="${back?24.4:7.6}" y="30.4" text-anchor="middle" font-size="7" font-weight="900" font-style="italic" fill="#fff" stroke="#8a1028" stroke-width="1.6" paint-order="stroke" font-family="sans-serif">rrr</text></svg>`;
 }
 function baraRev(w){
   const k=baraRevStr(w.k);
@@ -5761,7 +5761,7 @@ function refreshBara(reroll){
 }
 setInterval(()=>{ if(scene==="title") refreshBara(); },15000);
 /* ---- クリスマスの演出: 12月、日替わりのご褒美にクリスマスツリーの苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになる ---- */
-const xmasPlayOn = d => { try{ return !gameBara && !mtOn() && (d in DB_LVS) && xmasNow() && ((myBonus()||{})[d]||{}).kind==="xmas"; }catch(e){ return false; } };
+const xmasPlayOn = d => { try{ return !gameBara && !gameRoll && !mtOn() && (d in DB_LVS) && xmasNow() && ((myBonus()||{})[d]||{}).kind==="xmas"; }catch(e){ return false; } };
 function xmasPlaySet(on){
   document.body.classList.toggle("xmas-play",!!on);
   if(!on || $("xmasDeco")) return;
@@ -5881,7 +5881,7 @@ async function endGame(){
     $("resultGarden").textContent = toGarden>0 ? `庭に 🔩${jpNum(toGarden)}ネジ 届きます` : "";
     mtFinish(toGarden); return;
   }
-  typePk=gameBara?null:dbPk(diff,true); dbFinish(gameBara?null:diff);   // バラバラ中は、日替わりのご褒美も10倍もなし
+  typePk=gameBara||gameRoll?null:dbPk(diff,true); dbFinish(gameBara||gameRoll?null:diff);   // バラバラ中は、日替わりのご褒美も10倍もなし
   recordStats(score, toGarden); // ランキング登録の有無に関係なく記録(庭には難易度などに応じたネジを届ける)
   showGardenScrews("resultGarden", toGarden);
   if(diff==="book"){ endBookGame(); return; }
@@ -6095,7 +6095,7 @@ document.addEventListener("keydown",e=>{
     $("countdown").style.display="none";
     running=false; resetStage(); clearWordPanel();
     const inMt=mtOn(); if(inMt) mtQuit();   // 対戦をやめる
-    typePk=gameBara||inMt?null:dbPk(diff,false); sendToGarden(gardenKeys,0); gardenKeys=0;
+    typePk=gameBara||gameRoll||inMt?null:dbPk(diff,false); sendToGarden(gardenKeys,0); gardenKeys=0;
     if(diff==="book" && wb4 && wbPlayMode==="one" && wb4Ans>0 && !inMt){ wbQuit=true; score=wb4Typed+wb4Chose; endGame(); return; }   // 4択の一本勝負: TOEIC と同じく、やめてもそこまでの記録を残す
     if(!inMt && diff!=="book" && score>0) sendToGarden(0, gardenScrews(diff,score));   // やめても、抜いたネジは届ける(一本勝負の倍々も。日替わりのご褒美と記録はなし)
     if(diff==="book"){ if(wb4) wbRoseEnd(true); else if(score>0) sendToGarden(0, gardenScrews("book",score)); }   // 単語帳を途中でやめても、そこまでの分は渡す(4択の種は10問ずつ、タイピングは打ち切った語の数)
@@ -16756,6 +16756,7 @@ const ROSE_TEAS = ROSE_ALL.map(r=>{
   d.one=false; d.n3=rollStr(d.name,3); d.n5=baraRevStr(rollStr(d.name,3));
   d.effTxt='ネジ打ちの世界がばらばらになる';
   d.effTxtG={ 0:d.effTxt, 3:"タイピングが巻き舌になる", 5:"るなに舌き巻がグンピイタ" };
+  d.effNmG={ 0:"バラバラ", 3:"巻き舌", 5:"巻き舌バラバラ" };   // 効果の帯に出す名前(画面の色ではなく)
   d.art=[0,1,2].map(()=>`<svg viewBox="0 0 32 32"><defs><radialGradient id="btg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff6a80"/><stop offset="55%" stop-color="#c8183a"/><stop offset="100%" stop-color="#6a0a1e"/></radialGradient><linearGradient id="btc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#f2e6e8"/></linearGradient></defs><circle cx="16" cy="15" r="15" fill="#ff8aa0" opacity=".28"/><ellipse cx="15.4" cy="27.6" rx="12.6" ry="2.6" fill="#f6eef0" stroke="#c8a0a8" stroke-width=".5"/><ellipse cx="15.4" cy="27.4" rx="8" ry="1.3" fill="none" stroke="#e8c070" stroke-width=".5"/><path d="M23.6 16.4c3.2-.4 4.6 1 4.4 2.8-.2 1.8-2 3-4.8 3.2" stroke="#e8c070" stroke-width="1.7" fill="none"/><path d="M5.6 14.6h9.4l-1 2.2 1.4 1.6-1 2.4 1.2 1.8-.8 4.6c-5.2-.2-9.2-4.2-9.2-9.4z" fill="url(#btc)" stroke="#c8a0a8" stroke-width=".6" transform="translate(-.5 0) rotate(-3 10 20)"/><path d="M15.8 14.6h9.4v3.2c0 5.2-4 9.2-9.2 9.4l.8-4.6-1.2-1.8 1-2.4-1.4-1.6z" fill="url(#btc)" stroke="#c8a0a8" stroke-width=".6" transform="translate(.5 0) rotate(3 21 20)"/><path d="M7.4 20.6c1.4 1 3 1.2 4.4.6M19.6 21.2c1.4.6 3 .4 4.2-.6" stroke="#e8384f" stroke-width=".7" fill="none" stroke-linecap="round"/><ellipse cx="15.4" cy="14.7" rx="9.6" ry="2.3" fill="url(#btg)" stroke="#e8c070" stroke-width=".6"/><path d="M11 14.6c1.4-1.6 4.4-1.8 6-.4 1.2 1 .2 2-1.2 1.6" stroke="#ff9aaa" stroke-width=".6" fill="none" stroke-linecap="round"/><g fill="#e8384f"><path d="M9.6 8.4c1.4-1.6 3.4-1.4 4 0-1.4 1.2-3.2 1.2-4 0z"/><path d="M18.2 5.2c1.6-1 3.4-.2 3.6 1.2-1.6.8-3.2.2-3.6-1.2z" fill="#ff6a80"/><path d="M13.4 3.4c1-1.2 2.6-1 3 0-1 1-2.4 1-3 0z" fill="#c81e3e"/><path d="M21.8 10c1.4-.6 2.8.2 2.8 1.4-1.4.6-2.6 0-2.8-1.4z" fill="#ff8a9a"/><path d="M5.6 11.4c1-1.2 2.6-1.2 3 0-1 .8-2.4.8-3 0z" fill="#a8122e"/></g><path d="M12.6 12c-.4-.8-.2-1.6.4-2.2M16.4 11.6c.2-1 0-1.8-.6-2.4M19.4 12.2c.6-.6.8-1.4.6-2.2" stroke="#ffb0bc" stroke-width=".6" fill="none" stroke-linecap="round"/><path d="M3.4 5.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z M27.6 4l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4z M26.4 13l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="#ffe27a"/></svg>`);
   d.l0='バラバラの薔薇の花びらを浮かべた、ひびの入ったカップの紅茶。飲むとしばらくのあいだ、ネジ打ちの世界がばらばらになり、あらゆる言葉がでたらめに飛び出してくる。';
   d.l3=rollStr(d.l0,3).replace(rollStr("バラバラの薔薇",3),ROSE_MUT.rose_barabara.name); d.l5=baraRevStr(d.l3);
@@ -17262,6 +17263,7 @@ function workMake(wid,times){
 }
 /* 画面の色の料理は、何色になるかを具体的に書く(変異・超変異でも色は同じ) */
 const M_COLOR = { strawmilk:"ピンク", sherbet:"赤", lemonade:"黄色", melonsoda:"緑", bluetart:"青", grapejuice:"紫", chips:"濃い紫", vanillaice:"クリーム色" };
+const effNmOf = (d,g) => (d.effNmG && d.effNmG[g]) || EFFS[d.eff].nm;   // 効果の短い名前(バラバラのローズティーは、段階ごとに)
 const effText = (d,g) => { if(d.effTxtG && d.effTxtG[g]) return d.effTxtG[g]; if(d.effTxt) return d.effTxt;   // 決まった効果の文があるもの(バラバラのローズティー)
   const e=EFFS[d.eff], t = g===3 && e.m ? e.m : isMutT(g) ? e.s : e.n;   // m: 変異だけ強さが違う効果(食べた瞬間に効くもの)
   return d.eff==="M" && (d.cn||M_COLOR[d.id]) ? t.replace("料理の色", d.cn ? d.cn[g===5?2:g===3?1:0] : M_COLOR[d.id]) : t; };
@@ -17768,7 +17770,7 @@ function renderBuff(){
   applyTheme();
   if(!b && gf){   // もらった料理だけ
     const dg=DISH[gf.d]; el.hidden=false; el.className="buff"+(gf.t===5?" sup":gf.t===3?" mut":"");
-    el.innerHTML=`🎁 ${dishIco(dg,gf.t)} ${esc(EFFS[dg.eff].nm)} <b>${fmtLeft(gf.until-Date.now())}</b>`; el.title=`${gf.from==="自分"?"自分にプレゼントした":gf.from+"さんからもらった"} ${dishName(dg,gf.t)}: ${effText(dg,gf.t)}`;
+    el.innerHTML=`🎁 ${dishIco(dg,gf.t)} ${esc(effNmOf(dg,gf.t))} <b>${fmtLeft(gf.until-Date.now())}</b>`; el.title=`${gf.from==="自分"?"自分にプレゼントした":gf.from+"さんからもらった"} ${dishName(dg,gf.t)}: ${effText(dg,gf.t)}`;
     return;
   }
   if(!b){ el.hidden=true; return; }
@@ -17776,7 +17778,7 @@ function renderBuff(){
   el.hidden=false;
   el.className="buff"+(b.t===5?" sup":b.t===3?" mut":"");
   const d2=b2&&DISH[b2.d];
-  el.innerHTML=`${dishIco(d,b.t)} ${esc(EFFS[d.eff].nm)} <b>${fmtLeft(b.until-Date.now())}</b>`+(d2?` ・ ${dishIco(d2,b2.t)} ${esc(EFFS[d2.eff].nm)} <b>${fmtLeft(b2.until-Date.now())}</b>`:"")+(b3&&DISH[b3.d]?` ・ ${dishIco(DISH[b3.d],b3.t)} ${esc(EFFS[DISH[b3.d].eff].nm)} <b>${fmtLeft(b3.until-Date.now())}</b>`:"")+(jubakoOn()?` ・ 🍱🍱🍱 <b>${fmtLeft(S.jubakoUntil-Date.now())}</b>`:"")+(bentoOn()?` ・ 🍱 <b>${fmtLeft(S.bentoUntil-Date.now())}</b>`:"")
+  el.innerHTML=`${dishIco(d,b.t)} ${esc(effNmOf(d,b.t))} <b>${fmtLeft(b.until-Date.now())}</b>`+(d2?` ・ ${dishIco(d2,b2.t)} ${esc(effNmOf(d2,b2.t))} <b>${fmtLeft(b2.until-Date.now())}</b>`:"")+(b3&&DISH[b3.d]?` ・ ${dishIco(DISH[b3.d],b3.t)} ${esc(effNmOf(DISH[b3.d],b3.t))} <b>${fmtLeft(b3.until-Date.now())}</b>`:"")+(jubakoOn()?` ・ 🍱🍱🍱 <b>${fmtLeft(S.jubakoUntil-Date.now())}</b>`:"")+(bentoOn()?` ・ 🍱 <b>${fmtLeft(S.bentoUntil-Date.now())}</b>`:"")
     +(gf?` ・ 🎁 ${dishIco(DISH[gf.d],gf.t)} ${esc(EFFS[DISH[gf.d].eff].nm)} <b>${fmtLeft(gf.until-Date.now())}</b>`:"");
   el.title=`${dishName(d,b.t)}: ${effText(d,b.t)}`+(d2?` / ${dishName(d2,b2.t)}: ${effText(d2,b2.t)}`:"");
 }
@@ -22438,6 +22440,7 @@ let cur=null, force=null, bgmTimer=0, mtLive=false, firstSong=true;   // force: 
 const END_SEC=24;   // エンディングの曲の、ひと区切り(8小節)の秒数
 const gachaOpen=()=>{ const m=$("g-gacha"); return !!(m && m.classList.contains("open")); };
 const baraNow=()=>{ try{ return !!baraOn(); }catch(e){ return false; } };
+const rollNow=()=>{ try{ return !!rollOn(); }catch(e){ return false; } };
 function wantTrack(){
   if(!B) return null;
   if(force) return force.name;
@@ -22449,7 +22452,7 @@ function wantTrack(){
   if(inBattle()) return null;   // 結果の画面
   const sc=sceneNow();
   if(sc==="battle") return null;
-  if(baraNow()) return "bara";
+  if(baraNow() || rollNow()) return "bara";   // バラバラ・巻き舌のローズティー
   if(sc==="game"){ let d=""; try{ d=String(diff); }catch(e){} return d==="oneshot" ? "oneshot" : "game"; }
   if(sc==="books") return "books";
   if(sc==="garden") return gachaOpen() ? (document.querySelector("#g-gachaBody .gacha.y") ? "gachaY" : "gacha") : "garden";
