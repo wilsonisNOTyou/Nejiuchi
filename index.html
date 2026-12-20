@@ -3557,63 +3557,6 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
 .glog-cat input{margin:0; accent-color:#c8921a}
 .glog-cat kbd{font:inherit; font-size:.7rem; padding:0 .3rem; border-radius:4px; background:#e8dcc4; color:#6a5438}
 .glog-note{margin-top:.5rem; font-size:.72rem; font-weight:400; color:#8a7058}
-/* ---- 千年ネジの木タワー(試作・1段目) ---- */
-#screen-tower{max-width:760px;margin:0 auto;padding:.4rem 0 1rem}
-.tw-top{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;align-items:baseline;font-family:"DotGothic16",monospace;color:var(--steel);font-size:1rem}
-.tw-top b{color:var(--ink);font-size:1.25rem}
-.tw-top .tw-shim b{color:var(--amber)}
-.tw-bar{height:10px;background:#0b0d11;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:.35rem auto 0;max-width:520px}
-.tw-bar>i{display:block;height:100%;width:100%;transition:width .18s ease}
-.tw-bar.me>i{background:linear-gradient(90deg,#3fb46c,var(--ok))}
-.tw-bar.me.low>i{background:linear-gradient(90deg,#c43a3a,var(--miss))}
-.tw-enemy{margin:1rem auto .6rem;max-width:520px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:.7rem .9rem .8rem;position:relative}
-.tw-enemy.hit{animation:twHit .25s ease}
-.tw-enemy.atk{animation:twAtk .35s ease}
-@keyframes twHit{0%{transform:translateX(0)}30%{transform:translateX(6px)}60%{transform:translateX(-4px)}100%{transform:translateX(0)}}
-@keyframes twAtk{0%{box-shadow:0 0 0 0 rgba(255,92,92,.0)}40%{box-shadow:0 0 0 6px rgba(255,92,92,.55)}100%{box-shadow:0 0 0 0 rgba(255,92,92,0)}}
-.tw-ename{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-family:"DotGothic16",monospace}
-.tw-ename .nm{font-size:1.25rem;color:var(--ink)}
-.tw-ename .ic{font-size:1.6rem;margin-right:.3rem}
-.tw-ename .hp{color:var(--steel)}
-.tw-bar.en>i{background:linear-gradient(90deg,#b8372a,#e2683a)}
-.tw-bar.gauge{height:8px;margin-top:.45rem}
-.tw-bar.gauge>i{background:var(--amber);transition:none}
-.tw-bar.gauge.near>i{background:var(--miss)}
-.tw-next{margin-top:.35rem;font-size:.95rem;color:var(--steel)}
-.tw-next b{color:var(--ink)}
-.tw-dmg{position:absolute;right:.9rem;top:-.4rem;font-family:"DotGothic16",monospace;font-size:1.5rem;color:var(--amber);opacity:0;pointer-events:none}
-.tw-dmg.show{animation:twDmg .8s ease}
-@keyframes twDmg{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
-.tw-panel{min-height:9.5rem}
-.tw-panel .tw-cardnow{font-size:.9rem;color:var(--steel);margin-bottom:.3rem;min-height:1.2em}
-.tw-panel .tw-cardnow b{color:var(--amber)}
-.tw-hand{display:flex;gap:.6rem;justify-content:center;margin-top:.9rem;flex-wrap:wrap}
-.tw-card{width:9.5rem;min-height:6.4rem;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:.55rem .6rem;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
-.tw-card .t{font-family:"DotGothic16",monospace;font-size:1.15rem;display:flex;justify-content:space-between;align-items:baseline}
-.tw-card .t small{font-size:.8rem;color:var(--steel)}
-.tw-card .d{font-size:.82rem;color:var(--steel);margin-top:.3rem;line-height:1.45}
-.tw-card.sel{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber-dim);transform:translateY(-4px)}
-.tw-card.busy{opacity:.45}
-.tw-card.k-long .t{color:#ffb35c}
-.tw-card.k-rapid .t{color:var(--cyan)}
-.tw-deck{margin-top:.5rem;font-size:.85rem;color:var(--steel)}
-.tw-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,16,.82);border-radius:12px;z-index:3}
-.tw-ov[hidden]{display:none}
-.tw-ov .box{max-width:30rem;padding:1rem 1.2rem;line-height:1.7}
-.tw-ov h2{font-family:"DotGothic16",monospace;color:var(--amber);font-size:1.5rem;margin:.2rem 0 .5rem}
-.tw-ov p{margin:.3rem 0;color:var(--ink)}
-.tw-ov .sub{color:var(--steel);font-size:.9rem}
-.tw-stage{position:relative}
-.tw-flash{position:fixed;inset:0;pointer-events:none;background:rgba(255,60,60,.0);z-index:50}
-.tw-flash.on{animation:twFlash .35s ease}
-@keyframes twFlash{0%{background:rgba(255,60,60,.28)}100%{background:rgba(255,60,60,0)}}
-.diff-btn.tower{border-color:#7a6a3a}
-.diff-btn.tower .name{color:#e8c46a}
-#twText{font-size:clamp(1.3rem,4.2vw,2rem); letter-spacing:.06em; margin-bottom:.35rem; min-height:1.3em}
-#twKana{font-size:1rem; color:var(--steel); margin-bottom:.8rem; min-height:1.2em}
-.tw-romaji{font-size:clamp(1.05rem,3.3vw,1.45rem); letter-spacing:.14em; font-family:'DotGothic16',monospace; min-height:1.3em; overflow-wrap:anywhere}
-.tw-romaji .done{color:var(--ok)}
-.tw-romaji .rest{color:#7f8a9b}
 </style>
 </head>
 <body>
@@ -3692,15 +3635,6 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
         <button class="diff-btn world" id="wcBtn">
           <div class="name">抜けたネジの報告 <span class="news-new" id="wcNew"></span><span class="kbd">C</span></div>
           <div class="desc">書き込み・料理を分け合う<br>他のプレイヤーと対戦</div>
-        </button>
-      </div>
-    </div>
-
-    <div class="mode-group" id="twGroup" hidden>
-      <div class="diff-row">
-        <button class="diff-btn tower" id="twBtn">
-          <div class="name">千年ネジの木タワー(試作)<span class="kbd">W</span></div>
-          <div class="desc">手札のネジを打ち込んで敵を倒し<br>10階のてっぺんを目指す</div>
         </button>
       </div>
     </div>
@@ -3826,38 +3760,6 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
     <div class="mt-hud mta-items" id="mtaItems"></div>
     <div class="mta-wrap"><div class="mt-pop" id="mtqPop"></div><div class="mta-main" id="mtaMain"></div></div>
     <p class="game-esc"><button class="btn" id="mtaQuit" tabindex="-1">やめる <span class="kbdh">Esc</span></button><button class="btn mt-bgm" id="mtaBgm" tabindex="-1">🔊 BGM</button></p>
-  </section>
-
-  <!-- 千年ネジの木タワー(試作・1段目。?tower=1 のときだけ入れる) -->
-  <section id="screen-tower" class="screen">
-    <div class="tw-top">
-      <span>🐧 ピングーちゃん</span>
-      <span>体力 <b id="twHp">70</b>/<span id="twHpMax">70</span></span>
-      <span><b id="twFloor">1</b>階/<span id="twFloors">10</span></span>
-      <span class="tw-shim">締まり <b id="twShim">+0%</b></span>
-    </div>
-    <div class="tw-bar me" id="twHpBarW"><i id="twHpBar"></i></div>
-    <div class="tw-stage">
-      <div class="tw-enemy" id="twEnemy">
-        <div class="tw-ename"><span><span class="ic" id="twEIc">🔩</span><span class="nm" id="twEName">錆びネジ</span></span><span class="hp">体力 <b id="twEHp">40</b>/<span id="twEHpMax">40</span></span></div>
-        <div class="tw-bar en"><i id="twEHpBar"></i></div>
-        <div class="tw-bar gauge" id="twGaugeW"><i id="twGauge"></i></div>
-        <div class="tw-next" id="twNext">&nbsp;</div>
-        <div class="tw-dmg" id="twDmg"></div>
-      </div>
-      <div class="word-panel tw-panel" id="twPanel">
-        <span class="corner"></span>
-        <div class="tw-cardnow" id="twCardNow">&nbsp;</div>
-        <div id="twText">&nbsp;</div>
-        <div id="twKana">&nbsp;</div>
-        <div id="twRomaji" class="tw-romaji">&nbsp;</div>
-      </div>
-      <div class="tw-hand" id="twHand"></div>
-      <div class="tw-deck" id="twDeck">&nbsp;</div>
-      <div class="tw-ov" id="twOv" hidden><div class="box" id="twOvBox"></div></div>
-    </div>
-    <p class="game-esc"><span class="kbdh">Tab</span> カードを選ぶ ・ <span class="kbdh">Enter</span> 使う ・ <button class="btn" id="twQuit" tabindex="-1">やめる <span class="kbdh">Esc</span></button></p>
-    <div class="tw-flash" id="twFlash"></div>
   </section>
 
   <!-- リザルト画面 -->
@@ -5264,7 +5166,7 @@ const fmtTime = s => Number(s).toFixed(2)+"秒";
 
 /* ---------- 画面制御 ---------- */
 const $=id=>document.getElementById(id);
-const screens={title:$("screen-title"),toeic:$("screen-toeic"),game:$("screen-game"),result:$("screen-result"),ranking:$("screen-ranking"),dict:$("screen-dict"),poem:$("screen-poem"),books:$("screen-books"),garden:$("screen-garden"),battle:$("screen-battle"),tower:$("screen-tower")};
+const screens={title:$("screen-title"),toeic:$("screen-toeic"),game:$("screen-game"),result:$("screen-result"),ranking:$("screen-ranking"),dict:$("screen-dict"),poem:$("screen-poem"),books:$("screen-books"),garden:$("screen-garden"),battle:$("screen-battle")};
 let scene="title";
 /* お酒の演出: タイピングと TOEIC の画面だけ */
 setInterval(()=>{ const d=mtOn()?mtDrunkFx():drunkNowG(),   // 対戦中はお酒の演出を切る(「酔わせる」を受けたときだけ揺らす)
@@ -6068,8 +5970,7 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if(scene==="garden"){ Garden.onKey(e); return; }
-  if(scene==="battle"){ mtaKey(e); return; }
-  if(scene==="tower"){ twKey(e); return; }   // 千年ネジの木タワー(試作)   // 対戦の会場(TOEIC・農業)
+  if(scene==="battle"){ mtaKey(e); return; }   // 対戦の会場(TOEIC・農業)
   // 引き継ぎウィンドウが開いているときは、そちらだけを操作
   if(backupOpen && !(e.target && (e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT"))){
     backupKey(e); return;
@@ -6143,7 +6044,6 @@ document.addEventListener("keydown",e=>{
     if(e.key==="n"||e.key==="N"){ e.preventDefault(); openNameWin(); }
     if((e.key==="t"||e.key==="T") && syncReadOnly) syncTakeOver();
     if(e.key==="9"||e.key==="g"||e.key==="G") openGarden();
-    if((e.key==="w"||e.key==="W") && TW_ON && !window.IS_MOBILE) twOpen();   // 千年ネジの木タワー(試作・?tower=1 のときだけ)
     return;
   }
   if(scene==="poem"){ poemKey(e); return; }
@@ -6293,303 +6193,6 @@ $("retryBtn").addEventListener("click",()=>{ if(mtRes){ mtRematch(); return; } s
 $("titleBtn").addEventListener("click",()=>{ if(diff==="book") openBooks(); else show("title"); });
 $("wbPeekBtn").addEventListener("click",()=>wbPeek());
 $("romaji").addEventListener("click",e=>{ const c=e.target.closest(".bq"); if(c && diff==="book" && wb4 && wb4Ch && running && !wb4Busy) wb4Answer(+c.dataset.i); });   // 4択はタップでも答えられる
-
-/* ---------- 千年ネジの木タワー(試作・1段目) ----------
-   ?tower=1 で開いたときだけ、ホーム画面にボタンが出る(W キーでも入れる)。
-   打鍵の判定はネジ打ちと同じ(setWord / handleKey)。数字はすべて TW_CONF で変えられる */
-const TW_ON = /[?&]tower=1(&|$)/.test(location.search) || window.TW_FORCE===true;
-const TW_CONF = {
-  floors: 10,               // てっぺんの階
-  hp: 70,                   // プレイヤーの体力
-  enemyHp: 40,              // 1階の敵の体力
-  enemyHpGrow: 1.12,        // 1階上がるごとに、敵の体力が何倍になるか
-  atkGap: 8,                // 1階の敵の攻撃の間隔(秒)
-  atkGapStep: 0.1,          // 1階ごとに、攻撃の間隔が何秒短くなるか
-  atkGapMin: 4,             // 攻撃の間隔の最短(秒)
-  atk: 6,                   // 1階の敵の攻撃力
-  atkEvery: 2,              // 何階ごとに攻撃力が1増えるか
-  normalFrom: 1,            // 小ネジ・連打にノーマルが混ざりはじめる階
-  normalMax: 0.5,           // てっぺんの階で、ノーマルが混ざる割合(1階0% → この割合まで少しずつ)
-  hand: 3,                  // 手札の枚数
-  deck: { small:4, long:3, rapid:3 },   // 山札の中身(枚数)
-  cards: {
-    small: { nm:"小ネジ", mul:1,   words:1, set:"easy", d:"イージー1語<br>打鍵数×1" },
-    long:  { nm:"長ネジ", mul:1.5, words:1, set:"hard", d:"ハード1語<br>打鍵数×1.5" },
-    rapid: { nm:"連打",   mul:1,   words:3, set:"easy", clean:0.5, d:"イージー3語<br>打鍵数×1・3語ノーミスで+50%" },
-  },
-  missDown: 0.10,           // 1ミスで、その語の威力が落ちる割合
-  shimariStep: 0.10,        // ノーミスで打ち切るたびに、次の打ち込みの威力が増える割合
-  shimariMax: 1.0,          // 締まりの上限(+100%)
-  floorWait: 1.4,           // 敵を倒してから次の階が始まるまで(秒)
-  chara: { nm:"ピングーちゃん", missDown:0.05, freeMiss:1 },   // ミスで落ちる威力が半分・各語の最初のミスは数えない
-  enemies: [ { nm:"錆びネジ", ic:"🔩" }, { nm:"ゆるみナット", ic:"⚙️" }, { nm:"畑のカラス", ic:"🐦" } ],
-};
-let twSpeed = 1;   // 敵の攻撃ゲージの進む速さの倍率(2段目: 英語カードのあいだ 0.5、リスニングのあいだ 0)
-let tw = null;     // 今の登頂
-const TW_KEY = "nejiuchi:tower";
-const twLoad = () => { try{ return JSON.parse(localStorage.getItem(TW_KEY)||"{}")||{}; }catch(e){ return {}; } };
-const twSave = o => { try{ localStorage.setItem(TW_KEY, JSON.stringify(Object.assign(twLoad(), o))); }catch(e){} };
-
-function twEnemyFor(f){
-  const C=TW_CONF, e=C.enemies[(f-1)%C.enemies.length];
-  const hp=Math.round(C.enemyHp*Math.pow(C.enemyHpGrow,f-1));
-  return { nm:e.nm, ic:e.ic, hp, max:hp,
-    gap:Math.max(C.atkGapMin, C.atkGap-C.atkGapStep*(f-1)),
-    atk:C.atk+Math.floor((f-1)/C.atkEvery), t:0 };
-}
-function twShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function twNewDeck(){ const d=[]; for(const [k,n] of Object.entries(TW_CONF.deck)) for(let i=0;i<n;i++) d.push(k); return twShuffle(d); }
-function twDraw(){ if(!tw.deck.length) tw.deck=twNewDeck(); return tw.deck.pop(); }
-/* 語を選ぶ: 小ネジ・連打はイージー中心で、上の階ほどノーマルが混ざる。1回の登頂では同じ語を出さない */
-function twWord(set){
-  const C=TW_CONF;
-  if(set==="easy" && tw.floor>=C.normalFrom){
-    const r=C.floors>C.normalFrom ? (tw.floor-C.normalFrom)/(C.floors-C.normalFrom)*C.normalMax : C.normalMax;
-    if(Math.random()<r) set="normal";
-  }
-  const pool=WORD_SETS[set];
-  let cand=pool.filter(w=>!tw.used.has(w.k));
-  if(!cand.length){ for(const w of pool) tw.used.delete(w.k); cand=pool; }
-  const w=cand[Math.floor(Math.random()*cand.length)];
-  tw.used.add(w.k);
-  return w;
-}
-
-function twOpen(){
-  if(!TW_ON) return;
-  tw=null; show("tower"); twIntro();
-}
-function twIntro(){
-  const best=twLoad().best||0;
-  twOv(`<h2>千年ネジの木タワー<span class="sub">(試作)</span></h2>
-    <p>手札のネジを打ち込んで、敵を倒しながら ${TW_CONF.floors}階 を目指します。</p>
-    <p class="sub">敵の攻撃ゲージは止まりません。<span class="kbdh">Tab</span> でカードを選び <span class="kbdh">Enter</span> で使う。使ったカードの語を打ち切ると攻撃。</p>
-    <p class="sub">🐧 ピングーちゃん: ミスで落ちる威力が半分。各語の最初のミスは数えない</p>
-    ${best?`<p class="sub">これまでの最高: ${best>=TW_CONF.floors?"登頂":best+"階"}</p>`:""}
-    <p><span class="kbdh">Enter</span> 登りはじめる ・ <span class="kbdh">Esc</span> ホームへ</p>`);
-  twRenderIdle();
-}
-function twOv(html){ $("twOvBox").innerHTML=html; $("twOv").hidden=!html; }
-function twRenderIdle(){
-  $("twHand").innerHTML=""; $("twDeck").innerHTML="&nbsp;";
-  for(const id of ["twText","twKana","twRomaji","twCardNow","twNext"]) $(id).innerHTML="&nbsp;";
-}
-function twStart(){
-  const C=TW_CONF;
-  tw={ floor:1, hp:C.hp, maxHp:C.hp, enemy:twEnemyFor(1), deck:twNewDeck(), hand:[], sel:0, card:null,
-       shimari:0, keys:0, sentKeys:0, words:0, used:new Set(), state:"play", wait:0, last:performance.now(), raf:0, t0:Date.now() };
-  for(let i=0;i<C.hand;i++) tw.hand.push(twDraw());
-  twOv(""); twRenderIdle(); twRenderAll();
-  tw.raf=requestAnimationFrame(twLoop);
-}
-function twLoop(now){
-  if(!tw || scene!=="tower") return;
-  let dt=(now-tw.last)/1000; tw.last=now;
-  if(dt>0.25) dt=0.25;   // 別のタブにいた・重かった: 一気に進めない(別のタブのあいだは止まる)
-  if(tw.state==="play"){
-    const e=tw.enemy;
-    e.t+=dt*twSpeed;
-    if(e.t>=e.gap){ e.t=0; twHurt(e.atk); }
-  } else if(tw.state==="clear"){
-    tw.wait-=dt;
-    if(tw.wait<=0) twNextFloor();
-  }
-  twRenderGauge();
-  if(tw && tw.state!=="end") tw.raf=requestAnimationFrame(twLoop);
-}
-function twHurt(n){
-  tw.hp=Math.max(0,tw.hp-n);
-  const en=$("twEnemy"); en.classList.remove("atk"); void en.offsetWidth; en.classList.add("atk");
-  const fl=$("twFlash"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
-  sndPenalty();
-  twRenderTop();
-  if(tw.hp<=0) twEnd(false);
-}
-function twNextFloor(){
-  tw.floor++; tw.enemy=twEnemyFor(tw.floor); tw.state="play";
-  $("twCardNow").innerHTML="&nbsp;";
-  twRenderAll();
-}
-
-/* カードを使う */
-function twUse(){
-  if(!tw || tw.state!=="play" || tw.card) return;
-  const kind=tw.hand[tw.sel], c=TW_CONF.cards[kind];
-  tw.card={ kind, idx:tw.sel, words:[], wi:0, keys:0, miss:0, free:0, clean:true, dmg:0 };
-  for(let i=0;i<c.words;i++) tw.card.words.push(twWord(c.set));
-  twSetWord();
-  twRenderHand();
-}
-function twSetWord(){
-  const cd=tw.card, w=cd.words[cd.wi];
-  cd.keys=0; cd.miss=0; cd.free=0;
-  setWord(w.k);
-  $("twText").textContent=w.t;
-  $("twKana").textContent=w.t===w.k?"\u00a0":w.k;
-  const c=TW_CONF.cards[cd.kind];
-  $("twCardNow").innerHTML=`<b>${c.nm}</b>${c.words>1?` ${cd.wi+1}/${c.words}語`:""}`;
-  twRenderRomaji();
-}
-function twRenderRomaji(){ $("twRomaji").innerHTML=`<span class="done">${typedRomaji+buf}</span><span class="rest">${remainingRomaji()}</span>`; }
-
-function twKeyType(key){
-  const cd=tw.card, C=TW_CONF;
-  const r=handleKey(key);
-  if(r==="skip") return;
-  if(r==="miss"){
-    const p=$("twPanel"); p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake");
-    sndMiss();
-    if(C.chara.freeMiss && cd.free<C.chara.freeMiss){ cd.free++; return; }   // ピングーちゃん: 各語の最初のミスは数えない
-    cd.miss++; cd.clean=false; tw.shimari=0;   // ミスで締まりは0に戻る
-    twRenderTop();
-    return;
-  }
-  cd.keys++; tw.keys++; gardenKeys++;
-  sndType();
-  twRenderRomaji();
-  if(r==="done") twWordDone();
-}
-function twWordDone(){
-  const cd=tw.card, C=TW_CONF, c=C.cards[cd.kind];
-  const down=(C.chara.missDown!=null?C.chara.missDown:C.missDown);
-  const base=cd.keys*c.mul*Math.max(0,1-down*cd.miss);
-  const dmg=base*(1+tw.shimari);
-  cd.dmg+=dmg; tw.words++;
-  sndDone();
-  twHit(dmg);
-  if(tw.state!=="play") return;   // 倒した
-  cd.wi++;
-  if(cd.wi<cd.words.length){ twSetWord(); return; }
-  twCardDone();
-}
-function twCardDone(){
-  const cd=tw.card, C=TW_CONF, c=C.cards[cd.kind];
-  if(c.clean && cd.clean && cd.words.length>1){ twHit(cd.dmg*c.clean, "ノーミス +"+Math.round(c.clean*100)+"%"); if(tw.state!=="play") return; }   // おまけで倒した: 後かたづけは twKill がした
-  if(cd.clean) tw.shimari=Math.min(C.shimariMax, tw.shimari+C.shimariStep);   // ノーミスで打ち切った: 締まりが1段上がる
-  tw.hand[cd.idx]=twDraw();
-  tw.card=null;
-  if(tw.state==="play"){
-    for(const id of ["twText","twKana","twRomaji"]) $(id).innerHTML="&nbsp;";
-    $("twCardNow").innerHTML="&nbsp;";
-  }
-  twRenderTop(); twRenderHand();
-}
-function twHit(d, note){
-  if(!tw || tw.state!=="play") return;
-  const e=tw.enemy, n=Math.max(0,Math.round(d));
-  e.hp=Math.max(0,e.hp-n);
-  const en=$("twEnemy"); en.classList.remove("hit"); void en.offsetWidth; en.classList.add("hit");
-  const p=$("twDmg"); p.textContent=(note?note+" ":"")+"-"+n; p.classList.remove("show"); void p.offsetWidth; p.classList.add("show");
-  twRenderEnemy();
-  if(e.hp<=0) twKill();
-}
-function twKill(){
-  const C=TW_CONF;
-  if(tw.card){   // 打っている途中のカードは、倒した時点で使い終わり(締まりはノーミスなら上がる)
-    if(tw.card.clean) tw.shimari=Math.min(C.shimariMax, tw.shimari+C.shimariStep);
-    tw.hand[tw.card.idx]=twDraw(); tw.card=null;
-  }
-  for(const id of ["twText","twKana","twRomaji"]) $(id).innerHTML="&nbsp;";
-  if(tw.floor>=C.floors){ twEnd(true); return; }
-  tw.state="clear"; tw.wait=C.floorWait;
-  sndStageUp();
-  $("twCardNow").innerHTML=`<b>${tw.floor}階 突破!</b> つぎは ${tw.floor+1}階`;
-  twRenderTop(); twRenderHand();
-}
-function twSendGarden(){
-  const n=tw.keys-tw.sentKeys;
-  if(n>0){ typePk=null; sendToGarden(n,0); tw.sentKeys=tw.keys; }
-  gardenKeys=0;
-}
-function twEnd(win){
-  const C=TW_CONF, reached=win?C.floors:tw.floor;
-  tw.state="end"; tw.card=null;
-  cancelAnimationFrame(tw.raf);
-  twSendGarden();
-  const old=twLoad().best||0, nb=reached>old;
-  if(nb) twSave({ best:reached });
-  if(win) sndClear(); else sndFatal();
-  const sec=Math.round((Date.now()-tw.t0)/1000);
-  twOv(`<h2>${win?"🎉 登頂!":"力尽きた…"}</h2>
-    <p>${win?`${C.floors}階の敵を倒して、てっぺんに着きました`:`${reached}階で倒れました`}${nb?" ・ 最高記録!":""}</p>
-    <p class="sub">打ち切った語 ${tw.words}語 ・ 正しく打った ${tw.keys}打 ・ ${Math.floor(sec/60)}分${sec%60}秒</p>
-    <p class="sub">正しく打った分だけ、庭の時間が進みます</p>
-    <p><span class="kbdh">Enter</span> もう一度 ・ <span class="kbdh">Esc</span> ホームへ</p>`);
-  twRenderTop(); twRenderHand();
-}
-function twQuit(){
-  if(tw && tw.state!=="end"){ cancelAnimationFrame(tw.raf); twSendGarden(); }
-  tw=null; twOv(""); show("title");
-}
-
-/* 表示 */
-function twRenderAll(){ twRenderTop(); twRenderEnemy(); twRenderGauge(); twRenderHand(); }
-function twRenderTop(){
-  if(!tw) return;
-  $("twHp").textContent=tw.hp; $("twHpMax").textContent=tw.maxHp;
-  $("twHpBar").style.width=(tw.hp/tw.maxHp*100)+"%";
-  $("twHpBarW").classList.toggle("low", tw.hp<=tw.maxHp*0.3);
-  $("twFloor").textContent=tw.floor; $("twFloors").textContent=TW_CONF.floors;
-  $("twShim").textContent="+"+Math.round(tw.shimari*100)+"%";
-}
-function twRenderEnemy(){
-  const e=tw.enemy;
-  $("twEIc").textContent=e.ic; $("twEName").textContent=e.nm+(tw.floor>=TW_CONF.floors?"(てっぺん)":"");
-  $("twEHp").textContent=e.hp; $("twEHpMax").textContent=e.max;
-  $("twEHpBar").style.width=(e.hp/e.max*100)+"%";
-}
-function twRenderGauge(){
-  if(!tw) return;
-  const e=tw.enemy, left=Math.max(0,e.gap-e.t);
-  $("twGauge").style.width=(e.t/e.gap*100)+"%";
-  $("twGaugeW").classList.toggle("near", left<=1.5);
-  $("twNext").innerHTML = tw.state==="play" ? `次の攻撃: <b>${left.toFixed(1)}秒後</b>に <b>${e.atk}ダメージ</b>`
-    : tw.state==="clear" ? "&nbsp;" : "&nbsp;";
-}
-function twRenderHand(){
-  if(!tw){ $("twHand").innerHTML=""; return; }
-  $("twHand").innerHTML=tw.hand.map((k,i)=>{
-    const c=TW_CONF.cards[k], busy=tw.card && tw.card.idx!==i;
-    return `<button type="button" class="tw-card k-${k}${i===tw.sel?" sel":""}${busy?" busy":""}" data-i="${i}" tabindex="-1"><div class="t">${c.nm}<small>${i===tw.sel?"▲":""}</small></div><div class="d">${c.d}</div></button>`;
-  }).join("");
-  $("twDeck").textContent=`山札 ${tw.deck.length}枚`;
-}
-
-function twKey(e){
-  const k=e.key;
-  if(k==="Tab") e.preventDefault();
-  if(!tw){   // はじめの説明
-    if(k==="Enter"){ e.preventDefault(); twStart(); }
-    else if(k==="Escape"){ e.preventDefault(); twQuit(); }
-    return;
-  }
-  if(tw.state==="end"){
-    if(k==="Enter"){ e.preventDefault(); twStart(); }
-    else if(k==="Escape"){ e.preventDefault(); twQuit(); }
-    return;
-  }
-  if(k==="Escape"){ e.preventDefault(); twQuit(); return; }
-  if(tw.state!=="play") return;
-  if(!tw.card){
-    if(k==="Tab"||k==="ArrowRight"||k==="ArrowLeft"){
-      e.preventDefault();
-      const n=tw.hand.length, d=(k==="ArrowLeft"||(k==="Tab"&&e.shiftKey))?-1:1;
-      tw.sel=(tw.sel+d+n)%n; twRenderHand(); return;
-    }
-    if(k==="Enter"){ e.preventDefault(); twUse(); }
-    return;
-  }
-  if(k==="Process" || e.isComposing){ imeWarn(); return; }
-  if(!/^[a-zA-Z0-9\-'!?,.~\/%&\[\]]$/.test(k)) return;
-  e.preventDefault();
-  twKeyType(k);
-}
-$("twQuit").addEventListener("click",()=>twQuit());
-$("twHand").addEventListener("click",ev=>{ const b=ev.target.closest(".tw-card"); if(!b || !tw || tw.state!=="play" || tw.card) return; tw.sel=+b.dataset.i; twUse(); });
-$("twOv").addEventListener("click",()=>{ if(!tw || tw.state==="end") twStart(); });
-if(TW_ON && !window.IS_MOBILE){ const g=$("twGroup"); if(g) g.hidden=false; }
-$("twBtn") && $("twBtn").addEventListener("click",()=>twOpen());
-
 
 let resultAt=0;
 /* 日本語入力がオンのまま打つと文字が届かないので、知らせる */
