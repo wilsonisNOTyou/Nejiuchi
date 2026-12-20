@@ -3557,78 +3557,171 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
 .glog-cat input{margin:0; accent-color:#c8921a}
 .glog-cat kbd{font:inherit; font-size:.7rem; padding:0 .3rem; border-radius:4px; background:#e8dcc4; color:#6a5438}
 .glog-note{margin-top:.5rem; font-size:.72rem; font-weight:400; color:#8a7058}
-/* ---- 千年ネジの木タワー(試作) ---- */
-#screen-tower{max-width:820px;margin:0 auto;padding:.4rem 0 1rem}
-.tw-top{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;align-items:baseline;font-family:"DotGothic16",monospace;color:var(--steel);font-size:1rem}
-.tw-top b{color:var(--ink);font-size:1.25rem}
-.tw-top .tw-shim b{color:var(--amber)}
-.tw-top .tw-blk b{color:var(--cyan)}
-.tw-bar{height:10px;background:#0b0d11;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:.35rem auto 0;max-width:560px}
-.tw-bar>i{display:block;height:100%;width:100%;transition:width .25s ease}
-.tw-bar.me>i{background:linear-gradient(90deg,#3fb46c,var(--ok))}
-.tw-bar.me.low>i{background:linear-gradient(90deg,#c43a3a,var(--miss))}
+/* ---- 千年ネジの木タワー(試作): 夜の森で、千年ネジの木の幹を登る ---- */
+#screen-tower{
+  --tw-night:#0d1611; --tw-bark:#4a3423; --tw-bark-d:#24180f; --tw-wood:#8d6440; --tw-wood-l:#c99d6a; --tw-wood-ll:#e2c194;
+  --tw-moss:#7fae5a; --tw-leaf:#b9e28c; --tw-brass:#e0b456; --tw-brass-d:#8c6a22; --tw-ink:#f3ead8; --tw-ink-d:#bcae92;
+  --tw-red:#ec6a4f; --tw-blue:#86cdee; --tw-violet:#c9a2f6; --tw-orange:#ffb35c; --tw-carve:#2a1b10;
+  font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif; color:var(--tw-ink); text-align:center; position:relative;
+}
+body.towerbg{
+  background:
+    radial-gradient(ellipse 60% 45% at 50% -8%, rgba(185,226,140,.16), transparent 70%),
+    radial-gradient(ellipse 40% 70% at 50% 110%, rgba(74,52,35,.75), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 46px, rgba(0,0,0,.16) 46px 49px, rgba(255,255,255,.012) 49px 52px),
+    linear-gradient(180deg,#132219 0%,#0d1611 55%,#130f0b 100%);
+  background-attachment:fixed;
+}
+body.towerbg #fxBack, body.towerbg #dishFloat, body.towerbg #roseFx, body.towerbg #rosePetals{display:none}
+body.towerbg #app{width:min(1000px,96vw); padding:1.2rem 0 1.6rem}
+/* 舞う葉っぱ */
+.tw-leaves{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+.tw-leaves i{position:absolute; top:-30px; width:var(--s); height:calc(var(--s)*.62); background:linear-gradient(135deg,#9ccc6a,#4f7a35); border-radius:0 100% 0 100%; opacity:.55; animation:twLeaf linear infinite}
+@keyframes twLeaf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),112vh) rotate(var(--r))}}
+.tw-wrap{position:relative; z-index:1; display:grid; grid-template-columns:78px 1fr; gap:1rem; align-items:start}
+@media (max-width:760px){ .tw-wrap{grid-template-columns:1fr} .tw-climb{display:none} }
+
+/* 左: 幹を登る目盛り */
+.tw-climb{position:sticky; top:1rem; padding-top:.2rem}
+.tw-climb svg{width:78px; height:auto; display:block; overflow:visible}
+.tw-climb .lbl{font-family:'Shippori Mincho',serif; font-size:.78rem; color:var(--tw-ink-d); margin-top:.3rem; letter-spacing:.1em}
+
+/* 上: 見出し */
+.tw-head{display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; padding:0 .3rem .4rem; border-bottom:1px solid rgba(201,157,106,.25)}
+.tw-head h2{margin:0; font-family:'Shippori Mincho',serif; font-weight:800; font-size:1.35rem; letter-spacing:.18em; color:var(--tw-wood-ll); text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.tw-head h2 small{font-size:.7rem; letter-spacing:.1em; color:var(--tw-ink-d); margin-left:.5rem; font-weight:500}
+.tw-head .fl{font-family:'Shippori Mincho',serif; color:var(--tw-ink-d); font-size:1rem}
+.tw-head .fl b{font-size:1.9rem; color:var(--tw-brass); margin-right:.15rem; text-shadow:0 0 14px rgba(224,180,86,.35)}
+
+/* 敵の舞台 */
 .tw-stage{position:relative}
-.tw-enemy{margin:.9rem auto .7rem;max-width:620px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:1rem 1.2rem 1.1rem;position:relative;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem;align-items:center}
-.tw-enemy.hit{animation:twHit .25s ease}
-.tw-enemy.atk{animation:twAtk .45s ease}
-@keyframes twHit{0%{transform:translateX(0)}30%{transform:translateX(8px)}60%{transform:translateX(-5px)}100%{transform:translateX(0)}}
-@keyframes twAtk{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
-.tw-eic{font-size:4.6rem;line-height:1;grid-row:1/4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
-.tw-ename{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-family:"DotGothic16",monospace}
-.tw-ename .nm{font-size:1.6rem;color:var(--ink)}
-.tw-ename .hp{color:var(--steel);font-size:1.05rem}
-.tw-ename .hp b{color:var(--ink);font-size:1.3rem}
-.tw-ename .eblk{color:var(--cyan);margin-left:.6rem}
-.tw-ename .estr{color:#ff9a5c;margin-left:.6rem}
-.tw-bar.en{height:14px;margin:.3rem 0 0;max-width:none}
-.tw-bar.en>i{background:linear-gradient(90deg,#b8372a,#e2683a)}
-.tw-intent{font-family:"DotGothic16",monospace;font-size:1.3rem;color:var(--ink);margin-top:.45rem;text-align:left}
-.tw-intent small{font-family:inherit;color:var(--steel);font-size:.9rem;margin-right:.5rem}
-.tw-intent .atk{color:#ff7a6a}.tw-intent .def{color:var(--cyan)}.tw-intent .buf{color:#ffb35c}.tw-intent .deb{color:#c89cff}
-.tw-dmg{position:absolute;right:1.2rem;top:.5rem;font-family:"DotGothic16",monospace;font-size:1.7rem;color:var(--amber);opacity:0;pointer-events:none;white-space:nowrap}
-.tw-dmg.show{animation:twDmg .9s ease}
-@keyframes twDmg{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
-.tw-panel{min-height:9.5rem}
-.tw-panel .tw-cardnow{font-size:.95rem;color:var(--steel);margin-bottom:.3rem;min-height:1.2em}
-.tw-panel .tw-cardnow b{color:var(--amber)}
-.tw-panel .tw-cardnow .spd{color:var(--ok);margin-left:.6rem}
-.tw-panel.fog #twKana,.tw-panel.fog .tw-romaji .rest{visibility:hidden}
-#twText{font-size:clamp(1.3rem,4.2vw,2rem); letter-spacing:.06em; margin-bottom:.35rem; min-height:1.3em}
-#twKana{font-size:1rem; color:var(--steel); margin-bottom:.8rem; min-height:1.2em}
-.tw-romaji{font-size:clamp(1.05rem,3.3vw,1.45rem); letter-spacing:.14em; font-family:'DotGothic16',monospace; min-height:1.3em; overflow-wrap:anywhere}
-.tw-romaji .done{color:var(--ok)}
-.tw-romaji .rest{color:#7f8a9b}
-.tw-info{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;align-items:baseline;font-family:"DotGothic16",monospace;color:var(--steel)}
-.tw-info .en b{color:var(--amber);font-size:1.5rem;letter-spacing:.1em}
-.tw-info .deb{color:#c89cff}
-.tw-hand{display:flex;gap:.5rem;justify-content:center;margin-top:.7rem;flex-wrap:wrap}
-.tw-card{width:9.8rem;min-height:7.4rem;padding-bottom:1.5rem !important;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:.5rem .55rem;text-align:left;color:var(--ink);font:inherit;cursor:pointer;position:relative}
-.tw-card .t{font-family:"DotGothic16",monospace;font-size:1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:.3rem}
-.tw-card .t .c{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--amber);color:#1a1405;font-size:.95rem}
-.tw-card .k{position:absolute;left:.45rem;bottom:.3rem;font-size:.75rem;color:var(--steel)}
-.tw-card .d{font-size:.8rem;color:var(--steel);margin-top:.3rem;line-height:1.45}
-.tw-card .q{position:absolute;right:-.5rem;top:-.6rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ok);color:#06210f;font-family:"DotGothic16",monospace;display:grid;place-items:center;font-size:1rem}
-.tw-card.on{border-color:var(--ok);transform:translateY(-6px)}
-.tw-card.no{opacity:.45}
-.tw-card.curse{background:#2a2220;border-color:#6a4a3a}
-.tw-card.curse .t{color:#c08060}
-.tw-card.k-long .t{color:#ffb35c}
-.tw-card.k-rapid .t{color:var(--cyan)}
-.tw-card.k-guard .t{color:#8ad0ff}
-.tw-card.k-draw .t{color:#b8f08a}
-.tw-help{margin-top:.6rem;font-size:.9rem;color:var(--steel)}
+.tw-enemy{position:relative; margin:.9rem auto .6rem; display:grid; grid-template-columns:200px 1fr; gap:.4rem 1.4rem; align-items:end; text-align:left; padding:.4rem .6rem 0}
+.tw-foe{position:relative; height:190px; display:flex; align-items:flex-end; justify-content:center}
+.tw-slice{position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:180px; height:46px; border-radius:50%;
+  background:repeating-radial-gradient(ellipse at 50% 50%, #b98a5a 0 5px, #a3744a 5px 9px, #c49563 9px 11px);
+  box-shadow:0 10px 0 #5a3d24, 0 14px 20px rgba(0,0,0,.6), inset 0 0 0 3px #6e4a2c}
+.tw-eic{position:relative; z-index:1; font-size:6.4rem; line-height:1; margin-bottom:22px; filter:drop-shadow(0 10px 8px rgba(0,0,0,.55)); animation:twBob 2.6s ease-in-out infinite}
+@keyframes twBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.tw-enemy.hit .tw-eic{animation:twHit .3s ease}
+.tw-enemy.atk .tw-eic{animation:twLunge .45s ease}
+@keyframes twHit{0%{transform:translateX(0);filter:brightness(2.2) drop-shadow(0 10px 8px rgba(0,0,0,.55))}40%{transform:translateX(10px)}70%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+@keyframes twLunge{0%{transform:scale(1)}35%{transform:scale(1.18) translateY(12px)}100%{transform:scale(1)}}
+.tw-einfo{padding-bottom:1.2rem}
+.tw-ename{display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap}
+.tw-ename .nm{font-family:'Shippori Mincho',serif; font-weight:800; font-size:1.9rem; letter-spacing:.08em; color:var(--tw-ink); text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.tw-ename .hp{font-size:1rem; color:var(--tw-ink-d); font-variant-numeric:tabular-nums}
+.tw-ename .hp b{color:var(--tw-ink); font-size:1.35rem}
+.tw-badges{display:inline-flex; gap:.35rem; margin-left:.6rem; vertical-align:middle}
+.tw-badges span:empty{display:none}
+.tw-badges span{font-size:.85rem; padding:.05rem .5rem; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid}
+#twEBlk{color:var(--tw-blue); border-color:rgba(134,205,238,.5)} #twEStr{color:var(--tw-orange); border-color:rgba(255,179,92,.5)}
+.tw-vine{position:relative; height:16px; border-radius:10px; background:#1d130b; border:2px solid #5a3d24; box-shadow:inset 0 2px 4px rgba(0,0,0,.6); overflow:hidden; margin-top:.35rem}
+.tw-vine>i{display:block; height:100%; width:100%; background:linear-gradient(180deg,#f08a62,#c8442c); transition:width .3s ease; box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+/* 次の行動: 吊り下げた木札 */
+.tw-intent{position:relative; display:inline-flex; align-items:center; gap:.5rem; margin-top:1.1rem; padding:.45rem 1rem .45rem .8rem; border-radius:8px;
+  background:linear-gradient(180deg,var(--tw-wood-ll),var(--tw-wood-l)); color:var(--tw-carve); font-weight:800; font-size:1.2rem;
+  box-shadow:0 4px 0 #6e4a2c, 0 8px 14px rgba(0,0,0,.45)}
+.tw-intent::before{content:''; position:absolute; left:1.4rem; top:-1rem; width:2px; height:1rem; background:#c9b28a}
+.tw-intent small{font-size:.72rem; font-weight:700; color:#5a3d24; letter-spacing:.1em; padding-right:.5rem; border-right:1px solid rgba(90,61,36,.35)}
+.tw-intent .atk{color:#b3261b}.tw-intent .def{color:#1e6f93}.tw-intent .buf{color:#b0560e}.tw-intent .deb{color:#6b3fa8}
+.tw-intent:empty{visibility:hidden}
+.tw-dmg{position:absolute; left:100px; top:10px; transform:translateX(-50%); font-family:'Shippori Mincho',serif; font-weight:800; font-size:2rem; color:#ffe29a; text-shadow:0 3px 0 #6e3b0e, 0 0 18px rgba(255,200,90,.6); opacity:0; pointer-events:none; white-space:nowrap; z-index:3}
+.tw-dmg.show{animation:twDmg 1s ease}
+@keyframes twDmg{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+
+/* 打つ語: 年輪の板 */
+.tw-board{position:relative; margin:.4rem 0 .8rem; padding:1.2rem 1.4rem 1.3rem; min-height:9.6rem; border-radius:22px;
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 50%, rgba(255,235,200,.16), transparent 70%),
+    repeating-radial-gradient(ellipse 140% 220% at 50% 135%, #a97c51 0 7px, #9b6f46 7px 13px, #b48658 13px 15px);
+  box-shadow:inset 0 0 0 3px #6e4a2c, inset 0 0 26px rgba(0,0,0,.45), 0 8px 0 #3d2816, 0 14px 26px rgba(0,0,0,.55)}
+.tw-board::before,.tw-board::after{content:''; position:absolute; top:14px; width:16px; height:16px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff0c0, var(--tw-brass) 45%, var(--tw-brass-d) 85%); box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tw-board::before{left:16px} .tw-board::after{right:16px}
+.tw-board.shake{animation:twShake .18s}
+@keyframes twShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tw-cardnow{font-size:.9rem; font-weight:800; color:#4a2f18; min-height:1.3em; letter-spacing:.05em}
+.tw-cardnow b{color:#2a1b10; background:rgba(255,240,210,.45); padding:.05rem .6rem; border-radius:999px; margin-right:.3rem}
+#twText{font-family:'Shippori Mincho',serif; font-weight:800; font-size:clamp(1.4rem,4.2vw,2.2rem); letter-spacing:.06em; margin:.35rem 0 .2rem; min-height:1.3em;
+  color:var(--tw-carve); text-shadow:0 1px 0 rgba(255,240,210,.45), 0 -1px 0 rgba(0,0,0,.25)}
+#twKana{font-size:.98rem; font-weight:700; color:#4a2f18; margin-bottom:.7rem; min-height:1.2em}
+.tw-romaji{font-family:'DotGothic16',monospace; font-size:clamp(1.05rem,3.3vw,1.5rem); letter-spacing:.14em; min-height:1.3em; overflow-wrap:anywhere;
+  display:inline-block; padding:.2rem .9rem; border-radius:10px; background:rgba(36,24,15,.78); box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.tw-romaji:empty{display:none}
+.tw-romaji .done{color:var(--tw-leaf)}
+.tw-romaji .rest{color:#a89478}
+.tw-board.fog #twKana,.tw-board.fog .tw-romaji .rest{visibility:hidden}
+.tw-board.fog::after{box-shadow:0 0 30px 20px rgba(220,230,235,.0)}
+.tw-board .tw-fog{position:absolute; inset:0; border-radius:22px; pointer-events:none; background:radial-gradient(ellipse at 50% 70%, rgba(225,232,236,.0), rgba(225,232,236,.38)); opacity:0; transition:opacity .4s}
+.tw-board.fog .tw-fog{opacity:1}
+.tw-board .idle{font-family:'Shippori Mincho',serif; color:#4a2f18; font-weight:800; font-size:1.1rem; letter-spacing:.12em; padding-top:1.6rem}
+
+/* 自分 */
+.tw-me{display:flex; align-items:center; gap:.9rem; flex-wrap:wrap; justify-content:space-between; padding:.55rem .8rem; border-radius:14px; background:rgba(20,14,9,.6); border:1px solid rgba(201,157,106,.28)}
+.tw-pen{display:flex; align-items:center; gap:.6rem; min-width:0; flex:1 1 260px}
+.tw-pen .face{width:48px; height:48px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:1.7rem; background:radial-gradient(circle at 40% 35%, #2f4a3a, #14241b); border:2px solid var(--tw-moss)}
+.tw-pen .who{flex:1; min-width:0; text-align:left}
+.tw-pen .who .n{font-size:.82rem; color:var(--tw-ink-d); display:flex; justify-content:space-between; gap:.6rem}
+.tw-pen .who .n b{color:var(--tw-ink); font-size:1.05rem; font-variant-numeric:tabular-nums}
+.tw-leafbar{height:12px; border-radius:8px; background:#1a120b; border:1.5px solid #4a6b34; overflow:hidden; margin-top:.25rem}
+.tw-leafbar>i{display:block; height:100%; width:100%; background:linear-gradient(180deg,#b9e28c,#5f9440); transition:width .3s}
+.tw-leafbar.low>i{background:linear-gradient(180deg,#ffb08a,#c8442c)}
+.tw-stats{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap}
+.tw-chip{display:inline-flex; align-items:center; gap:.3rem; padding:.2rem .6rem; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.12); font-size:.85rem; color:var(--tw-ink-d)}
+.tw-chip b{color:var(--tw-ink); font-size:1rem; font-variant-numeric:tabular-nums}
+.tw-chip.blk b{color:var(--tw-blue)} .tw-chip.shim b{color:var(--tw-brass)}
+.tw-nuts{display:inline-flex; gap:.25rem; align-items:center}
+.tw-nuts .lb{font-size:.78rem; color:var(--tw-ink-d); margin-right:.2rem}
+.tw-nut{width:22px; height:22px; clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%); background:radial-gradient(circle, #1a120b 0 28%, transparent 30%), linear-gradient(160deg,#fff0c0,var(--tw-brass) 45%,var(--tw-brass-d)); }
+.tw-nut.off{background:radial-gradient(circle, #1a120b 0 28%, transparent 30%), linear-gradient(160deg,#5a4a30,#2e2618); opacity:.65}
+.tw-debuff{width:100%; text-align:left; font-size:.85rem; color:var(--tw-violet); min-height:0}
+.tw-debuff:empty{display:none}
+
+/* 手札: 吊るした木札 */
+.tw-hand{display:flex; gap:.6rem; justify-content:center; margin-top:1.4rem; flex-wrap:wrap; min-height:9rem}
+.tw-card{position:relative; width:9.4rem; min-height:8.4rem; padding:.85rem .6rem .5rem; border:0; border-radius:10px 10px 14px 14px; cursor:pointer; text-align:center; font:inherit;
+  color:var(--tw-carve); background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 9px, rgba(90,55,25,.08) 9px 10px),
+    linear-gradient(180deg,var(--tw-wood-ll),var(--tw-wood-l) 70%,#b4875a);
+  box-shadow:0 5px 0 #6e4a2c, 0 10px 16px rgba(0,0,0,.5), inset 0 0 0 2px rgba(110,74,44,.5);
+  transition:transform .15s ease, box-shadow .15s ease}
+.tw-card::before{content:''; position:absolute; top:-1.15rem; left:50%; width:2px; height:1.2rem; background:#c9b28a; transform:translateX(-50%)}
+.tw-card::after{content:''; position:absolute; top:.35rem; left:50%; width:9px; height:9px; border-radius:50%; transform:translateX(-50%); background:#3d2816; box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.tw-card:hover{transform:translateY(-3px)}
+.tw-card .ic{display:block; height:38px; margin:.25rem auto .1rem}
+.tw-card .ic svg{height:38px; width:auto}
+.tw-card .t{font-family:'Shippori Mincho',serif; font-weight:800; font-size:1.08rem; letter-spacing:.04em; white-space:nowrap}
+.tw-card .d{font-size:.74rem; font-weight:700; color:#5a3d24; margin-top:.25rem; line-height:1.4}
+.tw-card .c{position:absolute; left:.35rem; top:.35rem; width:26px; height:26px; display:grid; place-items:center; font-family:'DotGothic16',monospace; font-size:.95rem; color:#2a1b10;
+  clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%); background:linear-gradient(160deg,#fff0c0,var(--tw-brass) 50%,var(--tw-brass-d))}
+.tw-card .k{position:absolute; right:.45rem; top:.4rem; font-family:'DotGothic16',monospace; font-size:.75rem; color:#6e4a2c; background:rgba(255,240,210,.55); border-radius:4px; padding:0 .3rem}
+.tw-card .q{position:absolute; left:50%; bottom:-.75rem; transform:translateX(-50%); min-width:1.6rem; height:1.6rem; border-radius:999px; background:var(--tw-leaf); color:#1d3310; font-weight:800; display:grid; place-items:center; box-shadow:0 2px 0 #4f7a35}
+.tw-card.on{transform:translateY(-14px) rotate(-1deg); box-shadow:0 5px 0 #6e4a2c, 0 0 0 3px var(--tw-leaf), 0 16px 26px rgba(0,0,0,.55)}
+.tw-card.no{filter:grayscale(.6) brightness(.62); cursor:default}
+.tw-card.curse{background:repeating-linear-gradient(120deg,#6b3b22 0 6px,#5a2f1a 6px 12px),linear-gradient(#7a4428,#4a2412); color:#f2c9a8}
+.tw-card.curse .d{color:#e0b08c}
+.tw-help{margin-top:1rem; font-size:.88rem; color:var(--tw-ink-d)}
 .tw-help .kbdh{margin:0 .15rem}
-.tw-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,16,.85);border-radius:12px;z-index:3}
+.tw-foot{display:flex; justify-content:space-between; align-items:center; margin-top:.6rem; font-size:.82rem; color:var(--tw-ink-d)}
+#screen-tower .btn{background:rgba(20,14,9,.7); border-color:rgba(201,157,106,.45); color:var(--tw-ink); font-size:.85rem; padding:.35rem .9rem}
+
+/* はじめ・終わりの巻物 */
+.tw-ov{position:absolute; inset:-.4rem; display:flex; align-items:center; justify-content:center; background:rgba(8,12,9,.72); backdrop-filter:blur(2px); border-radius:16px; z-index:5}
 .tw-ov[hidden]{display:none}
-.tw-ov .box{max-width:32rem;padding:1rem 1.2rem;line-height:1.7}
-.tw-ov h2{font-family:"DotGothic16",monospace;color:var(--amber);font-size:1.5rem;margin:.2rem 0 .5rem}
-.tw-ov p{margin:.3rem 0;color:var(--ink)}
-.tw-ov .sub{color:var(--steel);font-size:.9rem}
-.tw-flash{position:fixed;inset:0;pointer-events:none;background:rgba(255,60,60,0);z-index:50}
-.tw-flash.on{animation:twFlash .4s ease}
-@keyframes twFlash{0%{background:rgba(255,60,60,.28)}100%{background:rgba(255,60,60,0)}}
-.diff-btn.tower{border-color:#7a6a3a}
-.diff-btn.tower .name{color:#e8c46a}
+.tw-ov .box{position:relative; max-width:34rem; padding:1.4rem 1.8rem 1.3rem; line-height:1.75; color:#2a1b10; border-radius:6px;
+  background:radial-gradient(ellipse at 50% 40%, #f6ecd2, #e6d3a8 80%, #d4bb86); box-shadow:0 18px 40px rgba(0,0,0,.6), inset 0 0 40px rgba(120,80,30,.25)}
+.tw-ov .box::before,.tw-ov .box::after{content:''; position:absolute; left:-10px; right:-10px; height:16px; border-radius:8px; background:linear-gradient(180deg,#7a5230,#4a3020); box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.tw-ov .box::before{top:-10px} .tw-ov .box::after{bottom:-10px}
+.tw-ov h2{font-family:'Shippori Mincho',serif; font-weight:800; color:#3d2816; font-size:1.7rem; letter-spacing:.14em; margin:.2rem 0 .6rem}
+.tw-ov h2 .sub{font-size:.8rem; letter-spacing:.05em}
+.tw-ov p{margin:.35rem 0; color:#2a1b10}
+.tw-ov .sub{color:#5a3d24; font-size:.9rem}
+.tw-ov .kbdh{background:#3d2816; color:#f3ead8; border-color:#3d2816}
+.tw-flash{position:fixed; inset:0; pointer-events:none; z-index:50; background:radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(236,70,50,0))}
+.tw-flash.on{animation:twFlash .5s ease}
+@keyframes twFlash{0%{background:radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(236,70,50,.5))}100%{background:radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(236,70,50,0))}}
+.diff-btn.tower{border-color:#6e8a4a; background:linear-gradient(180deg,#24301f,#1a2416)}
+.diff-btn.tower .name{color:#cfe8a0}
 </style>
 </head>
 <body>
@@ -3845,35 +3938,43 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
 
   <!-- 千年ネジの木タワー(試作。?tower=1 のときだけ入れる) -->
   <section id="screen-tower" class="screen">
-    <div class="tw-top">
-      <span>🐧 ピングーちゃん</span>
-      <span>体力 <b id="twHp">70</b>/<span id="twHpMax">70</span></span>
-      <span class="tw-blk">守り <b id="twBlk">0</b></span>
-      <span><b id="twFloor">1</b>階/<span id="twFloors">10</span></span>
-      <span class="tw-shim">締まり <b id="twShim">+0%</b></span>
-    </div>
-    <div class="tw-bar me" id="twHpBarW"><i id="twHpBar"></i></div>
-    <div class="tw-stage">
-      <div class="tw-enemy" id="twEnemy">
-        <div class="tw-eic" id="twEIc">🔩</div>
-        <div class="tw-ename"><span><span class="nm" id="twEName">錆びネジ</span><span class="eblk" id="twEBlk"></span><span class="estr" id="twEStr"></span></span><span class="hp">体力 <b id="twEHp">40</b>/<span id="twEHpMax">40</span></span></div>
-        <div class="tw-bar en"><i id="twEHpBar"></i></div>
-        <div class="tw-intent" id="twIntent">&nbsp;</div>
-        <div class="tw-dmg" id="twDmg"></div>
+    <div class="tw-leaves" id="twLeaves" aria-hidden="true"></div>
+    <div class="tw-wrap">
+      <aside class="tw-climb" aria-hidden="true"><div id="twClimb"></div><div class="lbl">幹を登る</div></aside>
+      <div class="tw-main">
+        <div class="tw-head"><h2>千年ネジの木<small>タワー・試作</small></h2><span class="fl"><b id="twFloor">1</b>階 / <span id="twFloors">10</span></span></div>
+        <div class="tw-stage">
+          <div class="tw-enemy" id="twEnemy">
+            <div class="tw-foe"><div class="tw-slice"></div><div class="tw-eic" id="twEIc">🔩</div><div class="tw-dmg" id="twDmg"></div></div>
+            <div class="tw-einfo">
+              <div class="tw-ename"><span><span class="nm" id="twEName">錆びネジ</span><span class="tw-badges"><span id="twEBlk"></span><span id="twEStr"></span></span></span><span class="hp">体力 <b id="twEHp">40</b> / <span id="twEHpMax">40</span></span></div>
+              <div class="tw-vine"><i id="twEHpBar"></i></div>
+              <div class="tw-intent" id="twIntent"></div>
+            </div>
+          </div>
+          <div class="tw-board" id="twPanel">
+            <div class="tw-fog"></div>
+            <div class="tw-cardnow" id="twCardNow">&nbsp;</div>
+            <div id="twText">&nbsp;</div>
+            <div id="twKana">&nbsp;</div>
+            <div id="twRomaji" class="tw-romaji"></div>
+          </div>
+          <div class="tw-me">
+            <div class="tw-pen"><div class="face">🐧</div><div class="who"><div class="n"><span>ピングーちゃん</span><span>体力 <b id="twHp">70</b> / <span id="twHpMax">70</span></span></div><div class="tw-leafbar" id="twHpBarW"><i id="twHpBar"></i></div></div></div>
+            <div class="tw-stats">
+              <span class="tw-chip blk">🛡️ 守り <b id="twBlk">0</b></span>
+              <span class="tw-chip shim">締まり <b id="twShim">+0%</b></span>
+              <span class="tw-nuts" id="twEn"></span>
+            </div>
+            <div class="tw-debuff" id="twDebuff"></div>
+          </div>
+          <div class="tw-hand" id="twHand"></div>
+          <div class="tw-help" id="twHelp">&nbsp;</div>
+          <div class="tw-foot"><span id="twPiles">&nbsp;</span><button class="btn" id="twQuit" tabindex="-1">やめる <span class="kbdh">Esc</span></button></div>
+          <div class="tw-ov" id="twOv" hidden><div class="box" id="twOvBox"></div></div>
+        </div>
       </div>
-      <div class="word-panel tw-panel" id="twPanel">
-        <span class="corner"></span>
-        <div class="tw-cardnow" id="twCardNow">&nbsp;</div>
-        <div id="twText">&nbsp;</div>
-        <div id="twKana">&nbsp;</div>
-        <div id="twRomaji" class="tw-romaji">&nbsp;</div>
-      </div>
-      <div class="tw-info"><span class="en">ネジ力 <b id="twEn">3/3</b></span><span id="twDebuff" class="deb"></span><span id="twPiles">&nbsp;</span></div>
-      <div class="tw-hand" id="twHand"></div>
-      <div class="tw-help" id="twHelp">&nbsp;</div>
-      <div class="tw-ov" id="twOv" hidden><div class="box" id="twOvBox"></div></div>
     </div>
-    <p class="game-esc"><button class="btn" id="twQuit" tabindex="-1">やめる <span class="kbdh">Esc</span></button></p>
     <div class="tw-flash" id="twFlash"></div>
   </section>
 
@@ -5299,6 +5400,7 @@ function show(name){
   if(name==="title") setTimeout(()=>{ try{ asInfoMaybe(); }catch(e){} },600);   // 記録をクラウドに控えたお知らせ(一度だけ)
   document.body.classList.toggle("washi", name==="poem");
   document.body.classList.toggle("garden", name==="garden");
+  document.body.classList.toggle("towerbg", name==="tower");   // 千年ネジの木タワー: 夜の森の背景
   if(!(mtOn() || mtRes)){ try{ Garden.applyTheme(); }catch(e){} }   // 料理の色(ホーム画面とネジ打ち)。対戦中は付けない
   if(name==="title"){ dbShown=""; refreshDaily(); refreshBara(true); refreshStatsLine(); refreshGardenStat(); syncOnTitle(); }
 }
@@ -6335,6 +6437,14 @@ const TW_CONF = {
     draw:  { nm:"締め直し",   cost:0, words:1, set:"easy", act:"draw", n:2,     d:"イージー1語<br>カードを2枚引く" },
     rust:  { nm:"錆びネジ",   curse:true, d:"使えない<br>手札を1枠ふさぐ" },
   },
+  icons: {   // カードの絵(あとで描き直す前提の仮の絵)
+    small: '<svg viewBox="0 0 40 40"><path d="M14 6h12l2 5H12z" fill="#7d8794"/><rect x="17" y="11" width="6" height="18" fill="#aeb8c6"/><path d="M17 14l6 2M17 18l6 2M17 22l6 2M17 26l6 2" stroke="#59616e" stroke-width="1.4"/><path d="M17 29h6l-3 6z" fill="#aeb8c6"/><path d="M18 8h4" stroke="#3a414d" stroke-width="1.4"/></svg>',
+    long:  '<svg viewBox="0 0 40 40"><path d="M15 2h10l2 4H13z" fill="#7d8794"/><rect x="17.5" y="6" width="5" height="28" fill="#aeb8c6"/><path d="M17.5 9l5 1.6M17.5 13l5 1.6M17.5 17l5 1.6M17.5 21l5 1.6M17.5 25l5 1.6M17.5 29l5 1.6" stroke="#59616e" stroke-width="1.2"/><path d="M17.5 34h5L20 39z" fill="#aeb8c6"/></svg>',
+    rapid: '<svg viewBox="0 0 40 40"><g fill="#aeb8c6"><path d="M4 9h9l1 3H3z" fill="#7d8794"/><rect x="6" y="12" width="5" height="14"/><path d="M6 26h5l-2.5 4z"/><path d="M15.5 7h9l1 3h-11z" fill="#7d8794"/><rect x="17.5" y="10" width="5" height="16"/><path d="M17.5 26h5L20 30z"/><path d="M27 9h9l1 3H26z" fill="#7d8794"/><rect x="29" y="12" width="5" height="14"/><path d="M29 26h5l-2.5 4z"/></g><path d="M5 34h30" stroke="#e0b456" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+    guard: '<svg viewBox="0 0 40 40"><path d="M10 4h20l10 16-10 16H10L0 20z" transform="translate(2 2) scale(.9)" fill="#8fa0b4" stroke="#4c5563" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="#3a2a1c" stroke="#59616e" stroke-width="2"/><path d="M20 13v14M13 20h14" stroke="#59616e" stroke-width="1" opacity=".5"/></svg>',
+    draw:  '<svg viewBox="0 0 40 40"><path d="M8 32l14-14" stroke="#aeb8c6" stroke-width="5" stroke-linecap="round"/><path d="M22 18a8 8 0 1 0 6-12l-4 4 2 4 4 2 4-4a8 8 0 0 1-12 6z" fill="#aeb8c6" stroke="#59616e" stroke-width="1.4"/><path d="M30 26a6 6 0 1 1-4 8" stroke="#b9e28c" stroke-width="2.4" fill="none"/><path d="M24 33l2 2 3-2" stroke="#b9e28c" stroke-width="2.4" fill="none"/></svg>',
+    rust:  '<svg viewBox="0 0 40 40"><path d="M14 6h12l2 5H12z" fill="#7a4a2a"/><rect x="17" y="11" width="6" height="18" fill="#9a5a30"/><circle cx="19" cy="16" r="2" fill="#5a2f1a"/><circle cx="22" cy="23" r="1.6" fill="#c07040"/><path d="M17 29h6l-3 6z" fill="#9a5a30"/></svg>',
+  },
   speed: [   // 1語を打つ速さ(1秒あたりの打鍵数。語が出てから打ち終わるまで)ごとの威力の上がり方。上から順に見る
     { kps:5.0, nm:"神速",     add:0.5  },
     { kps:3.5, nm:"早打ち",   add:0.3  },
@@ -6409,7 +6519,7 @@ function twWord(set){
 
 function twOpen(){
   if(!TW_ON) return;
-  tw=null; show("tower"); twIntro();
+  tw=null; show("tower"); twLeaves(); twIntro();
 }
 function twIntro(){
   const best=twLoad().best||0;
@@ -6419,10 +6529,10 @@ function twIntro(){
     <p class="sub">🐧 ピングーちゃん: ミスで落ちる威力が半分。各語の最初のミスは数えない</p>
     ${best?`<p class="sub">これまでの最高: ${best>=TW_CONF.floors?"登頂":best+"階"}</p>`:""}
     <p><span class="kbdh">Enter</span> 登りはじめる ・ <span class="kbdh">Esc</span> ホームへ</p>`);
-  twClearPanel(); $("twHand").innerHTML=""; $("twHelp").innerHTML="&nbsp;"; $("twPiles").innerHTML="&nbsp;"; $("twDebuff").textContent="";
+  twClearPanel(); twRenderClimb(1,false); $("twHand").innerHTML=""; $("twHelp").innerHTML="&nbsp;"; $("twPiles").innerHTML="&nbsp;"; $("twDebuff").textContent="";
 }
 function twOv(html){ $("twOvBox").innerHTML=html; $("twOv").hidden=!html; }
-function twClearPanel(){ for(const id of ["twText","twKana","twRomaji","twCardNow"]) $(id).innerHTML="&nbsp;"; $("twPanel").classList.remove("fog"); }
+function twClearPanel(msg){ for(const id of ["twText","twKana","twCardNow"]) $(id).innerHTML="&nbsp;"; $("twRomaji").innerHTML=""; $("twPanel").classList.remove("fog"); if(msg) $("twText").innerHTML=`<div class="idle">${msg}</div>`; }
 
 function twStart(){
   const C=TW_CONF, deck=[];
@@ -6437,7 +6547,7 @@ function twTurnStart(){
   tw.phase="select"; tw.blk=0; tw.energy=TW_CONF.energy; tw.sel=[];
   tw.deb=tw.nextDeb; tw.nextDeb={};
   twDraw(TW_CONF.hand);
-  twClearPanel();
+  twClearPanel("カードを選んで Enter");
   twRenderAll();
 }
 const twCanPlay = (c,spent=0) => { const d=twC(c); return !d.curse && d.cost<=tw.energy-spent; };
@@ -6470,7 +6580,7 @@ function twNextCard(){
   twSetWord(); twRenderAll();
 }
 function twAfterQueue(){
-  twClearPanel();
+  twClearPanel("つづけて選ぶか、E でターン終了");
   if(tw.phase!=="type") return;
   tw.phase="select";
   if(!tw.hand.some(c=>twCanPlay(c))){ twEndTurn(); return; }   // もう使えるカードがない: 自動でターン終了
@@ -6482,7 +6592,7 @@ function twSetWord(){
   setWord(w.k);
   $("twText").textContent=w.t;
   $("twKana").textContent=w.t===w.k?"\u00a0":w.k;
-  $("twPanel").classList.toggle("fog", !!tw.deb.fog);
+  $("twPanel").classList.toggle("fog", !!tw.deb.fog);   // 霧: よみがなとローマ字が見えない
   $("twCardNow").innerHTML=`<b>${d.nm}</b>${d.words>1?` ${cd.wi+1}/${d.words}語`:""}${tw.queue.length?` ・ あと${tw.queue.length}枚`:""}`;
   twRenderRomaji();
 }
@@ -6563,7 +6673,7 @@ function twKill(){
 function twEndTurn(){
   if(!tw || (tw.phase!=="select" && tw.phase!=="type")) return;
   tw.disc.push(...tw.hand); tw.hand=[]; tw.sel=[]; tw.deb={};
-  tw.phase="enemy"; twClearPanel(); twRenderAll();
+  tw.phase="enemy"; twClearPanel("敵の番…"); twRenderAll();
   twLater(TW_CONF.enemyWait, twEnemyAct);
 }
 function twEnemyAct(){
@@ -6621,6 +6731,28 @@ function twRenderTop(){
   $("twHpBarW").classList.toggle("low", tw.hp<=tw.maxHp*0.3);
   $("twFloor").textContent=tw.floor; $("twFloors").textContent=TW_CONF.floors;
   $("twShim").textContent="+"+Math.round(tw.shimari*100)+"%";
+  twRenderClimb(tw.floor, tw.phase==="end" && tw.hp>0);
+}
+/* 左の目盛り: 千年ネジの木の幹。ネジ山のらせんと、階ごとの節。今いる節にピングーちゃん */
+function twRenderClimb(f, top){
+  const N=TW_CONF.floors, H=520, y=i=>H-30-(i-1)*(H-90)/(N-1);
+  let g=`<svg viewBox="0 0 78 ${H}"><defs><linearGradient id="twTr" x1="0" x2="1"><stop offset="0" stop-color="#2c1f15"/><stop offset=".45" stop-color="#6e4a2c"/><stop offset="1" stop-color="#24180f"/></linearGradient></defs>`;
+  g+=`<path d="M39 ${H} L39 40" stroke="url(#twTr)" stroke-width="26" stroke-linecap="round"/>`;
+  for(let yy=H-10; yy>46; yy-=16) g+=`<path d="M27 ${yy} L51 ${yy-9}" stroke="rgba(224,180,86,.22)" stroke-width="2"/>`;   // ネジ山
+  g+=`<circle cx="39" cy="26" r="20" fill="#3f6a2c"/><circle cx="26" cy="34" r="13" fill="#4f7a35"/><circle cx="52" cy="34" r="13" fill="#4f7a35"/><circle cx="39" cy="18" r="12" fill="#6f9a4a"/>`;   // てっぺんの葉
+  for(let i=1;i<=N;i++){
+    const done=i<f || top, cur=i===f && !top;
+    g+=`<circle cx="39" cy="${y(i)}" r="${cur?9:6}" fill="${done?"#b9e28c":cur?"#e0b456":"#2a1d12"}" stroke="${cur?"#fff0c0":"#c99d6a"}" stroke-width="${cur?2.5:1.5}"/>`;
+    g+=`<text x="${i%2?8:70}" y="${y(i)+4}" font-size="11" text-anchor="middle" fill="${cur?"#e0b456":"#bcae92"}" font-family="sans-serif">${i}</text>`;
+  }
+  const py = top ? 26 : y(Math.min(f,N));
+  g+=`<text x="39" y="${py-12}" font-size="20" text-anchor="middle">🐧</text></svg>`;
+  $("twClimb").innerHTML=g;
+}
+function twLeaves(){
+  const el=$("twLeaves"); if(!el || el.childElementCount) return;
+  const R=Math.random, f=n=>n.toFixed(1);
+  el.innerHTML=Array.from({length:14},()=>`<i style="left:${f(R()*100)}%;--s:${f(8+R()*10)}px;--x:${f(R()*30-15)}vw;--r:${(R()*720-360)|0}deg;animation-duration:${f(14+R()*14)}s;animation-delay:${f(-R()*28)}s"></i>`).join("");
 }
 function twRenderEnemy(){
   if(!tw) return;
@@ -6629,7 +6761,7 @@ function twRenderEnemy(){
   $("twEHp").textContent=e.hp; $("twEHpMax").textContent=e.max;
   $("twEBlk").textContent=e.blk?`🛡️${e.blk}`:""; $("twEStr").textContent=e.str?`💪+${e.str}`:"";
   $("twEHpBar").style.width=(e.hp/e.max*100)+"%";
-  $("twIntent").innerHTML = tw.phase==="clear"||tw.phase==="end" ? "&nbsp;" : twIntentHTML(e);
+  $("twIntent").innerHTML = tw.phase==="clear"||tw.phase==="end" ? "" : twIntentHTML(e);
 }
 function twRenderHand(){
   if(!tw){ $("twHand").innerHTML=""; return; }
@@ -6637,10 +6769,11 @@ function twRenderHand(){
   $("twHand").innerHTML=tw.hand.map((c,i)=>{
     const d=twC(c), at=tw.sel.indexOf(i), ok=at>=0 || (tw.phase==="select" && twCanPlay(c,spent));
     return `<button type="button" class="tw-card k-${c.k}${d.curse?" curse":""}${at>=0?" on":""}${ok?"":" no"}" data-i="${i}" tabindex="-1">
-      <div class="t">${d.nm}${d.curse?"":`<span class="c">${d.cost}</span>`}</div><div class="d">${d.d}</div>
-      ${i<9?`<span class="k">${i+1}</span>`:""}${at>=0?`<span class="q">${at+1}</span>`:""}</button>`;
+      ${d.curse?"":`<span class="c">${d.cost}</span>`}${i<9?`<span class="k">${i+1}</span>`:""}
+      <span class="ic">${TW_CONF.icons[c.k]||""}</span><div class="t">${d.nm}</div><div class="d">${d.d}</div>
+      ${at>=0?`<span class="q">${at+1}</span>`:""}</button>`;
   }).join("");
-  $("twEn").textContent=`${tw.energy-(tw.phase==="select"?spent:0)}/${TW_CONF.energy}`;
+  { const left=tw.energy-(tw.phase==="select"?spent:0); let h='<span class="lb">ネジ力</span>'; for(let i=0;i<TW_CONF.energy;i++) h+=`<i class="tw-nut${i<left?"":" off"}"></i>`; $("twEn").innerHTML=h; }
   $("twPiles").textContent=`山札 ${tw.draw.length} ・ 捨て札 ${tw.disc.length}`;
   const deb=tw.phase==="enemy"||tw.phase==="clear" ? tw.nextDeb : tw.deb;
   $("twDebuff").textContent=Object.keys(deb).map(k=>TW_DEB[k].split("(")[0]).join(" ")+(Object.keys(deb).length?(tw.phase==="enemy"?" (次のターン)":" (このターン)"):"");
