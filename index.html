@@ -3796,6 +3796,32 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-menu .mi.sel{border-color:#4f8a30; box-shadow:0 3px 0 #4f7a35, 0 0 0 3px rgba(185,226,140,.9); transform:translateX(4px)}
 .tw-menu .mi.sel b::before{content:"▶ "; color:#4f8a30; font-size:.85em}
 .tw-board.fox .tw-romaji .rest{visibility:hidden}
+.tw-spr{image-rendering:pixelated; width:clamp(100px,19vh,156px); height:auto; display:block}
+.tw-enemy.boss .tw-spr{width:clamp(130px,24vh,196px)}
+.tw-eic{position:relative}
+.tw-eic .eic2{position:absolute; right:-.4rem; top:-.2rem; font-size:1.4rem; filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.tw-dex .dr .ic .tw-spr.sm{width:32px}
+.tw-backrow{display:flex; justify-content:center; margin-top:.6rem}
+.tw-back{font:inherit; font-size:.92rem; padding:.4rem 1.2rem; border-radius:999px; border:2px solid #8d6440; background:#fbf3df; color:#3d2816; cursor:pointer; box-shadow:0 3px 0 #8d6440}
+.tw-mini{font:inherit; font-size:.8rem; padding:.1rem .6rem; border-radius:999px; border:1px solid #8d6440; background:#fbf3df; color:#3d2816; cursor:pointer}
+.tw-yn{display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin:.6rem 0 .2rem}
+.tw-yn .mi{display:inline-flex; align-items:center; gap:.4rem; padding:.55rem 1.1rem; border-radius:10px; border:2px solid #b4875a; background:linear-gradient(180deg,#fbf3df,#eadbb6); color:#2a1b10; font:inherit; cursor:pointer; box-shadow:0 3px 0 #8d6440}
+.tw-yn .mi.go{border-color:#4f8a30; box-shadow:0 3px 0 #4f7a35, 0 0 0 2px rgba(185,226,140,.8)}
+.tw-yn .mi b{font-family:'Shippori Mincho',serif}
+.tw-charas{display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin:.5rem 0}
+.tw-cha{position:relative; width:14rem; padding:.9rem .8rem; border-radius:12px; border:2px solid #b4875a; background:linear-gradient(180deg,#fbf3df,#eadbb6); color:#2a1b10; font:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:.3rem; box-shadow:0 4px 0 #8d6440}
+.tw-cha .ic{font-size:2.6rem} .tw-cha b{font-family:'Shippori Mincho',serif; font-size:1.15rem} .tw-cha .d{font-size:.8rem; color:#5a3d24; line-height:1.5}
+.tw-cha .k{position:absolute; left:.5rem; top:.4rem; font-family:'DotGothic16',monospace; font-size:.8rem; color:#8d6440}
+.tw-cha.sel{border-color:#4f8a30; transform:translateY(-4px); box-shadow:0 4px 0 #4f7a35, 0 0 0 3px rgba(185,226,140,.9)}
+/* 英語の問題 */
+.tw-board.quiz .tw-romaji{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; background:none; box-shadow:none; padding:0; letter-spacing:0}
+.tw-ch{font:inherit; font-family:'M PLUS Rounded 1c',sans-serif; font-size:.95rem; padding:.3rem .8rem; border-radius:8px; border:2px solid #6e4a2c; background:#fbf3df; color:#2a1b10; cursor:pointer}
+.tw-ch b{margin-right:.4rem; color:#8d6440; font-family:'DotGothic16',monospace}
+.tw-ch.ok{background:#c8f0a8; border-color:#4f8a30} .tw-ch.ng{background:#f8b8a8; border-color:#b3261b} .tw-ch.x{opacity:.45}
+.tw-qen{font-family:Georgia,serif; letter-spacing:.04em}
+.tw-qfill{font-family:Georgia,serif; font-size:.62em; letter-spacing:0; line-height:1.4; display:inline-block; max-width:44rem}
+.tw-board.m-eng{box-shadow:inset 0 0 0 3px #2a5aa8, inset 0 0 24px rgba(0,0,0,.45), 0 6px 0 #3d2816, 0 0 22px rgba(90,140,230,.4)}
+.tw-board.m-fill{box-shadow:inset 0 0 0 3px #6a3fa8, inset 0 0 24px rgba(0,0,0,.45), 0 6px 0 #3d2816, 0 0 22px rgba(170,120,230,.4)}
 .tw-now{display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center; justify-content:center; margin:.1rem 0 .3rem; font-size:.85rem; color:#5a3d24}
 .tw-now b{color:#2a1b10; font-size:1.05rem}
 .tw-now .hp{display:inline-flex; align-items:center; gap:.4rem}
@@ -4058,7 +4084,7 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
           </div>
           <div class="tw-queue" id="twQueue"></div>
           <div class="tw-me">
-            <div class="tw-pen"><div class="face">🐧</div><div class="who"><div class="n"><span>ピングーちゃん</span><span>体力 <b id="twHp">70</b> / <span id="twHpMax">70</span></span></div><div class="tw-leafbar" id="twHpBarW"><i id="twHpBar"></i></div></div></div>
+            <div class="tw-pen"><div class="face" id="twFace">🐧</div><div class="who"><div class="n"><span id="twChNm">ピングーちゃん</span><span>体力 <b id="twHp">70</b> / <span id="twHpMax">70</span></span></div><div class="tw-leafbar" id="twHpBarW"><i id="twHpBar"></i></div></div></div>
             <div class="tw-stats">
               <span class="tw-chip blk">🛡️ 守り <b id="twBlk">0</b></span>
               <span class="tw-chip cmb" title="ノーミスで打ち切った語が続いた数。続くほど攻撃が上がる。ミスで0に戻る">ノーミス <b id="twCombo">0</b></span>
@@ -4066,7 +4092,7 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
             </div>
             <div class="tw-kit" id="twKit" title="Tab で詳しく"></div>
           </div>
-          <div class="tw-foot"><span class="tw-help" id="twHelp">&nbsp;</span><button class="btn" id="twQuit" tabindex="-1">やめる <span class="kbdh">Esc</span></button></div>
+          <div class="tw-foot"><span class="tw-help" id="twHelp">&nbsp;</span><button class="btn" id="twQuit" tabindex="-1">中断して入口へ <span class="kbdh">Esc</span></button></div>
           <div class="tw-ov" id="twOv" hidden><div class="box" id="twOvBox"></div></div>
         </div>
       </div>
@@ -6540,7 +6566,11 @@ const TW_CONF = {
   missDown: 0.10,           // 1ミスで、その語の威力が落ちる割合
   enemyWait: 1.0,           // 敵の番の間(秒)
   floorWait: 1.2,           // 敵を倒してから報酬まで(秒)
-  chara: { nm:"ピングーちゃん", missDown:0.05, freeMiss:1 },   // ミスで落ちる威力が半分・各語の最初のミスは数えない
+  /* キャラ。missDown: 1ミスで落ちる威力 / freeMiss: 各語で数えないミスの数 / typeMul: 打ち込みの威力 / choices: 英語の問題の選択肢の数 / start: はじめから混ざる印 */
+  charas: {
+    pingu: { nm:"ピングーちゃん", ic:"🐧", missDown:0.05, freeMiss:1, typeMul:1,   choices:4, start:[], d:"ミスで落ちる威力が半分。各語の最初のミスは数えない" },
+    toe:   { nm:"TOEくん",       ic:"🎓", missDown:0.10, freeMiss:0, typeMul:0.8, choices:3, start:["eng","fill"], d:"英語の問題の選択肢が1つ少ない(3択)。はじめから英単語・穴埋めの印が混ざる。打ち込みの威力は×0.8" },
+  },
   /* 印。base: はじめから混ざる / w: 出やすさ。攻撃の印(atk:true)には、連打・部品などの攻撃の倍率がかかる */
   marks: {
     atk:   { nm:"攻撃",       ic:"⚔️", base:true, w:55, atk:true, mul:1,   d:"打鍵数×1 のダメージ" },
@@ -6566,6 +6596,8 @@ const TW_CONF = {
     sleep: { nm:"眠り",       ic:"💤", w:7, d:"敵が次の行動をとばす確率 +15%(重ねられる・最大60%)" },
     reckless:{ nm:"捨て身",   ic:"🩸", w:7, atk:true, mul:2.5, d:"打鍵数×2.5 のダメージ。自分も3ダメージ" },
     charge:{ nm:"ため",       ic:"🔋", w:8, d:"次のラッシュの砂時計 +2秒" },
+    eng:   { nm:"英単語",     ic:"📘", w:10, atk:true, quiz:"mean", dmg0:20, per:2, d:"英単語の意味を4択で答える(1〜4キーかクリック)。正解で 20+階×2 のダメージ" },
+    fill:  { nm:"穴埋め",     ic:"📝", w:8, atk:true, quiz:"fill", dmg0:28, per:3, d:"英文の空所に入る語を4択で答える。正解で 28+階×3 のダメージ" },
   },
   /* 部品: その登頂のあいだずっと効く。鍛えると lv が上がる */
   relics: {
@@ -6589,6 +6621,7 @@ const TW_CONF = {
     vigor: { nm:"樹液の実",     ic:"🍯", v:12, d:"最大体力 +12(そのぶん体力も戻る)" },
   },
   camp: { heal:0.3 },       // 焚き火で休むと、最大体力の30%戻る
+  eliteFrom: 3, eliteRate: 0.2,   // この階から、ときどき「じまん」の個体(たいりょくじまん: 体力1.3倍 / いかりじまん: 毎ターン攻撃+1)。倒すと報酬が1つ多い
   /* 敵: moves を順にくり返す。v は階で強くなる。traits は持っている性質。
      atk 攻撃(v ダメージを n 回) / blk 守り / str 強化 / heal 自分を v% 回復 / steal 次のラッシュ −v秒 / mimic 前のラッシュで与えたダメージの v 倍を返す
      そのほか(fog rev roll drunk long spore bite swap mirror sticky fast ojama party dry)は、次のラッシュにかかる妨害 */
@@ -6658,6 +6691,7 @@ const twLoad = () => { try{ return JSON.parse(localStorage.getItem(TW_KEY)||"{}"
 const twSave = o => { try{ localStorage.setItem(TW_KEY, JSON.stringify(Object.assign(twLoad(), o))); }catch(e){} };
 const twLater = (sec,fn) => { const g=tw && tw.gen; setTimeout(()=>{ if(tw && tw.gen===g) fn(); }, sec*1000); };   // やめたあとに動かない
 const twRel = k => (tw && tw.relics[k]) || 0;
+const twCh = () => TW_CONF.charas[(tw && tw.ch) || "pingu"] || TW_CONF.charas.pingu;   // 今のキャラ
 /* 図鑑の記録: e 敵(met 会った・beat 倒した) / m 印 / r 部品 */
 function twDex(kind,key,what){ try{ const d=twLoad(), x=d.dex||{}, g=x[kind]=x[kind]||{}, o=g[key]=g[key]||{}; o[what||"got"]=(o[what||"got"]||0)+1; twSave({ dex:x }); }catch(e){} }   // 部品の lv(持っていなければ 0)
 const twML = k => 1+TW_CONF.forge*((tw.marks[k]&&tw.marks[k].lv)||0);   // 印の強さ(鍛えた分)
@@ -6683,10 +6717,47 @@ function twEnemyFor(f){
   const key = (tw.forceEnemy && C.enemies[tw.forceEnemy]) ? tw.forceEnemy : pool[Math.floor(Math.random()*pool.length)];
   tw.seen.add(key); twDex("e",key,"met");
   const e=C.enemies[key], base=C.enemyHp*Math.pow(C.enemyHpGrow,f-1)*e.hp*(boss?C.bossHp:1);
-  const hp=Math.round(base);
-  return { key, nm:e.nm, ic:e.ic, boss:!!e.boss, hp, max:hp, blk:0, str:0, mi:0, pow:1+C.enemyPow*(f-1),
+  const elite = !e.boss && f>=C.eliteFrom && Math.random()<C.eliteRate ? (Math.random()<0.5?"tough":"angry") : "";   // じまんの個体(モンスターリーグ ファクトリーの、たいりょくじまん・せいちょうじまん)
+  const hp=Math.round(base*(elite==="tough"?1.3:1));
+  if(elite) twDex("e",key,"elite");
+  return { key, nm:e.nm, ic:e.ic, boss:!!e.boss, hp, max:hp, blk:0, str:0, mi:0, pow:1+C.enemyPow*(f-1), elite,
     traits:Object.assign({},e.traits||{}), lives:(e.traits&&e.traits.lives)||1, burn:[], weak:0, phase:1, drunkLv:0 };
 }
+/* 敵のドット絵: モンスターリーグ ファクトリーの作り方(名前から決まる 16×16 の左右対称の生きもの)。[地の色, 2つめの色, 大きさ] */
+const TW_SPR={ rust:["#b0602a","#6e3a1a",3.6], crow:["#3a3a55","#e8c93f",3.4], nut:["#8a96a8","#4c5563",3.9], frog:["#5cb85c","#e8e070",3.6], tokuri:["#e8e0d0","#4a90d9",3.7],
+  worm:["#e8a0a0","#b05a6a",3.0], shroom:["#e4574a","#f7f1dc",3.8], rat:["#9a9aa8","#f0a0b0",3.2], chame:["#6fd06f","#e8c93f",3.6], ladybug:["#e04848","#222222",3.3],
+  bat:["#5a4a78","#c89cff",3.6], drop:["#6fd0f0","#e8f8ff",3.5], slime:["#6abf3a","#c8f060",4.1], clock:["#d9b23a","#7a5a20",3.6], ojama:["#aeb8c6","#59616e",3.6],
+  tanuki:["#8a6a4a","#e8d0a0",4.0], bignut:["#6e5a48","#b98a5a",4.5], tanzaku:["#e8d080","#c04040",3.4], shadow:["#2a2a38","#6a5ae0",4.0], cherry:["#e0304a","#4a9a3a",3.4],
+  fox:["#e8a040","#fff0d0",3.8], spider:["#3a3044","#c04040",3.8], parrot:["#4ac06a","#e04848",3.6],
+  core:["#6e4a2c","#7fae5a",4.9], barrel:["#8a5a2a","#c9a24b",4.9], snake:["#4a8a3a","#c8c040",4.9] };
+function twMul32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function twShade(hex,amt){ const n=parseInt(hex.slice(1),16), c=v=>Math.max(0,Math.min(255,v+amt)); return `rgb(${c(n>>16)},${c((n>>8)&255)},${c(n&255)})`; }
+const twSprCache={};
+function twSpr(key){
+  if(twSprCache[key]) return twSprCache[key];
+  const [base,c2,R]=TW_SPR[key]||["#8a96a8",null,3.6];
+  let seed=7; for(const ch of key) seed=(seed*31+ch.charCodeAt(0))|0;
+  const rnd=twMul32(seed), S=16;
+  let g=Array.from({length:S},()=>Array(S).fill(0));
+  for(let y=2;y<=13;y++) for(let x=2;x<=7;x++){
+    const dist=Math.hypot((x-7.5)/R,(y-8)/(R*1.15));
+    if(dist<0.78) g[y][x]=1; else if(dist<1.25 && rnd()<0.55) g[y][x]=1;
+  }
+  { const ng=g.map(r=>r.slice()); for(let y=1;y<15;y++) for(let x=1;x<=7;x++){ let c=0; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) c+=g[y+dy][x+dx]; ng[y][x]=c>=5?1:(c<=1?0:g[y][x]); } g=ng; }
+  for(let y=0;y<S;y++) for(let x=0;x<=7;x++) g[y][15-x]=g[y][x];
+  let eyeY=7; for(let y=2;y<14;y++){ if(g[y].reduce((a,b)=>a+b,0)>=4){ eyeY=Math.max(4,Math.min(10,y+2)); break; } }
+  let eyeX=5; for(const x of [5,4,6,3]){ if(g[eyeY][x]){ eyeX=x; break; } }
+  const cv=document.createElement("canvas"); cv.width=S; cv.height=S; const ctx=cv.getContext("2d");
+  const dark=twShade(base,-48), light=twShade(base,44);
+  for(let y=0;y<S;y++) for(let x=0;x<S;x++){ if(!g[y][x]) continue;
+    let col=base; if(c2 && ((x+2*y+seed)%7+7)%7<2) col=c2;
+    if(y===15||!g[y+1][x]) col=dark; else if(y===0||!g[y-1][x]) col=light;
+    ctx.fillStyle=col; ctx.fillRect(x,y,1,1); }
+  ctx.fillStyle="#1c1c28"; ctx.fillRect(eyeX,eyeY,1,1); ctx.fillRect(15-eyeX,eyeY,1,1);
+  if(TW_CONF.enemies[key] && TW_CONF.enemies[key].boss){ ctx.fillStyle="#ffd75e"; for(const x of [6,8,10]) ctx.fillRect(x-1,1,1,1); ctx.fillRect(5,2,6,1); }   // ぬしは冠
+  return twSprCache[key]=cv.toDataURL();
+}
+const twSprImg = (key,cls) => `<img class="tw-spr${cls?" "+cls:""}" src="${twSpr(key)}" alt="">`;
 const twMoves = e => TW_CONF.enemies[e.key].moves;
 const twMove = e => twMoves(e)[e.mi % twMoves(e).length];
 const twVal = (e,v) => Math.round(v*e.pow);
@@ -6771,8 +6842,28 @@ function twMark(){
   for(const k of ks){ if((r-=wt(k))<0) return k; }
   return "atk";
 }
+/* 英語の問題(TOEIC の単語から。リスニングはなし)。階でレベルが上がる */
+const TW_TQ_LV=["b1","b1","b2","b3","470","630","730","860","990","990","i1"];
+function twQuiz(kind){
+  const lv=TW_TQ_LV[Math.min(TW_TQ_LV.length-1,tw.floor-1)], n=twCh().choices||4;
+  let pool=TQ.filter(w=>w.lv===lv); if(pool.length<8) pool=TQ;
+  const sh=a=>twShuffle(a.slice());
+  if(kind==="fill"){
+    const fp=pool.filter(w=>TQ_SENT[w.en]); const w=fp[Math.floor(Math.random()*fp.length)] || TQ.find(x=>TQ_SENT[x.en]);
+    const S=TQ_SENT[w.en], m=/\[([^\]]+)\]/.exec(S[0]), ans=m?m[1]:w.en;
+    const wr=sh(S[1].split("/").filter(x=>x && x!==ans)).slice(0,n-1);
+    const ch=sh([ans,...wr]);
+    return { kind, q:S[0].replace(/\[[^\]]+\]/,"＿＿＿＿"), sub:S[2]||"", ch, ans:ch.indexOf(ans), en:w.en };
+  }
+  const w=pool[Math.floor(Math.random()*pool.length)], ans=w.means[0].j;
+  const wr=sh(pool.filter(x=>x!==w && x.means[0].j!==ans).map(x=>x.means[0].j)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,n-1);
+  const ch=sh([ans,...wr]);
+  return { kind, q:w.en, sub:w.pos?`(${w.pos})`:"", ch, ans:ch.indexOf(ans), en:w.en };
+}
 function twItem(){
-  const w=twWord(), m=twMark(); let a=m;
+  const m0=twMark();
+  if(TW_CONF.marks[m0].quiz){ const qz=twQuiz(TW_CONF.marks[m0].quiz); return { w:{ t:(qz.kind==="fill"?"📝 ":"📘 ")+qz.en, k:"" }, m:m0, a:m0, quiz:qz }; }
+  const w=twWord(), m=m0; let a=m;
   if(tw.deb.trap && Math.random()<0.25) return { w, m:"trap", a:"trap" };   // ネジ罠
   if(tw.deb.trick && Math.random()<0.35){ const ks=Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && k!==m); if(ks.length) a=ks[Math.floor(Math.random()*ks.length)]; }   // すり替え: 本当の効果は別の印
   return { w, m, a };
@@ -6783,33 +6874,79 @@ function twOpen(){
   if(!TW_ON) return;
   tw=null; show("tower"); twLeaves(); twIntro();
 }
-/* はじめの画面: メニュー */
-const TW_MENU=[ ["go","🧗","登りはじめる","幹の中の洞を、てっぺんのぬしまで"], ["dex","📖","図鑑","会った敵・手に入れた印と部品"], ["how","❔","遊び方","ラッシュ・印・報酬のこと"], ["home","🏠","ホームへ",""] ];
-let twMenuSel=0, twHowOn=false;
+/* はじめの画面: メニュー。中断セーブがあれば「つづきから」 */
+let twMenuSel=0, twView=null, twCharaSel=0;
+const TW_CHARA_KEYS=["pingu","toe"];
+function twMenuItems(){
+  const r=twRunLoad(), it=[];
+  if(r) it.push(["resume","▶️","つづきから",`${r.floor>=TW_CONF.floors?"ぬし":r.floor+"階"} ・ 体力 ${r.hp}/${r.maxHp} ・ ${(TW_CONF.charas[r.ch]||TW_CONF.charas.pingu).nm}`]);
+  it.push(["go","🧗",r?"はじめから登る":"登りはじめる","幹の中の洞を、てっぺんのぬしまで"],["dex","📖","図鑑","会った敵・手に入れた印と部品"],["how","❔","遊び方","ラッシュ・印・報酬のこと"],["home","🏠","ホームへ",""]);
+  return it;
+}
 function twIntro(){
-  const d=twLoad(), best=d.best||0;
-  twMenuSel=Math.min(twMenuSel,TW_MENU.length-1); twHowOn=false;
+  const d=twLoad(), best=d.best||0, M=twMenuItems();
+  twView="menu"; twMenuSel=Math.min(twMenuSel,M.length-1);
   twOv(`<div class="tw-title"><div class="sm">千年かけて育った、ネジの木の幹の中へ</div><h2>千年ネジの木タワー</h2><div class="sm">${TW_CONF.floors}階のぬしを目指して、打ち込みで登れ</div></div>
-    <div class="tw-menu">${TW_MENU.map(([k,ic,nm,d],i)=>`<button type="button" class="mi${i===twMenuSel?" sel":""}" data-m="${k}" tabindex="-1"><span class="ic">${ic}</span><b>${nm}</b><small>${d}</small></button>`).join("")}</div>
+    <div class="tw-menu">${M.map(([k,ic,nm,dd],i)=>`<button type="button" class="mi${i===twMenuSel?" sel":""}" data-act="menu" data-v="${k}" tabindex="-1"><span class="ic">${ic}</span><b>${nm}</b><small>${dd}</small></button>`).join("")}</div>
     <p class="sub">${best?`これまでの最高: <b>${best>=TW_CONF.floors?"登頂":best+"階"}</b> ・ `:""}<span class="kbdh">↑</span><span class="kbdh">↓</span> 選ぶ ・ <span class="kbdh">Enter</span> 決める</p>`);
   $("twOvBox").classList.add("menu");
   twBoardMsg(""); twRenderClimb(1,false); $("twQueue").innerHTML=""; $("twHelp").innerHTML="&nbsp;"; $("twDebuff").innerHTML=""; $("twKit").innerHTML=""; twRenderTime(TW_CONF.rush,TW_CONF.rush,false);
 }
 function twMenuGo(k){
-  if(k==="go") twStart();
+  if(k==="resume") twResume();
+  else if(k==="go"){ if(twRunLoad()) twConfirmNew(); else twChara(); }
   else if(k==="dex") twDexOpen("e");
   else if(k==="how") twHow();
-  else if(k==="home") twQuit();
+  else if(k==="home") twQuit(true);
+}
+function twBackBtn(t){ return `<div class="tw-backrow"><button type="button" class="tw-back" data-act="back" tabindex="-1">← ${t||"もどる"} <span class="kbdh">Esc</span></button></div>`; }
+function twConfirmNew(){
+  const r=twRunLoad(); twView="confirm";
+  twOv(`<h2>はじめから登りますか?</h2><p class="sub">中断セーブ(${r.floor>=TW_CONF.floors?"ぬし":r.floor+"階"}・体力 ${r.hp}/${r.maxHp})は消えます</p>
+    <div class="tw-yn"><button type="button" class="mi" data-act="newYes" tabindex="-1"><b>はじめから登る</b></button><button type="button" class="mi" data-act="back" tabindex="-1"><b>やめる</b></button></div>`);
+}
+function twChara(){
+  twView="chara";
+  const C=TW_CONF.charas;
+  twOv(`<h2>だれで登る?</h2>
+    <div class="tw-charas">${TW_CHARA_KEYS.map((k,i)=>{ const c=C[k]; return `<button type="button" class="tw-cha${i===twCharaSel?" sel":""}" data-act="chara" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="ic">${c.ic}</span><b>${c.nm}</b><span class="d">${c.d}</span></button>`; }).join("")}</div>
+    <div class="tw-yn"><button type="button" class="mi go" data-act="charaGo" tabindex="-1"><b>🧗 この子で登る</b> <span class="kbdh">Enter</span></button></div>
+    ${twBackBtn()}`);
+  $("twOvBox").classList.add("wide");
 }
 function twHow(){
-  twHowOn=true;
+  twView="how";
   twOv(`<h2>遊び方</h2>
     <p class="sub">敵の頭の上に「次の行動」が出ます。見てから <span class="kbdh">Enter</span> でラッシュ開始。${TW_CONF.rush}秒の砂時計が切れるまで、流れてくる語を打ち続けます。</p>
-    <p class="sub">語には印が付いていて、打ち切ると効果が出ます(⚔️ 攻撃・🛡️ 守り・⏳ 時間・✨ 回復 …)。要らない語は <span class="kbdh">Space</span> で飛ばせます(−${TW_CONF.skipCost}秒)。</p>
+    <p class="sub">語には印が付いていて、打ち切ると効果が出ます(⚔️ 攻撃・🛡️ 守り・⏳ 時間・✨ 回復 …)。📘 英単語・📝 穴埋めの印は、打たずに <span class="kbdh">1</span>〜<span class="kbdh">4</span> で答えます。要らない語は <span class="kbdh">Space</span> で飛ばせます(−${TW_CONF.skipCost}秒)。</p>
     <p class="sub">ノーミスで打ち続けると攻撃が上がり、速く打つほど威力が上がります。ミスすると、続いた数は0に戻ります。</p>
     <p class="sub">敵を倒すと、報酬を1つ選べます(部品・新しい印・印の強化・その場の助け)。5階と10階のあとは焚き火で、休む・鍛える・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
-    <p class="sub">🐧 ピングーちゃん: ミスで落ちる威力が半分。各語の最初のミスは数えない</p>
-    <p><span class="kbdh">Esc</span> もどる</p>`);
+    <p class="sub">途中でやめても、つぎに入口から「つづきから」で続きを登れます(ラッシュの途中でやめたときは、そのラッシュは時間切れになります)。</p>
+    ${twBackBtn()}`);
+}
+/* ---- 中断セーブ: 入口からつづきを登れる。ターンごとに自動で残す(モンスターリーグ ファクトリーと同じ) ---- */
+const TW_SAVE="nejiuchi:towerRun";
+function twRunLoad(){ try{ const o=JSON.parse(localStorage.getItem(TW_SAVE)||"null"); return o && o.v===1 ? o : null; }catch(e){ return null; } }
+function twRunClear(){ try{ localStorage.removeItem(TW_SAVE); }catch(e){} }
+function twRunSave(sp){
+  if(!tw) return;
+  try{
+    const o=Object.assign({}, tw, { v:1, sp, used:[...tw.used], seen:[...tw.seen], cur:null, q:[], raf:0, info:false });
+    delete o.gen;
+    localStorage.setItem(TW_SAVE, JSON.stringify(o));
+  }catch(e){}
+}
+function twResume(){
+  const o=twRunLoad(); if(!o){ twIntro(); return; }
+  tw=Object.assign(o,{ gen:((tw&&tw.gen)||0)+1, used:new Set(o.used||[]), seen:new Set(o.seen||[]), q:[], cur:null, raf:0, info:false, opts:null });
+  twView=null; twOv("");
+  beep(660,.08,"triangle",.05);
+  if(o.sp==="rush"){   // ラッシュの途中でやめた: そのラッシュは時間切れ
+    tw.phase="enemy"; tw.deb={}; twBoardMsg("中断したラッシュは時間切れ — 敵の番"); twRenderAll(); twLater(1.2, twEnemyAct); return;
+  }
+  if(o.sp==="reward" && o.opts){ tw.phase="reward"; twShowPick(`${tw.floor}階 突破! 報酬を1つ`, "", o.opts); twRenderAll(); return; }
+  if(o.sp==="camp"){ twCamp(); return; }
+  twReady();
 }
 function twOv(html){ $("twOvBox").className="box"; $("twOvBox").innerHTML=html; $("twOv").hidden=!html; }
 function twBoardMsg(msg){
@@ -6817,18 +6954,20 @@ function twBoardMsg(msg){
   const p=$("twPanel"); p.className="tw-board";
   if(msg) $("twText").innerHTML=`<div class="idle">${msg}</div>`;
 }
-function twStart(){
-  const C=TW_CONF, marks={};
-  for(const k of Object.keys(C.marks)) marks[k]={ on:!!C.marks[k].base, lv:0, wm:1 };
+function twStart(ch){
+  const C=TW_CONF, marks={}; ch = C.charas[ch] ? ch : (tw && tw.ch) || "pingu";
+  twRunClear(); twView=null;
+  for(const k of Object.keys(C.marks)) marks[k]={ on:!!C.marks[k].base || C.charas[ch].start.includes(k), lv:0, wm:1 };
   tw={ gen:(tw&&tw.gen||0)+1, floor:1, hp:C.hp, maxHp:C.hp, blk:0, rootBlk:0, phase:"ready", combo:0, deb:{}, nextDeb:{},
        marks, relics:{}, rushBase:C.rush, keys:0, sentKeys:0, words:0, used:new Set(), seen:new Set(), t0:Date.now(), q:[], cur:null,
-       left:0, total:0, raf:0, rushDmg:0, lastRushDmg:0, sel:0, opts:null, info:false, forceEnemy:null };
-  for(const k of Object.keys(C.marks)) if(C.marks[k].base) twDex("m",k);
+       left:0, total:0, raf:0, rushDmg:0, lastRushDmg:0, sel:0, opts:null, info:false, forceEnemy:null, ch };
+  for(const k of Object.keys(C.marks)) if(marks[k].on) twDex("m",k);
   tw.enemy=twEnemyFor(1);
   twOv(""); twReady();
 }
 function twReady(){
   tw.phase="ready"; tw.cur=null; tw.q=[];
+  twRunSave("ready");
   const ph=twPhase(tw.enemy);
   twBoardMsg(`<span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}`);
   $("twQueue").innerHTML="";
@@ -6849,6 +6988,7 @@ function twRushStart(){
   if(tw.charge){ tw.left+=tw.charge; tw.total=tw.left; tw.charge=0; }   // ための印
   tw.phase="rush"; tw.last=performance.now();
   tw.q=[twItem(),twItem(),twItem()];
+  twRunSave("rush");   // ここでやめたら、このラッシュは時間切れ(やり直しはできない)
   twSetWord();
   twRenderAll();
   tw.raf=requestAnimationFrame(twLoop);
@@ -6886,6 +7026,16 @@ function twRushEnd(){
 }
 function twSetWord(){
   const it=tw.q[0], w=it.w, D=tw.deb;
+  if(it.quiz){   // 英語の問題: 打たずに数字で答える
+    const Q=it.quiz, M=twMk(it.m);
+    tw.cur={ it, quiz:Q, ts:performance.now() };
+    const p=$("twPanel"); p.className="tw-board quiz m-"+it.m;
+    $("twCardNow").innerHTML=`<b>${M.ic} ${M.nm}${tw.chain?" ×2(連鎖)":""}</b> <i>1〜${Q.ch.length} で答える</i>`;
+    $("twText").innerHTML=`<span class="${Q.kind==="fill"?"tw-qfill":"tw-qen"}">${escH(Q.q)}</span>`;
+    $("twKana").textContent=Q.kind==="fill"?"空所に入る語は?":"の意味は?";
+    $("twRomaji").innerHTML=Q.ch.map((c,i)=>`<button type="button" class="tw-ch" data-act="ans" data-v="${i}" tabindex="-1"><b>${i+1}</b>${escH(c)}</button>`).join("");
+    twRenderQueue(); return;
+  }
   tw.cur={ it, keys:0, miss:0, free:0, ts:performance.now() };
   setWord(w.k);
   const M=twMk(it.m);
@@ -6906,6 +7056,36 @@ function twSetWord(){
     $("twKana").textContent=w.fake ? w.fake : w.t===w.k?"\u00a0":w.k;   // 化け狐: 嘘のよみがな
   }
   twRenderRomaji(); twRenderQueue();
+}
+/* 英語の問題に答える */
+function twAnswer(i){
+  if(!tw || tw.phase!=="rush" || !tw.cur || !tw.cur.quiz || tw.cur.done) return;
+  const cd=tw.cur, Q=cd.quiz, it=cd.it, C=TW_CONF, M=C.marks[it.m];
+  if(i<0 || i>=Q.ch.length) return;
+  cd.done=true;
+  document.querySelectorAll("#twRomaji .tw-ch").forEach((b,j)=>b.classList.add(j===Q.ans?"ok":j===i?"ng":"x"));
+  if(i!==Q.ans){
+    tw.combo=0; sndMiss(); twPop(`✗ 正解は「${Q.ch[Q.ans]}」`,"time"); twRenderTop();
+    setTimeout(()=>{ if(tw && tw.cur===cd && tw.phase==="rush") twNextWord(); },650); return;
+  }
+  tw.combo++; tw.words++; sndDone();
+  const sec=(performance.now()-cd.ts)/1000, sp = sec<=2.5 ? { nm:"即答", add:0.3 } : sec<=4.5 ? { nm:"早答え", add:0.15 } : null;
+  const ch=tw.chain; tw.chain=false;
+  const e=tw.enemy, ph=twPhase(e);
+  if(e.traits.phases && ph===1){ twPop(`${M.ic} 芯には効かない`,"time"); }
+  else{
+    const cmax=C.combo.max+0.5*twRel("metro");
+    let a=1+Math.min(cmax, C.combo.step*Math.max(0,tw.combo-1));
+    if(tw.hex>0){ tw.hex--; a*=2; }
+    if(twRel("cup") && TW_DRINKS.some(x=>tw.deb[x])) a*=1+0.3*twRel("cup");
+    if(tw.wave>0){ tw.wave--; a*=1.3; }
+    if(tw.deb.dry){ if(/r/i.test(Q.en)) a*=3; else a=0; }   // r抜きの構え: 英語は r の入った単語なら
+    if(ph===3) a*=2;
+    if(a===0) twPop("🐍 はじかれた(r がない)","time");
+    else twHit((M.dmg0+M.per*tw.floor)*a*(1+(sp?sp.add:0))*(ch?2:1)*twML(it.m), sp?" "+sp.nm:"");
+  }
+  twRenderTop();
+  setTimeout(()=>{ if(tw && tw.cur===cd && tw.phase==="rush") twNextWord(); },380);
 }
 function twRenderRomaji(){
   const d=typedRomaji+buf, r=remainingRomaji();
@@ -6939,7 +7119,7 @@ function twKeyType(key){
   if(r==="miss"){
     const p=$("twPanel"); p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake");
     sndMiss();
-    if(C.chara.freeMiss && cd.free<C.chara.freeMiss){ cd.free++; return; }   // ピングーちゃん: 各語の最初のミスは数えない
+    if(twCh().freeMiss && cd.free<twCh().freeMiss){ cd.free++; return; }   // ピングーちゃん: 各語の最初のミスは数えない
     if(tw.oil>0){ tw.oil--; twPop("🧴 錆止め油","time"); return; }          // 錆止め油: ラッシュ最初のミスを数えない
     cd.miss++; tw.combo=0;   // ミスで、ノーミスで続いた数は0に戻る
     if(tw.enemy.traits.curse){ tw.hp=Math.max(0,tw.hp-tw.enemy.traits.curse); twFlash(); if(tw.hp<=0){ twEnd(false); return; } }   // 呪いの短冊
@@ -6954,7 +7134,7 @@ function twKeyType(key){
 function twSpeed(keys,sec){ const kps=keys/Math.max(sec,0.2); return TW_CONF.speed.find(s=>kps>=s.kps) || null; }
 function twWordDone(){
   const cd=tw.cur, C=TW_CONF, it=cd.it;
-  const down=(C.chara.missDown!=null?C.chara.missDown:C.missDown), q=Math.max(0,1-down*cd.miss);
+  const down=(twCh().missDown!=null?twCh().missDown:C.missDown), q=Math.max(0,1-down*cd.miss);
   let sp=twSpeed(cd.keys,(performance.now()-cd.ts)/1000); if(tw.deb.sticky) sp=null;   // ねばねば: 速さのボーナスなし
   tw.words++;
   if(cd.miss===0) tw.combo++;
@@ -6982,7 +7162,7 @@ function twHurtMe(n){
 }
 function twApply(it, cd, q, sp, mul){
   const C=TW_CONF, k=it.a||it.m, M=C.marks[k], w=it.w, e=tw.enemy, ph=twPhase(e);
-  const spAdd=sp?sp.add:0, spTxt=sp?` ${sp.nm}`:"", base=cd.keys*q*(1+spAdd)*mul*twML(k);
+  const spAdd=sp?sp.add:0, spTxt=sp?` ${sp.nm}`:"", base=cd.keys*q*(1+spAdd)*mul*twML(k)*(twCh().typeMul||1);
   if(e.traits.phases && ph===1 && k!=="atk"){ twPop(`${M.ic} 芯には効かない`,"time"); return; }   // 千年の芯 第1段
   if(M.atk){
     const cmax=C.combo.max+0.5*twRel("metro");
@@ -7073,7 +7253,7 @@ function twKill(){
 
 /* ---- 報酬・焚き火 ---- */
 function twRewardOpts(){
-  const C=TW_CONF, n=Math.min(5,3+twRel("key")), cats=[];
+  const C=TW_CONF, n=Math.min(5,3+twRel("key")+(tw.enemy && tw.enemy.elite?1:0)), cats=[];
   const relics=Object.keys(C.relics).filter(k=>!tw.relics[k]).map(k=>({ t:"relic", k }));
   const newm=Object.keys(C.marks).filter(k=>!tw.marks[k].on).map(k=>({ t:"mark", k }));
   const upm=Object.keys(C.marks).filter(k=>tw.marks[k].on).map(k=>({ t:"up", k }));
@@ -7095,8 +7275,8 @@ function twOptHTML(o){
 }
 function twShowPick(title, sub, opts){
   tw.opts=opts; tw.sel=0;
-  twOv(`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="tw-now">${twNowHTML()}</div><div class="tw-picks">${opts.map((o,i)=>{ const h=twOptHTML(o); return `<button type="button" class="tw-pick${i===0?" sel":""}" data-i="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="tag">${h.tag}</span><span class="ic">${h.ic}</span><b>${h.nm}</b><span class="d">${h.d}</span></button>`; }).join("")}</div>
-    <p class="sub"><span class="kbdh">1</span>〜<span class="kbdh">${opts.length}</span> か ←→ と <span class="kbdh">Enter</span> で選ぶ ・ <span class="kbdh">Tab</span> 今の印と部品</p>`);
+  twOv(`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="tw-now">${twNowHTML()}</div><div class="tw-picks">${opts.map((o,i)=>{ const h=twOptHTML(o); return `<button type="button" class="tw-pick${i===0?" sel":""}" data-act="pick" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="tag">${h.tag}</span><span class="ic">${h.ic}</span><b>${h.nm}</b><span class="d">${h.d}</span></button>`; }).join("")}</div>
+    <p class="sub"><span class="kbdh">1</span>〜<span class="kbdh">${opts.length}</span> か ←→ と <span class="kbdh">Enter</span> で選ぶ(クリックでも選べます) ・ <button type="button" class="tw-mini" data-act="info" tabindex="-1">今の印と部品 <span class="kbdh">Tab</span></button></p>`);
   $("twOvBox").classList.add("wide");
 }
 /* 選ぶ画面に出す、今の自分(体力・ラッシュ・印と部品) */
@@ -7104,7 +7284,7 @@ function twNowHTML(){
   const r=tw.hp/tw.maxHp;
   return `<span class="hp">体力 <b>${tw.hp}</b> / ${tw.maxHp}<i class="bar"><i style="width:${(r*100).toFixed(1)}%" class="${r<=.3?"low":""}"></i></i></span><span class="kit">${twKitHTML(false)}</span>`;
 }
-function twReward(){ tw.phase="reward"; twShowPick(`${tw.floor}階 突破! 報酬を1つ`, "", twRewardOpts()); twRenderAll(); }
+function twReward(){ tw.phase="reward"; twShowPick(`${tw.floor}階 突破! 報酬を1つ`, "", twRewardOpts()); twRunSave("reward"); twRenderAll(); }
 function twPickMove(d){ if(!tw.opts) return; tw.sel=(tw.sel+d+tw.opts.length)%tw.opts.length; document.querySelectorAll("#twOvBox .tw-pick").forEach((b,i)=>b.classList.toggle("sel",i===tw.sel)); }
 function twPick(i){
   if(!tw || !tw.opts || i<0 || i>=tw.opts.length) return;
@@ -7140,7 +7320,7 @@ function twPick(i){
   }
 }
 function twCamp(){
-  tw.phase="camp";
+  tw.phase="camp"; twRunSave("camp");
   const C=TW_CONF;
   twShowPick("🔥 焚き火", "ひと息つける。1つだけ選べます", [
     { t:"camp", k:"rest",  v:{ ic:"😴", nm:"休む",   tag:"焚き火", d:`体力が最大の${Math.round(C.camp.heal*100)}%(${Math.round(tw.maxHp*C.camp.heal)})戻る` } },
@@ -7202,7 +7382,8 @@ function twEnemyAct(){
   else if(m.k==="roll"){ tw.nextDeb.roll=m.n||3; beep(260,.15,"sine",.06); say(`次のラッシュに ${TW_DEB.roll[0]}${m.n>3?"(r が"+m.n+"つ)":""}`); }
   else if(m.k==="party"){ tw.nextDeb.party=true; const v=Math.round(e.max*0.08); e.hp=Math.min(e.max,e.hp+v); beep(260,.15,"sine",.06); say(`宴会が始まった(${e.nm}が ${v} 回復・次のラッシュで酔う)`); }
   else { tw.nextDeb[m.k]=true; beep(260,.15,"sine",.06); say(`次のラッシュに ${(TW_DEB[m.k]||[m.k])[0]}(${(TW_DEB[m.k]||["",""])[1]})`); }
-  if(e.traits.booze){ e.drunkLv=Math.min(4,e.drunkLv+1); tw.nextDeb.drunk=Math.max(tw.nextDeb.drunk||0,e.drunkLv); }   // 大酒呑みの古樽: 酔いがどんどん深まる
+  if(e.traits.booze){ e.drunkLv=Math.min(4,e.drunkLv+1); tw.nextDeb.drunk=Math.max(tw.nextDeb.drunk||0,e.drunkLv); }
+  if(e.elite==="angry") e.str+=1;   // いかりじまん: どんどん強くなる   // 大酒呑みの古樽: 酔いがどんどん深まる
   e.mi++;
   twRenderAll();
   if(tw.hp<=0){ twEnd(false); return; }
@@ -7217,6 +7398,7 @@ function twEnd(win){
   const C=TW_CONF, reached=win?C.floors:tw.floor;
   cancelAnimationFrame(tw.raf);
   tw.phase="end"; tw.cur=null; tw.q=[]; tw.opts=null;
+  twRunClear();   // 終わった登頂の中断セーブは消す
   twSendGarden();
   const old=twLoad().best||0, nb=reached>old;
   if(nb) twSave({ best:reached });
@@ -7227,7 +7409,7 @@ function twEnd(win){
     <p class="sub">打ち切った語 ${tw.words}語 ・ 正しく打った ${tw.keys}打 ・ ${Math.floor(sec/60)}分${sec%60}秒</p>
     <div class="tw-kitlist">${twKitHTML(true)}</div>
     <p class="sub">正しく打った分だけ、庭の時間が進みます</p>
-    <p><span class="kbdh">Enter</span> もう一度 ・ <span class="kbdh">Z</span> 図鑑 ・ <span class="kbdh">Esc</span> タワーの入口へ</p>`);
+    <div class="tw-yn"><button type="button" class="mi go" data-act="retry" tabindex="-1"><b>🧗 もう一度</b> <span class="kbdh">Enter</span></button><button type="button" class="mi" data-act="dex" tabindex="-1"><b>📖 図鑑</b> <span class="kbdh">Z</span></button><button type="button" class="mi" data-act="entry" tabindex="-1"><b>🚪 入口へ</b> <span class="kbdh">Esc</span></button></div>`);
   twRenderAll();
 }
 /* ---- 図鑑: 敵・印・部品。会ったもの・手に入れたものだけ中身が見える ---- */
@@ -7245,7 +7427,7 @@ function twMoveTxt(m){
 }
 function twDexHTML(tab){
   const C=TW_CONF, dex=twLoad().dex||{}, g=dex[tab]||{};
-  const tabs=TW_DEX_TABS.map(([k,n])=>`<span class="dt${k===tab?" on":""}">${n} ${Object.keys(dex[k]||{}).length}/${Object.keys(k==="e"?C.enemies:k==="m"?C.marks:C.relics).length}</span>`).join("");
+  const tabs=TW_DEX_TABS.map(([k,n])=>`<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="${k}">${n} ${Object.keys(dex[k]||{}).length}/${Object.keys(k==="e"?C.enemies:k==="m"?C.marks:C.relics).length}</span>`).join("");
   let rows="";
   if(tab==="e"){
     const groups=[["第1層 根の洞",C.pool1],["第2層 幹の洞",C.pool2],["てっぺんのぬし",C.bosses]];
@@ -7254,7 +7436,7 @@ function twDexHTML(tab){
       for(const k of keys){ const E=C.enemies[k], o=g[k];
         if(!o){ rows+=`<div class="dr lock"><span class="ic">❔</span><b>？？？</b><span class="d">まだ会っていない</span></div>`; continue; }
         const tr=E.traits||{}, t=[]; if(tr.shell) t.push(`殻: ${tr.shell}文字未満の語は半分`); if(tr.curse) t.push(`呪い: ミスで${tr.curse}ダメージ`); if(tr.lives) t.push("倒すと、もう1つ出てくる"); if(tr.phases) t.push("3段階で戦い方が変わる"); if(tr.booze) t.push("ターンごとに酔いが深まる");
-        rows+=`<div class="dr"><span class="ic">${E.ic}</span><b>${E.nm}</b><span class="d">${E.moves.map(twMoveTxt).join(" → ")}${t.length?`<br><small>${t.join(" ・ ")}</small>`:""}</span><span class="n">会った ${o.met||0} ・ 倒した ${o.beat||0}</span></div>`;
+        rows+=`<div class="dr"><span class="ic">${twSprImg(k,"sm")}</span><b>${E.ic} ${E.nm}</b><span class="d">${E.moves.map(twMoveTxt).join(" → ")}${t.length?`<br><small>${t.join(" ・ ")}</small>`:""}</span><span class="n">会った ${o.met||0} ・ 倒した ${o.beat||0}</span></div>`;
       }
     }
   }else if(tab==="m"){
@@ -7266,7 +7448,7 @@ function twDexHTML(tab){
       rows+= g[k] ? `<div class="dr"><span class="ic">${R.ic}</span><b>${R.nm}</b><span class="d">${R.d(1)}<br><small>鍛えると: ${R.d(2)}</small></span><span class="n">手に入れた ${g[k].got||0}</span></div>`
         : `<div class="dr lock"><span class="ic">❔</span><b>？？？</b><span class="d">まだ手に入れていない</span></div>`; }
   }
-  return `<h2>📖 タワー図鑑</h2><div class="tw-dtabs">${tabs}</div><div class="tw-dex">${rows}</div><p class="sub"><span class="kbdh">←</span><span class="kbdh">→</span> 切り替え ・ <span class="kbdh">Z</span> か <span class="kbdh">Esc</span> で閉じる</p>`;
+  return `<h2>📖 タワー図鑑</h2><div class="tw-dtabs">${tabs}</div><div class="tw-dex">${rows}</div><p class="sub"><span class="kbdh">←</span><span class="kbdh">→</span> 切り替え</p><div class="tw-backrow"><button type="button" class="tw-back" data-act="dexClose" tabindex="-1">← もどる <span class="kbdh">Esc</span></button></div>`;
 }
 let twDexTab=null, twDexBack=null;
 function twDexOpen(tab){
@@ -7274,10 +7456,12 @@ function twDexOpen(tab){
   twDexTab=tab||"e"; $("twOvBox").className="box wide"; $("twOvBox").innerHTML=twDexHTML(twDexTab); $("twOv").hidden=false;
 }
 function twDexClose(){ if(twDexBack){ $("twOvBox").innerHTML=twDexBack.html; $("twOvBox").className=twDexBack.cls; $("twOv").hidden=twDexBack.hid; } twDexTab=null; twDexBack=null; }
-function twQuit(){
+function twQuit(home){
   twDexTab=null; twDexBack=null;
   if(tw){ cancelAnimationFrame(tw.raf); if(tw.phase!=="end") twSendGarden(); tw.gen++; }
-  tw=null; twOv(""); show("title");
+  tw=null;
+  if(home){ twView=null; twOv(""); show("title"); return; }
+  twIntro();   // 登っている途中なら、中断セーブを残して入口へ
 }
 
 /* ---- 今の印と部品(自分の強さ) ---- */
@@ -7299,8 +7483,8 @@ function twKitHTML(full){
 function twInfo(on){
   if(!tw) return;
   tw.info=on;
-  if(on){ tw.infoBack=$("twOvBox").innerHTML; tw.infoHid=$("twOv").hidden; twOv(`<h2>今の印と部品</h2><div class="tw-kitlist">${twKitHTML(true)}</div><p class="sub"><span class="kbdh">Tab</span> か <span class="kbdh">Esc</span> で閉じる</p>`); }
-  else { $("twOvBox").innerHTML=tw.infoBack||""; $("twOv").hidden=!!tw.infoHid; if(tw.opts) twPickMove(0); }
+  if(on){ tw.infoBack=$("twOvBox").innerHTML; tw.infoCls=$("twOvBox").className; tw.infoHid=$("twOv").hidden; twOv(`<h2>今の印と部品</h2><div class="tw-kitlist">${twKitHTML(true)}</div><div class="tw-backrow"><button type="button" class="tw-back" data-act="infoClose" tabindex="-1">← 閉じる <span class="kbdh">Tab</span></button></div>`); }
+  else { $("twOvBox").innerHTML=tw.infoBack||""; $("twOvBox").className=tw.infoCls||"box"; $("twOv").hidden=!!tw.infoHid; if(tw.opts) twPickMove(0); }
 }
 
 /* ---- 表示 ---- */
@@ -7313,6 +7497,7 @@ function twRenderTime(left,total,run){
 function twRenderTop(){
   if(!tw) return;
   $("twHp").textContent=tw.hp; $("twHpMax").textContent=tw.maxHp; $("twBlk").textContent=tw.blk;
+  $("twFace").textContent=twCh().ic; $("twChNm").textContent=twCh().nm;
   $("twHpBar").style.width=(tw.hp/tw.maxHp*100)+"%";
   $("twHpBarW").classList.toggle("low", tw.hp<=tw.maxHp*0.3);
   $("twFloor").textContent=tw.floor>=TW_CONF.floors?"ぬし":tw.floor; $("twFloors").textContent=TW_CONF.floors;
@@ -7327,10 +7512,11 @@ function twRenderTop(){
 function twRenderEnemy(){
   if(!tw) return;
   const e=tw.enemy;
-  $("twEIc").textContent=e.ic; $("twEName").textContent=e.nm+(e.boss?"(ぬし)":"");
+  $("twEIc").innerHTML=twSprImg(e.key)+`<span class="eic2">${e.ic}</span>`; $("twEName").textContent=e.nm+(e.boss?"(ぬし)":"")+(e.elite?(e.elite==="tough"?" たいりょくじまん":" いかりじまん"):"");
   $("twEnemy").classList.toggle("boss",!!e.boss);
   $("twEHp").textContent=e.hp; $("twEHpMax").textContent=e.max;
   const tr=[]; if(e.traits.shell) tr.push(`🛞 殻(${e.traits.shell}文字未満は半分)`); if(e.traits.curse) tr.push(`🎋 呪い(ミスで${e.traits.curse}ダメージ)`); if(e.lives>1) tr.push("🍒 もう1つ控えている"); if(e.traits.phases) tr.push(TW_PHASE[twPhase(e)]); if(e.traits.booze) tr.push(`🍶 酔い ${e.drunkLv}/4`);
+  if(e.elite==="tough") tr.push("💪 たいりょくじまん(体力1.3倍・倒すと報酬+1)"); if(e.elite==="angry") tr.push("😠 いかりじまん(毎ターン攻撃+1・倒すと報酬+1)");
   if(e.burn.length) tr.push(`🔥 焼け ${e.burn.reduce((a,b)=>a+b.d,0)}`);
   if(e.poison) tr.push(`🧪 毒 ${e.poison}`); if(e.sleep) tr.push(`💤 眠り ${Math.round(e.sleep*100)}%`);
   $("twETr").innerHTML=tr.map(t=>`<span>${t}</span>`).join("");
@@ -7359,7 +7545,7 @@ function twRenderClimb(f, top){
     if(camp) g+=`<text x="${i%2?70:8}" y="${y(i)-4}" font-size="10" text-anchor="middle">🔥</text>`;
   }
   const py = top ? 24 : y(Math.min(f,N));
-  g+=`<text x="39" y="${py-11}" font-size="19" text-anchor="middle">🐧</text></svg>`;
+  g+=`<text x="39" y="${py-11}" font-size="19" text-anchor="middle">${twCh().ic}</text></svg>`;
   $("twClimb").innerHTML=g;
 }
 function twLeaves(){
@@ -7373,27 +7559,33 @@ function twKey(e){
   if(k==="Tab") e.preventDefault();
   if(twDexTab!==null){   // 図鑑
     e.preventDefault();
-    if(k==="z"||k==="Z"||k==="Escape") twDexClose();
+    if(k==="z"||k==="Z"||k==="Escape"||k==="Backspace") twDexClose();
     else if(k==="ArrowLeft"||k==="ArrowRight"){ const i=TW_DEX_TABS.findIndex(x=>x[0]===twDexTab), n=TW_DEX_TABS.length; twDexOpen(TW_DEX_TABS[(i+(k==="ArrowRight"?1:-1)+n)%n][0]); }
     return;
   }
-  if((k==="z"||k==="Z") && (!tw || tw.phase==="end")){ e.preventDefault(); twDexOpen("e"); return; }
-  if(!tw && twHowOn){ if(k==="Escape"||k==="Enter"){ e.preventDefault(); twIntro(); } return; }
-  if(!tw){   // メニュー
-    if(k==="ArrowUp"||k==="ArrowDown"){ e.preventDefault(); twMenuSel=(twMenuSel+(k==="ArrowDown"?1:-1)+TW_MENU.length)%TW_MENU.length; document.querySelectorAll("#twOvBox .mi").forEach((b,i)=>b.classList.toggle("sel",i===twMenuSel)); }
-    else if(k==="Enter"){ e.preventDefault(); twMenuGo(TW_MENU[twMenuSel][0]); }
-    else if(k==="Escape"){ e.preventDefault(); twQuit(); }
-    else if(k==="h"||k==="H"){ e.preventDefault(); twHow(); }
+  if(!tw){   // 入口
+    if(k.length===1 || k.startsWith("Arrow") || k==="Enter" || k==="Escape") e.preventDefault();
+    if(twView==="how"){ if(k==="Escape"||k==="Enter"||k==="Backspace") twIntro(); return; }
+    if(twView==="confirm"){ if(k==="Enter"||k==="y"||k==="Y") twChara(); else if(k==="Escape"||k==="n"||k==="N"||k==="Backspace") twIntro(); return; }
+    if(twView==="chara"){
+      if(k==="ArrowLeft"||k==="ArrowRight"||k==="ArrowUp"||k==="ArrowDown"){ twCharaSel=(twCharaSel+1)%TW_CHARA_KEYS.length; twChara(); }
+      else if(/^[1-9]$/.test(k) && +k<=TW_CHARA_KEYS.length){ twCharaSel=+k-1; twChara(); }
+      else if(k==="Enter") twStart(TW_CHARA_KEYS[twCharaSel]);
+      else if(k==="Escape"||k==="Backspace") twIntro();
+      return;
+    }
+    const M=twMenuItems();
+    if(k==="ArrowUp"||k==="ArrowDown"){ twMenuSel=(twMenuSel+(k==="ArrowDown"?1:-1)+M.length)%M.length; document.querySelectorAll("#twOvBox .mi").forEach((b,i)=>b.classList.toggle("sel",i===twMenuSel)); }
+    else if(k==="Enter") twMenuGo(M[twMenuSel][0]);
+    else if(k==="Escape") twQuit(true);
+    else if(k==="z"||k==="Z") twDexOpen("e");
+    else if(k==="h"||k==="H") twHow();
     return;
   }
-  if(!tw){   // はじめの説明
-    if(k==="Enter"){ e.preventDefault(); twStart(); }
-    else if(k==="Escape"){ e.preventDefault(); twQuit(); }
-    return;
-  }
-  if(tw.info){ if(k==="Tab"||k==="Escape"){ e.preventDefault(); twInfo(false); } return; }
+  if(tw.info){ if(k==="Tab"||k==="Escape"||k==="Backspace"){ e.preventDefault(); twInfo(false); } return; }
   if(tw.phase==="end"){
-    if(k==="Enter"){ e.preventDefault(); twStart(); }
+    if(k==="Enter"){ e.preventDefault(); twStart(tw.ch); }
+    else if(k==="z"||k==="Z"){ e.preventDefault(); twDexOpen("e"); }
     else if(k==="Escape"){ e.preventDefault(); tw.gen++; tw=null; twIntro(); }   // タワーの入口(メニュー)へ
     return;
   }
@@ -7410,22 +7602,34 @@ function twKey(e){
   if(tw.phase==="ready"){ if(k==="Enter"){ e.preventDefault(); twRushStart(); } return; }
   if(tw.phase!=="rush" || !tw.cur) return;
   if(k===" "){ e.preventDefault(); if(!e.repeat) twSkip(); return; }
+  if(tw.cur.quiz){ if(/^[1-9]$/.test(k)){ e.preventDefault(); twAnswer(+k-1); } return; }   // 英語の問題は数字で答える
   if(k==="Process" || e.isComposing){ imeWarn(); return; }
   if(!/^[a-zA-Z0-9\-'!?,.~\/%&\[\]]$/.test(k)) return;
   e.preventDefault();
   twKeyType(k);
 }
+/* 窓のボタン(キーボードなしでも、すべての画面を操作できる) */
+function twAct(a,v){
+  if(a==="menu") twMenuGo(v);
+  else if(a==="back") twIntro();
+  else if(a==="newYes") twChara();
+  else if(a==="chara"){ twCharaSel=+v; twChara(); }
+  else if(a==="charaGo") twStart(TW_CHARA_KEYS[twCharaSel]);
+  else if(a==="dexTab") twDexOpen(v);
+  else if(a==="dexClose") twDexClose();
+  else if(a==="pick") twPick(+v);
+  else if(a==="info") twInfo(true);
+  else if(a==="infoClose") twInfo(false);
+  else if(a==="retry") twStart(tw && tw.ch);
+  else if(a==="dex") twDexOpen("e");
+  else if(a==="entry"){ if(tw) tw.gen++; tw=null; twIntro(); }
+  else if(a==="ans") twAnswer(+v);
+}
 $("twQuit").addEventListener("click",()=>twQuit());
-$("twOv").addEventListener("click",ev=>{
-  if(twDexTab!==null){ const t=ev.target.closest && ev.target.closest(".dt"); if(t){ const i=[...t.parentNode.children].indexOf(t); twDexOpen(TW_DEX_TABS[i][0]); } else twDexClose(); return; }
-  const b=ev.target.closest && ev.target.closest(".tw-pick"); if(b && tw && tw.opts){ twPick(+b.dataset.i); return; }
-  if(tw && tw.info){ twInfo(false); return; }
-  const mi=ev.target.closest && ev.target.closest(".mi"); if(mi && !tw){ twMenuGo(mi.dataset.m); return; }
-  if(!tw && twHowOn){ twIntro(); return; }
-  if(tw && tw.phase==="end") twStart();
-});
+$("twOv").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
+$("twRomaji").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twKit").addEventListener("click",()=>{ if(tw && tw.phase!=="rush") twInfo(true); });
-$("twPanel").addEventListener("click",()=>{ if(tw && tw.phase==="ready") twRushStart(); });
+$("twPanel").addEventListener("click",ev=>{ if(ev.target.closest && ev.target.closest("[data-act]")) return; if(tw && tw.phase==="ready") twRushStart(); });
 if(TW_ON && !window.IS_MOBILE){ const g=$("twGroup"); if(g) g.hidden=false; }
 $("twBtn") && $("twBtn").addEventListener("click",()=>twOpen());
 
