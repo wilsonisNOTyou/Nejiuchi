@@ -3723,10 +3723,17 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 /* はじめ・終わりの巻物 */
 .tw-ov{position:absolute; inset:-.2rem; display:flex; align-items:center; justify-content:center; background:rgba(8,6,4,.74); backdrop-filter:blur(2px); border-radius:16px; z-index:5}
 .tw-ov[hidden]{display:none}
-.tw-ov .box{position:relative; max-width:36rem; padding:1.3rem 1.8rem 1.2rem; line-height:1.7; color:#2a1b10; border-radius:6px;
-  background:radial-gradient(ellipse at 50% 40%, #f6ecd2, #e6d3a8 80%, #d4bb86); box-shadow:0 18px 40px rgba(0,0,0,.6), inset 0 0 40px rgba(120,80,30,.25)}
-.tw-ov .box::before,.tw-ov .box::after{content:''; position:absolute; left:-10px; right:-10px; height:16px; border-radius:8px; background:linear-gradient(180deg,#7a5230,#4a3020); box-shadow:0 3px 6px rgba(0,0,0,.5)}
-.tw-ov .box::before{top:-10px} .tw-ov .box::after{bottom:-10px}
+.tw-ov .box{position:relative; max-width:36rem; padding:1.4rem 1.9rem 1.3rem; line-height:1.7; color:#2a1b10; border-radius:10px;   /* 木の看板: 板を並べ、まわりを樹皮で囲み、真鍮の鋲で留める */
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,245,220,.35), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(90,55,25,0) 0 7px, rgba(90,55,25,.06) 7px 8px, rgba(90,55,25,0) 8px 19px),
+    repeating-linear-gradient(180deg, #e0c193 0 52px, #a97c51 52px 54px, #d6b483 54px 56px),
+    #d8b98a;
+  border:10px solid #4a3423; border-image:linear-gradient(135deg,#6e4a2c,#3d2816 40%,#5a3d24 60%,#2c1f15) 1;
+  box-shadow:0 0 0 2px #24180f, 0 20px 44px rgba(0,0,0,.7), inset 0 0 0 2px rgba(255,240,210,.35), inset 0 -10px 24px rgba(90,55,25,.25)}
+.tw-ov .box::before,.tw-ov .box::after{content:''; position:absolute; top:8px; width:13px; height:13px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff0c0, #e0b456 45%, #8c6a22 85%); box-shadow:0 1px 2px rgba(0,0,0,.6), 0 calc(100% + 0px) 0 transparent}
+.tw-ov .box::before{left:8px} .tw-ov .box::after{right:8px}
 .tw-ov h2{font-family:'Shippori Mincho',serif; font-weight:800; color:#3d2816; font-size:1.6rem; letter-spacing:.14em; margin:.1rem 0 .5rem}
 .tw-ov h2 .sub{font-size:.8rem; letter-spacing:.05em}
 .tw-ov p{margin:.3rem 0; color:#2a1b10}
@@ -3784,16 +3791,45 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-cardnow i{font-style:normal; font-size:.78rem; color:#5a3d24; margin-left:.4rem}
 .tw-ov .box.menu{min-width:min(30rem,90vw)}
 .tw-title{margin-bottom:.8rem}
+.tw-emblem{width:76px; height:76px; margin:0 auto .3rem; border-radius:50%; position:relative;   /* 年輪の切り口に、ネジの頭 */
+  background:repeating-radial-gradient(circle at 48% 52%, #c49563 0 4px, #a3744a 4px 7px, #b98a5a 7px 9px); box-shadow:0 0 0 4px #5a3d24, 0 0 0 7px #2c1f15, 0 6px 14px rgba(0,0,0,.45)}
+.tw-emblem i{position:absolute; left:50%; top:50%; width:30px; height:30px; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff0c0, #e0b456 45%, #8c6a22 85%); box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.tw-emblem i::after{content:''; position:absolute; left:50%; top:50%; width:20px; height:4px; transform:translate(-50%,-50%) rotate(-35deg); background:#4a3420; border-radius:2px}
+.tw-title h2{color:#2c1f15; text-shadow:0 1px 0 rgba(255,240,210,.6), 0 -1px 0 rgba(0,0,0,.25)}
 .tw-title h2{font-size:2rem; margin:.2rem 0 .3rem; letter-spacing:.2em}
 .tw-title .sm{font-size:.82rem; color:#5a3d24; letter-spacing:.08em}
 .tw-menu{display:flex; flex-direction:column; gap:.45rem; margin:.4rem auto .6rem; width:min(22rem,100%)}
-.tw-menu .mi{display:grid; grid-template-columns:2rem 1fr; grid-template-rows:auto auto; column-gap:.6rem; align-items:center; text-align:left; padding:.55rem .9rem; border-radius:10px; border:2px solid #b4875a; background:linear-gradient(180deg,#fbf3df,#eadbb6); color:#2a1b10; font:inherit; cursor:pointer; box-shadow:0 3px 0 #8d6440}
+.tw-menu .mi{background:linear-gradient(180deg,#8d6440,#6e4a2c) !important; color:#f3ead8 !important; border-color:#3d2816 !important; box-shadow:0 4px 0 #2c1f15, inset 0 1px 0 rgba(255,240,210,.3) !important;
+  display:grid; grid-template-columns:2rem 1fr; grid-template-rows:auto auto; column-gap:.6rem; align-items:center; text-align:left; padding:.55rem .9rem; border-radius:10px; border:2px solid #b4875a; background:linear-gradient(180deg,#fbf3df,#eadbb6); color:#2a1b10; font:inherit; cursor:pointer; box-shadow:0 3px 0 #8d6440}
 .tw-menu .mi .ic{grid-row:1/3; font-size:1.5rem; text-align:center}
 .tw-menu .mi b{font-family:'Shippori Mincho',serif; font-size:1.15rem; letter-spacing:.1em}
-.tw-menu .mi small{font-size:.75rem; color:#8d6440}
+.tw-menu .mi small{font-size:.75rem; color:#e2c194}
 .tw-menu .mi small:empty{display:none}
 .tw-menu .mi.sel{border-color:#4f8a30; box-shadow:0 3px 0 #4f7a35, 0 0 0 3px rgba(185,226,140,.9); transform:translateX(4px)}
-.tw-menu .mi.sel b::before{content:"▶ "; color:#4f8a30; font-size:.85em}
+.tw-menu .mi.sel b::before{content:"▶ "; color:#b9e28c; font-size:.85em}
+.tw-menu .mi.sel{border-color:#b9e28c !important; box-shadow:0 4px 0 #2c1f15, 0 0 0 3px rgba(185,226,140,.85) !important}
+/* 図鑑の敵 */
+.tw-dex .dc{display:grid; grid-template-columns:150px 1fr; gap:.4rem 1rem; align-items:center; padding:.6rem .3rem; border-bottom:1px dotted rgba(90,61,36,.3)}
+.tw-dex .dc .st{position:relative; height:130px; border-radius:12px; display:grid; place-items:center; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 85%, #6e4a2c 0 22%, transparent 23%), radial-gradient(ellipse at 50% 45%, rgba(255,170,80,.18), transparent 70%), #2a1d12; box-shadow:inset 0 0 18px rgba(0,0,0,.7)}
+.tw-dex .dc .st>*{grid-area:1/1}
+.tw-dex .dc .st .tw-body{font-size:4.2rem}
+.tw-dex .dc .st .tw-aura{width:110px; height:110px}
+.tw-dex .dc .st .tw-ring{width:126px; height:126px}
+.tw-dex .dc .st .tw-crown{margin-top:.2rem; font-size:1.3rem}
+.tw-dex .dc .st .tw-fx{width:150px; height:130px}
+.tw-dex .dc .st .q{font-size:3rem; color:#6e5a48; font-family:'Shippori Mincho',serif}
+.tw-dex .dc .tx b{font-family:'Shippori Mincho',serif; font-size:1.15rem; color:#2a1b10}
+.tw-dex .dc .tx b small{font-size:.7rem; background:#8c2a1a; color:#fff; border-radius:999px; padding:0 .5rem; margin-left:.3rem; vertical-align:middle}
+.tw-dex .dc .tx p{margin:.15rem 0 .3rem; font-size:.86rem; color:#3d2816}
+.tw-dex .dc .tx ul{margin:0; padding-left:1.1rem; font-size:.8rem; color:#5a3d24}
+.tw-dex .dc .tx .n{display:block; margin-top:.25rem; font-size:.72rem; color:#8d6440}
+.tw-dex .dc.lock{opacity:.6}
+.tw-ename .nm .epi{display:block; font-size:.55em; letter-spacing:.06em; color:#ffb08a; margin-bottom:-.1em}
+.tw-dex .dc.boss .st{box-shadow:inset 0 0 18px rgba(0,0,0,.7), 0 0 0 2px #c8442c}
+/* じまんの個体に変わるとき */
+.tw-enemy.morph .tw-eic{animation:twMorph 1.2s ease}
+@keyframes twMorph{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(1.25);filter:brightness(2.2) saturate(1.6)}60%{transform:scale(.95)}100%{transform:scale(1);filter:brightness(1)}}
 .tw-board.fox .tw-romaji .rest{visibility:hidden}
 /* 敵の見せ方 */
 .tw-eic{position:relative; display:grid; place-items:center; width:clamp(120px,22vh,170px); height:clamp(110px,20vh,160px); margin-bottom:14px; animation:none; filter:none}
@@ -6657,6 +6693,7 @@ const TW_CONF = {
     vigor: { nm:"樹液の実",     ic:"🍯", v:12, d:"最大体力 +12(そのぶん体力も戻る)" },
   },
   camp: { heal:0.3 },       // 焚き火で休むと、最大体力の30%戻る
+  dexAll: true,             // 試作のあいだは、図鑑を全部見せる(出すときは false に)
   eliteFrom: 3, eliteRate: 0.2,   // この階から、ときどき「じまん」の個体(たいりょくじまん: 体力1.3倍 / いかりじまん: 毎ターン攻撃+1)。倒すと報酬が1つ多い
   /* 敵: moves を順にくり返す。v は階で強くなる。traits は持っている性質。
      atk 攻撃(v ダメージを n 回) / blk 守り / str 強化 / heal 自分を v% 回復 / steal 次のラッシュ −v秒 / mimic 前のラッシュで与えたダメージの v 倍を返す
@@ -6754,8 +6791,7 @@ function twEnemyFor(f){
   tw.seen.add(key); twDex("e",key,"met");
   const e=C.enemies[key], base=C.enemyHp*Math.pow(C.enemyHpGrow,f-1)*e.hp*(boss?C.bossHp:1);
   const elite = !e.boss && f>=C.eliteFrom && Math.random()<C.eliteRate ? (Math.random()<0.5?"tough":"angry") : "";   // じまんの個体(モンスターリーグ ファクトリーの、たいりょくじまん・せいちょうじまん)
-  const hp=Math.round(base*(elite==="tough"?1.3:1));
-  if(elite) twDex("e",key,"elite");
+  const hp=Math.round(base);   // じまんの個体も、はじめはふつうの姿(1ターン目の先攻で変わる)
   return { key, nm:e.nm, ic:e.ic, boss:!!e.boss, hp, max:hp, blk:0, str:0, mi:0, pow:1+C.enemyPow*(f-1), elite,
     traits:Object.assign({},e.traits||{}), lives:(e.traits&&e.traits.lives)||1, burn:[], weak:0, phase:1, drunkLv:0 };
 }
@@ -6767,12 +6803,54 @@ const TW_LOOK={
   tanuki:["sway","#c89a6a","bubble"], bignut:["wobble","#9a7a5a","dust"], tanzaku:["float","#e8d080","shimmer"], shadow:["float","#6a5ae0","smoke"], cherry:["hop","#f06070","shimmer"],
   fox:["sway","#f0a040","flame"], spider:["drop","#a05070","web"], parrot:["flap","#5ad07a","note"],
   core:["breathe","#9ad86a","leaf"], barrel:["sway","#e0a040","bubble"], snake:["sway","#8ad050","note"] };
+/* 図鑑の説明文 */
+const TW_LORE={
+  rust:"千年のあいだ抜かれずに残った古いネジ。錆びた体で、砂時計の砂をこっそりかすめ取る。",
+  crow:"畑から洞に迷いこんだカラス。羽ばたくと霧が立ちこめ、文字が読めなくなる。",
+  nut:"ボルトから外れて、くるくる回り続けているナット。目が回るので、語までさかさまに見えてくる。",
+  frog:"洞の水たまりに住むカエル。のどを震わせて、まわりの語をみんな巻き舌にしてしまう。",
+  tokuri:"宴会の忘れものの徳利。中身はまだ残っていて、ひと口ごとに酔いが深くなる。",
+  worm:"根のすき間をのびのび進むミミズ。ふれた語まで、だらりと長くのびてしまう。",
+  shroom:"根もとに生えた眠そうな茸。ため息のように胞子をまいて、語をかすませる。",
+  rat:"根っこをかじって穴をあけるネズミ。語の後ろ半分まで、土の下に隠してしまう。",
+  chame:"色を変えるのが得意なカメレオン。語に付いた印まで、こっそり別の色にすり替える。",
+  ladybug:"一度くっつくと離れないテントウムシ。語にしがみついて、飛ばさせてくれない。",
+  bat:"幹の洞で声を響かせるコウモリ。反響で、語の文字の順番が入れ替わって聞こえる。",
+  drop:"天井から落ちてきた、鏡のようなしずく。のぞきこむと、語が左右反対に映る。",
+  slime:"樹液が固まって動き出したスライム。ねばねばで、指の動きがすっかり重くなる。",
+  clock:"背中に歯車を背負った虫。ふれると、砂時計の砂までせかせか落ちていく。",
+  ojama:"よけいなところに入りたがるネジ。語のまん中に「ねじ」と割り込んでくる。",
+  tanuki:"いつも宴会をしているタヌキ。つられて酔うと、語が千鳥足で歩き出す。",
+  bignut:"錆で殻のように固まった大きなナット。短い語では、殻にはじかれてしまう。",
+  tanzaku:"願いごとの代わりに呪いが書かれた短冊。打ちまちがえるたびに、ちくりと痛む。",
+  shadow:"打ち込みの影から生まれた影法師。こちらが与えた力を、そっくりまねして返す。",
+  cherry:"いつも2つで1組のさくらんぼ。片方を倒しても、もう片方がすぐに出てくる。",
+  fox:"人を化かすのが好きな狐。漢字に、もっともらしい嘘のよみがなを付けてくる。",
+  spider:"幹のすき間に罠を張るクモ。語にまぎれた罠を打つと、糸にからめとられる。",
+  parrot:"おしゃべりなオウム。ラッシュの途中で、割り込むように早口でまくしたてる。",
+  core:"千年ネジの木の芯そのもの。てっぺんに近づく者を、3つの姿で試す。",
+  barrel:"千年かけて酒を寝かせ続けた古樽。戦うほどに、洞じゅうが酔いに包まれていく。",
+  snake:"てっぺんに巻きつく大蛇。舌を巻いて r を増やし、言葉をねじり上げる。",
+};
 const TW_FX={ dust:"·", feather:"🪶", spark:"✦", drip:"💧", bubble:"○", spore:"•", shimmer:"✧", note:"〰", smoke:"◌", flame:"✺", web:"⁂", leaf:"🍃" };
 function twFoeHTML(e){
   const [anim,aura,fx]=TW_LOOK[e.key]||["bob","#e0b456",""], sym=TW_FX[fx]||"";
   const parts=sym ? Array.from({length:7},(_,i)=>`<i style="--i:${i};--x:${(i*37%100)-50}px;--d:${(2.6+(i%3)*0.7).toFixed(1)}s">${sym}</i>`).join("") : "";
   return `<span class="tw-aura" style="--au:${aura}"></span>${e.boss?'<span class="tw-ring" style="--au:'+aura+'"></span>':""}${e.elite?'<span class="tw-angry"></span>':""}`
     +`<span class="tw-body a-${anim}">${e.ic}</span>${e.boss?'<span class="tw-crown">👑</span>':""}<span class="tw-fx f-${fx}">${parts}</span>`;
+}
+/* じまんの個体(モンスターリーグ ファクトリーの、たいりょくじまん・せいちょうじまんから)。1ターン目の先攻で姿を変える */
+const TW_ELITE={ tough:{ nm:"たいりょくじまん", ic:"💪", d:"体力1.3倍" }, angry:{ nm:"いかりじまん", ic:"😠", d:"毎ターン攻撃+1" } };
+function twEliteReveal(){
+  const e=tw.enemy; if(!e.elite || e.revealed) return false;
+  e.revealed=true; twDex("e",e.key,"elite");
+  if(e.elite==="tough"){ e.max=Math.round(e.max*1.3); e.hp=Math.round(e.hp*1.3); }
+  if(e.elite==="angry") e.str+=1;
+  const en=$("twEnemy"); en.classList.remove("morph"); void en.offsetWidth; en.classList.add("morph");
+  beep(220,.25,"sawtooth",.06); setTimeout(()=>beep(330,.3,"sawtooth",.06),160);
+  twBoardMsg(`先攻! ${e.nm}は力をためた —— <b>${TW_ELITE[e.elite].nm}の${e.nm}</b>になった!<br><small>${TW_ELITE[e.elite].d}・倒すと報酬が1つ多い</small>`);
+  twRenderAll();
+  return true;
 }
 const twMoves = e => TW_CONF.enemies[e.key].moves;
 const twMove = e => twMoves(e)[e.mi % twMoves(e).length];
@@ -6902,7 +6980,7 @@ function twMenuItems(){
 function twIntro(){
   const d=twLoad(), best=d.best||0, M=twMenuItems();
   twView="menu"; twMenuSel=Math.min(twMenuSel,M.length-1);
-  twOv(`<div class="tw-title"><div class="sm">千年かけて育った、ネジの木の幹の中へ</div><h2>千年ネジの木タワー</h2><div class="sm">${TW_CONF.floors}階のぬしを目指して、打ち込みで登れ</div></div>
+  twOv(`<div class="tw-title"><div class="tw-emblem" aria-hidden="true"><i></i></div><div class="sm">千年かけて育った、ネジの木の幹の中へ</div><h2>千年ネジの木タワー</h2><div class="sm">${TW_CONF.floors}階のぬしを目指して、打ち込みで登れ</div></div>
     <div class="tw-menu">${M.map(([k,ic,nm,dd],i)=>`<button type="button" class="mi${i===twMenuSel?" sel":""}" data-act="menu" data-v="${k}" tabindex="-1"><span class="ic">${ic}</span><b>${nm}</b><small>${dd}</small></button>`).join("")}</div>
     <p class="sub">${best?`これまでの最高: <b>${best>=TW_CONF.floors?"登頂":best+"階"}</b> ・ `:""}<span class="kbdh">↑</span><span class="kbdh">↓</span> 選ぶ ・ <span class="kbdh">Enter</span> 決める</p>`);
   $("twOvBox").classList.add("menu");
@@ -6983,6 +7061,7 @@ function twStart(ch){
 }
 function twReady(){
   tw.phase="ready"; tw.cur=null; tw.q=[];
+  if(tw.enemy.elite && !tw.enemy.revealed){ tw.phase="morph"; twEliteReveal(); twLater(2.2, twReady); return; }   // じまんの個体: 1ターン目の先攻で変わる
   twRunSave("ready");
   const ph=twPhase(tw.enemy);
   twBoardMsg(`<span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}`);
@@ -7269,7 +7348,7 @@ function twKill(){
 
 /* ---- 報酬・焚き火 ---- */
 function twRewardOpts(){
-  const C=TW_CONF, n=Math.min(5,3+twRel("key")+(tw.enemy && tw.enemy.elite?1:0)), cats=[];
+  const C=TW_CONF, n=Math.min(5,3+twRel("key")+(tw.enemy && tw.enemy.elite && tw.enemy.revealed?1:0)), cats=[];
   const relics=Object.keys(C.relics).filter(k=>!tw.relics[k]).map(k=>({ t:"relic", k }));
   const newm=Object.keys(C.marks).filter(k=>!tw.marks[k].on).map(k=>({ t:"mark", k }));
   const upm=Object.keys(C.marks).filter(k=>tw.marks[k].on).map(k=>({ t:"up", k }));
@@ -7399,7 +7478,7 @@ function twEnemyAct(){
   else if(m.k==="party"){ tw.nextDeb.party=true; const v=Math.round(e.max*0.08); e.hp=Math.min(e.max,e.hp+v); beep(260,.15,"sine",.06); say(`宴会が始まった(${e.nm}が ${v} 回復・次のラッシュで酔う)`); }
   else { tw.nextDeb[m.k]=true; beep(260,.15,"sine",.06); say(`次のラッシュに ${(TW_DEB[m.k]||[m.k])[0]}(${(TW_DEB[m.k]||["",""])[1]})`); }
   if(e.traits.booze){ e.drunkLv=Math.min(4,e.drunkLv+1); tw.nextDeb.drunk=Math.max(tw.nextDeb.drunk||0,e.drunkLv); }
-  if(e.elite==="angry") e.str+=1;   // いかりじまん: どんどん強くなる   // 大酒呑みの古樽: 酔いがどんどん深まる
+  if(e.elite==="angry" && e.revealed) e.str+=1;   // いかりじまん: どんどん強くなる   // 大酒呑みの古樽: 酔いがどんどん深まる
   e.mi++;
   twRenderAll();
   if(tw.hp<=0){ twEnd(false); return; }
@@ -7443,25 +7522,27 @@ function twMoveTxt(m){
 }
 function twDexHTML(tab){
   const C=TW_CONF, dex=twLoad().dex||{}, g=dex[tab]||{};
-  const tabs=TW_DEX_TABS.map(([k,n])=>`<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="${k}">${n} ${Object.keys(dex[k]||{}).length}/${Object.keys(k==="e"?C.enemies:k==="m"?C.marks:C.relics).length}</span>`).join("");
+  const tabs=TW_DEX_TABS.map(([k,n])=>`<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="${k}">${n} ${TW_CONF.dexAll?Object.keys(k==="e"?C.enemies:k==="m"?C.marks:C.relics).length:Object.keys(dex[k]||{}).length}/${Object.keys(k==="e"?C.enemies:k==="m"?C.marks:C.relics).length}</span>`).join("");
   let rows="";
   if(tab==="e"){
     const groups=[["第1層 根の洞",C.pool1],["第2層 幹の洞",C.pool2],["てっぺんのぬし",C.bosses]];
     for(const [nm,keys] of groups){
       rows+=`<h3>${nm}</h3>`;
       for(const k of keys){ const E=C.enemies[k], o=g[k];
-        if(!o){ rows+=`<div class="dr lock"><span class="ic">❔</span><b>？？？</b><span class="d">まだ会っていない</span></div>`; continue; }
-        const tr=E.traits||{}, t=[]; if(tr.shell) t.push(`殻: ${tr.shell}文字未満の語は半分`); if(tr.curse) t.push(`呪い: ミスで${tr.curse}ダメージ`); if(tr.lives) t.push("倒すと、もう1つ出てくる"); if(tr.phases) t.push("3段階で戦い方が変わる"); if(tr.booze) t.push("ターンごとに酔いが深まる");
-        rows+=`<div class="dr"><span class="ic">${E.ic}</span><b>${E.nm}</b><span class="d">${E.moves.map(twMoveTxt).join(" → ")}${t.length?`<br><small>${t.join(" ・ ")}</small>`:""}</span><span class="n">会った ${o.met||0} ・ 倒した ${o.beat||0}</span></div>`;
+        if(!o && !TW_CONF.dexAll){ rows+=`<div class="dc lock"><div class="st"><span class="q">？</span></div><div class="tx"><b>？？？</b><p>まだ会っていない</p></div></div>`; continue; }
+        const tr=E.traits||{}, t=[]; if(tr.shell) t.push(`🛞 殻: ${tr.shell}文字未満の語は半分しか効かない`); if(tr.curse) t.push(`🎋 呪い: ミスするたびに${tr.curse}ダメージ`); if(tr.lives) t.push("🍒 倒すと、もう1つ出てくる"); if(tr.phases) t.push("🌳 3段階: 攻撃の印しか効かない → すべての語が逆さま → ネジの詩で止め"); if(tr.booze) t.push("🍶 ターンごとに酔いが深まる(酔いざましの印がよく出る)");
+        const uniq=[...new Set(E.moves.filter(m=>!["atk","blk","str","heal"].includes(m.k)).map(m=>{ const D=TW_DEB[m.k]; return m.k==="mimic"?`👤 まね: 前のラッシュで与えたダメージの${Math.round(m.v*100)}%を返す`:m.k==="steal"?`${TW_DEB.steal[0]}: 次のラッシュが${m.v}秒短くなる`:m.k==="drunk"?`${TW_DEB.drunk[0]}: ${TW_DEB.drunk[1]}`:D?`${D[0]}: ${D[1]}`:twMoveTxt(m); }))];
+        const all=[...uniq,...t];
+        rows+=`<div class="dc${E.boss?" boss":""}"><div class="st">${twFoeHTML({ key:k, ic:E.ic, boss:!!E.boss, elite:"" })}</div><div class="tx"><b>${E.nm}${E.boss?" <small>ぬし</small>":""}</b><p>${TW_LORE[k]||""}</p>${all.length?`<ul>${all.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<ul><li>とくべつな行動はない。攻撃と守りで、まっすぐ向かってくる</li></ul>`}<span class="n">${o?`会った ${o.met||0} ・ 倒した ${o.beat||0}${o.elite?` ・ じまん ${o.elite}`:""}`:"(試作のため図鑑を全部見せています)"}</span></div></div>`;
       }
     }
   }else if(tab==="m"){
     for(const k of Object.keys(C.marks)){ const M=C.marks[k];
-      rows+= g[k] ? `<div class="dr"><span class="ic">${M.ic}</span><b>${M.nm}${M.base?"":" "}</b><span class="d">${M.d}${M.base?"<br><small>はじめから混ざる</small>":"<br><small>報酬で手に入る</small>"}</span><span class="n"></span></div>`
+      rows+= (g[k]||TW_CONF.dexAll) ? `<div class="dr"><span class="ic">${M.ic}</span><b>${M.nm}${M.base?"":" "}</b><span class="d">${M.d}${M.base?"<br><small>はじめから混ざる</small>":"<br><small>報酬で手に入る</small>"}</span><span class="n"></span></div>`
         : `<div class="dr lock"><span class="ic">❔</span><b>？？？</b><span class="d">まだ手に入れていない</span></div>`; }
   }else{
     for(const k of Object.keys(C.relics)){ const R=C.relics[k];
-      rows+= g[k] ? `<div class="dr"><span class="ic">${R.ic}</span><b>${R.nm}</b><span class="d">${R.d(1)}<br><small>鍛えると: ${R.d(2)}</small></span><span class="n">手に入れた ${g[k].got||0}</span></div>`
+      rows+= (g[k]||TW_CONF.dexAll) ? `<div class="dr"><span class="ic">${R.ic}</span><b>${R.nm}</b><span class="d">${R.d(1)}<br><small>鍛えると: ${R.d(2)}</small></span><span class="n">手に入れた ${(g[k]&&g[k].got)||0}</span></div>`
         : `<div class="dr lock"><span class="ic">❔</span><b>？？？</b><span class="d">まだ手に入れていない</span></div>`; }
   }
   return `<h2>📖 タワー図鑑</h2><div class="tw-dtabs">${tabs}</div><div class="tw-dex">${rows}</div><p class="sub"><span class="kbdh">←</span><span class="kbdh">→</span> 切り替え</p><div class="tw-backrow"><button type="button" class="tw-back" data-act="dexClose" tabindex="-1">← もどる <span class="kbdh">Esc</span></button></div>`;
@@ -7528,11 +7609,12 @@ function twRenderTop(){
 function twRenderEnemy(){
   if(!tw) return;
   const e=tw.enemy;
-  if($("twEIc").dataset.k!==e.key+e.elite){ $("twEIc").innerHTML=twFoeHTML(e); $("twEIc").dataset.k=e.key+e.elite; } $("twEName").textContent=e.nm+(e.boss?"(ぬし)":"")+(e.elite?(e.elite==="tough"?" たいりょくじまん":" いかりじまん"):"");
+  const shown=e.revealed?e.elite:"";
+  if($("twEIc").dataset.k!==e.key+shown){ $("twEIc").innerHTML=twFoeHTML(Object.assign({},e,{ elite:shown })); $("twEIc").dataset.k=e.key+shown; } $("twEName").innerHTML=(shown?`<span class="epi">${TW_ELITE[shown].ic} ${TW_ELITE[shown].nm}の</span>`:"")+escH(e.nm)+(e.boss?"(ぬし)":"");
   $("twEnemy").classList.toggle("boss",!!e.boss);
   $("twEHp").textContent=e.hp; $("twEHpMax").textContent=e.max;
   const tr=[]; if(e.traits.shell) tr.push(`🛞 殻(${e.traits.shell}文字未満は半分)`); if(e.traits.curse) tr.push(`🎋 呪い(ミスで${e.traits.curse}ダメージ)`); if(e.lives>1) tr.push("🍒 もう1つ控えている"); if(e.traits.phases) tr.push(TW_PHASE[twPhase(e)]); if(e.traits.booze) tr.push(`🍶 酔い ${e.drunkLv}/4`);
-  if(e.elite==="tough") tr.push("💪 たいりょくじまん(体力1.3倍・倒すと報酬+1)"); if(e.elite==="angry") tr.push("😠 いかりじまん(毎ターン攻撃+1・倒すと報酬+1)");
+  if(shown) tr.push(`${TW_ELITE[shown].ic} ${TW_ELITE[shown].nm}(${TW_ELITE[shown].d}・倒すと報酬+1)`);
   if(e.burn.length) tr.push(`🔥 焼け ${e.burn.reduce((a,b)=>a+b.d,0)}`);
   if(e.poison) tr.push(`🧪 毒 ${e.poison}`); if(e.sleep) tr.push(`💤 眠り ${Math.round(e.sleep*100)}%`);
   $("twETr").innerHTML=tr.map(t=>`<span>${t}</span>`).join("");
