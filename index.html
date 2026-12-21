@@ -6714,6 +6714,9 @@ const TW_CONF = {
     poison:{ nm:"毒",         ic:"🧪", w:9, d:"敵に毒(打鍵数×0.2)。敵の番ごとに毒の数だけダメージを受け、毒は1ずつ減る" },
     sleep: { nm:"眠り",       ic:"💤", w:7, d:"敵が次の行動をとばす確率が、打鍵数×1% 上がる(重ねられる・最大60%)" },
     reckless:{ nm:"捨て身",   ic:"🩸", w:7, atk:true, mul:2.5, d:"打鍵数×2.5 のダメージ。自分も3ダメージ" },
+    pierce:{ nm:"貫通",       ic:"🗡️", w:9, atk:true, mul:0.9, d:"打鍵数×0.9 のダメージ。敵の守りを無視して、体力に直接通る" },
+    back:  { nm:"背水",       ic:"🌋", w:8, atk:true, d:"体力が減っているほど強い。打鍵数×(0.6〜2.2) のダメージ(満タンで0.6、残りわずかで2.2)" },
+    swing: { nm:"大振り",     ic:"🔨", w:8, atk:true, mul:3, d:"打鍵数×3 のダメージ。この語でミスするたびに、自分が3ダメージ受ける" },
     charge:{ nm:"ため",       ic:"🔋", w:8, d:"次のラッシュの砂時計が、打鍵数×0.12秒 増える" },
     eng:   { nm:"英単語",     ic:"📘", w:10, atk:true, quiz:"mean", dmg0:20, per:2, d:"英単語の意味を4択で答える(1〜4キーかクリック)。正解で 20+階×2 のダメージ" },
     fill:  { nm:"穴埋め",     ic:"📝", w:8, atk:true, quiz:"fill", dmg0:28, per:3, d:"英文の空所に入る語を4択で答える。正解で 28+階×3 のダメージ" },
@@ -6735,9 +6738,9 @@ const TW_CONF = {
   },
   /* 助け(何度でも選べる)。tag は選ぶ画面の札 */
   boons: {
-    sand:  { nm:"砂を足す",     ic:"⌛", v:3,  tag:"ずっと効く", d:"このあとのラッシュが、毎回 +3秒" },
-    rest:  { nm:"湧き水",       ic:"💧", v:25, tag:"すぐ効く",   d:"体力が25戻る" },
-    vigor: { nm:"樹液の実",     ic:"🍯", v:12, tag:"ずっと効く", d:"最大体力 +12(そのぶん体力も戻る)" },
+    sand:  { nm:"砂を足す",     ic:"⌛", v:3,  tag:"強化", d:"このあとのラッシュが、毎回 +3秒" },
+    rest:  { nm:"湧き水",       ic:"💧", v:25, tag:"回復", d:"体力が25戻る" },
+    vigor: { nm:"樹液の実",     ic:"🍯", v:12, tag:"強化", d:"最大体力 +12(そのぶん体力も戻る)" },
   },
   camp: { heal:0.3 },       // 焚き火で休むと、最大体力の30%戻る
   dexAll: true,             // 試作のあいだは、図鑑を全部見せる(出すときは false に)
@@ -6746,7 +6749,7 @@ const TW_CONF = {
      atk 攻撃(v ダメージを n 回) / blk 守り / str 強化 / heal 自分を v% 回復 / steal 次のラッシュ −v秒 / mimic 次のラッシュで与えたダメージの v 倍を返す
      そのほか(fog rev roll drunk long spore bite swap mirror sticky fast ojama party dry)は妨害。続く長さは TW_DEB_T。
      固有の行動(妨害)は、1ターン目の先制で使う。
-     traits の常時効果: regen 敵の番ごとに最大体力の v% 回復 / armor 敵の番ごとに守り v / grow 敵の番ごとに攻撃 +v */
+     traits の常時効果: regen 敵の番ごとに最大体力の v% 回復 / armor 敵の番ごとに守り v / grow 敵の番ごとに攻撃 +v / leech 与えたダメージの v% 回復 / guard 戦闘ごとに、はじめの v 回の攻撃を無効 */
   pool1: ["rust","crow","nut","frog","tokuri","worm","shroom","rat","chame","ladybug"],
   pool2: ["bat","drop","slime","clock","ojama","tanuki","bignut","tanzaku","shadow","cherry","fox","spider","parrot"],
   bosses: ["core","barrel","snake"],
@@ -6759,7 +6762,7 @@ const TW_CONF = {
     worm:   { nm:"のびミミズ",       ic:"🪱", hp:1.1, traits:{ regen:4 }, moves:[ {k:"atk",v:8}, {k:"long"}, {k:"blk",v:10}, {k:"atk",v:10} ] },
     shroom: { nm:"ねむり茸",         ic:"🍄", hp:0.95, traits:{ regen:3 }, moves:[ {k:"spore"}, {k:"atk",v:9}, {k:"atk",v:9}, {k:"blk",v:8} ] },
     rat:    { nm:"根っこネズミ",     ic:"🐭", hp:0.85, moves:[ {k:"atk",v:5,n:2}, {k:"bite"}, {k:"atk",v:10} ] },
-    bat:    { nm:"響きコウモリ",     ic:"🦇", hp:1.0, moves:[ {k:"atk",v:10}, {k:"swap"}, {k:"atk",v:13} ] },
+    bat:    { nm:"響きコウモリ",     ic:"🦇", hp:1.0, traits:{ leech:50 }, moves:[ {k:"atk",v:10}, {k:"swap"}, {k:"atk",v:13} ] },
     drop:   { nm:"鏡のしずく",       ic:"💧", hp:0.95, traits:{ armor:5 }, moves:[ {k:"mirror"}, {k:"atk",v:12}, {k:"blk",v:12}, {k:"atk",v:12} ] },
     slime:  { nm:"樹液スライム",     ic:"🟢", hp:1.2, traits:{ regen:4 }, moves:[ {k:"sticky"}, {k:"atk",v:11}, {k:"atk",v:6,n:2}, {k:"blk",v:14} ] },
     clock:  { nm:"時計虫",           ic:"🐛", hp:1.0, traits:{ grow:1 }, moves:[ {k:"fast"}, {k:"atk",v:12}, {k:"atk",v:12} ] },
@@ -6767,12 +6770,12 @@ const TW_CONF = {
     tanuki: { nm:"宴会ダヌキ",       ic:"🦝", hp:1.1, moves:[ {k:"party"}, {k:"atk",v:12}, {k:"atk",v:12} ] },
     bignut: { nm:"錆の大ナット",     ic:"🛞", hp:1.3, traits:{ shell:10, armor:6 }, moves:[ {k:"atk",v:13}, {k:"blk",v:16}, {k:"atk",v:13} ] },
     tanzaku:{ nm:"呪いの短冊",       ic:"🎋", hp:1.0, traits:{ curse:2 }, moves:[ {k:"atk",v:10}, {k:"blk",v:10}, {k:"atk",v:14} ] },
-    shadow: { nm:"影法師",           ic:"👤", hp:1.05, moves:[ {k:"atk",v:10}, {k:"mimic",v:0.25}, {k:"blk",v:12} ] },
+    shadow: { nm:"影法師",           ic:"👤", hp:1.05, traits:{ guard:1 }, moves:[ {k:"atk",v:10}, {k:"mimic",v:0.25}, {k:"blk",v:12} ] },
     cherry: { nm:"双子さくらんぼ",   ic:"🍒", hp:0.8, traits:{ lives:2 }, moves:[ {k:"atk",v:7,n:2}, {k:"heal",v:12}, {k:"atk",v:12} ] },
     chame:  { nm:"すり替えカメレオン", ic:"🦎", hp:0.95, moves:[ {k:"atk",v:7}, {k:"trick"}, {k:"atk",v:9}, {k:"blk",v:8} ] },
     ladybug:{ nm:"くっつきテントウ", ic:"🐞", hp:0.9, traits:{ armor:3 }, moves:[ {k:"magnet"}, {k:"atk",v:8}, {k:"atk",v:5,n:2} ] },
-    fox:    { nm:"化け狐",           ic:"🦊", hp:1.0, traits:{ grow:1 }, moves:[ {k:"atk",v:11}, {k:"fox"}, {k:"atk",v:11}, {k:"blk",v:10} ] },
-    spider: { nm:"罠張りグモ",       ic:"🕷️", hp:1.0, moves:[ {k:"trap"}, {k:"atk",v:12}, {k:"atk",v:6,n:2} ] },
+    fox:    { nm:"化け狐",           ic:"🦊", hp:1.0, traits:{ guard:1 }, moves:[ {k:"atk",v:11}, {k:"fox"}, {k:"atk",v:11}, {k:"blk",v:10} ] },
+    spider: { nm:"罠張りグモ",       ic:"🕷️", hp:1.0, traits:{ leech:30 }, moves:[ {k:"trap"}, {k:"atk",v:12}, {k:"atk",v:6,n:2} ] },
     parrot: { nm:"早口オウム",       ic:"🦜", hp:0.95, moves:[ {k:"shout"}, {k:"atk",v:11}, {k:"atk",v:11} ] },
     core:   { nm:"千年の芯",         ic:"🌳", boss:true, hp:1.0, traits:{ phases:true }, moves:[ {k:"atk",v:14}, {k:"blk",v:16}, {k:"atk",v:9,n:2}, {k:"steal",v:3} ] },
     barrel: { nm:"大酒呑みの古樽",   ic:"🛢️", boss:true, hp:1.0, traits:{ booze:true }, moves:[ {k:"atk",v:12}, {k:"atk",v:8,n:2}, {k:"heal",v:6}, {k:"atk",v:16} ] },
@@ -6858,6 +6861,7 @@ function twEnemyFor(f){
   const o={ key, nm:e.nm, ic:e.ic, boss:!!e.boss, hp, max:hp, blk:0, str:0, mi:0, pow:1+C.enemyPow*(f-1), elite,
     traits:Object.assign({},e.traits||{}), lives:(e.traits&&e.traits.lives)||1, burn:[], weak:0, phase:1, drunkLv:0 };
   if(o.traits.armor) o.blk=twVal(o,o.traits.armor);   // 鎧: はじめから守りをまとう
+  o.guard=o.traits.guard||0;   // 身代わり: はじめの攻撃は効かない
   return o;
 }
 /* 敵の見せ方: 絵文字に、敵ごとの動き(anim)・気配の色(aura)・まわりに漂うもの(fx)を付ける */
@@ -6934,7 +6938,7 @@ function twIntentHTML(e){
   else if(m.k==="str") s=`<span class="buf">💪 強化 攻撃+${m.v}</span>`;
   else if(m.k==="heal") s=`<span class="buf">💚 回復 ${m.v}%</span>`;
   else if(m.k==="steal") s=`<span class="deb">${TW_DEB.steal[0]} −${m.v}秒</span>`;
-  else if(m.k==="mimic") s=`<span class="atk">👤 まね(次のラッシュで与えたダメージの${Math.round(m.v*100)}%を返す)</span>`;
+  else if(m.k==="mimic") s=`<span class="atk">👤 まね(与えたダメージの${Math.round(m.v*100)}%を返す)</span>`;
   else if(m.k==="drunk") s=`<span class="deb">${TW_DEB.drunk[0]} ${TW_DRUNK_NM[Math.min(4,m.lv)]}<em>${twDebLen("drunk")}</em></span>`;
   else s=`<span class="deb">${(TW_DEB[m.k]||["?"])[0]}<em>${(TW_DEB[m.k]||["",""])[1]}・${twDebLen(m.k)}</em></span>`;
   if(e.traits.booze && m.k!=="drunk") s+=` <em>・ 酔いが深まる</em>`;
@@ -7293,6 +7297,7 @@ function twKeyType(key){
     if(twCh().freeMiss && cd.free<twCh().freeMiss){ cd.free++; return; }   // ピングーちゃん: 各語の最初のミスは数えない
     if(tw.oil>0){ tw.oil--; twPop("🧴 錆止め油","time"); return; }          // 錆止め油: ラッシュ最初のミスを数えない
     cd.miss++; tw.combo=0;   // ミスで、ノーミスで続いた数は0に戻る
+    if((cd.it.a||cd.it.m)==="swing"){ const n=twHurtMe(3); twFloat(`🔨−${n}`,"me atk"); if(tw.hp<=0) return; }   // 大振り: ミスで自分が痛い
     if(tw.enemy.traits.curse){ tw.hp=Math.max(0,tw.hp-tw.enemy.traits.curse); twFlash(); if(tw.hp<=0){ twEnd(false); return; } }   // 呪いの短冊
     twRenderTop();
     return;
@@ -7351,6 +7356,7 @@ function twApply(it, cd, q, sp, mul){
     const ch=Array.from((w.orig||w).k).length;
     let mm=M.mul;
     if(k==="aim") mm=0.5+0.06*ch;
+    if(k==="back") mm=0.6+1.6*(1-tw.hp/tw.maxHp);
     if(k==="moon") mm = tw.combo>=20 ? 3 : 0.8;
     if(k==="lucky" && Math.random()<0.3) mm*=3;
     if(k==="axe" && e.blk){ e.blk=0; twRenderEnemy(); }
@@ -7395,7 +7401,8 @@ function twApply(it, cd, q, sp, mul){
 function twHit(v, note, k){
   if(!tw || tw.phase!=="rush") return 0;
   const e=tw.enemy; let n=Math.max(0,Math.round(v));
-  const b=Math.min(e.blk,n); e.blk-=b; n-=b;
+  if(e.guard>0 && n>0){ e.guard--; twPop("🫧 身代わりで、はじかれた","time"); twSlash(k,0); twRenderEnemy(); return 0; }   // 身代わり
+  const b = k==="pierce" ? 0 : Math.min(e.blk,n); e.blk-=b; n-=b;   // 貫通の印は守りを無視
   const ph0=twPhase(e);
   e.hp=Math.max(0,e.hp-n); tw.rushDmg+=n;
   const en=$("twEnemy"); en.classList.remove("hit"); void en.offsetWidth; en.classList.add("hit");
@@ -7411,7 +7418,7 @@ function twHit(v, note, k){
   return n;
 }
 /* こちらの攻撃の演出: 印の色の斬撃 */
-const TW_SLASH={ atk:"#fff2c8", fire:"#ff8a3a", drain:"#c070ff", crit:"#ffe040", aim:"#ff6a6a", moon:"#f0f0a0", axe:"#c0c8d8", lucky:"#7af07a", beat:"#ffb060", reckless:"#ff4060", eng:"#7ab8ff", fill:"#7ab8ff" };
+const TW_SLASH={ pierce:"#e0f0ff", back:"#ff7a30", swing:"#ffd080", atk:"#fff2c8", fire:"#ff8a3a", drain:"#c070ff", crit:"#ffe040", aim:"#ff6a6a", moon:"#f0f0a0", axe:"#c0c8d8", lucky:"#7af07a", beat:"#ffb060", reckless:"#ff4060", eng:"#7ab8ff", fill:"#7ab8ff" };
 function twSlash(k, n){
   const box=$("twFoeFx"); if(!box) return;
   const sl=document.createElement("i"); sl.className="tw-slash"+(n>=40?" big":"");
@@ -7569,6 +7576,8 @@ function twPassiveTxt(tr,e){
   if(tr.regen) o.push(`💚 再生: 敵の番ごとに最大体力の${tr.regen}%回復`);
   if(tr.armor) o.push(`🧱 鎧: 敵の番ごとに守り ${v(tr.armor)}`);
   if(tr.grow) o.push(`📈 成長: 敵の番ごとに攻撃 +${tr.grow}`);
+  if(tr.leech) o.push(`🩸 吸血: 与えたダメージの${tr.leech}%回復`);
+  if(tr.guard) o.push(`🫧 身代わり: 戦闘のはじめの攻撃${tr.guard>1?tr.guard+"回":""}は効かない${e&&e.guard===0?"(もう使った)":""}`);
   return o;
 }
 function twEnemyAnim(c){ const en=$("twEnemy"); en.classList.remove("atk","windup","cast","morph","sleepy","hurt"); void en.offsetWidth; if(c) en.classList.add(c); }
@@ -7620,6 +7629,7 @@ function twEnemyHit(nth,m){
       setTimeout(()=>{ twFloat(n?`−${n}`:"🛡️0", n?"me atk":"me blk"); if(b) twFloat(`🛡️−${b}`,"me blk"); }, i*220); });
     if(m.k==="atk") e.weak=0;
     if(got){ twFlash(); twMeShake(); sndPenalty(); } else beep(700,.1,"triangle",.05);
+    if(got && e.traits.leech){ const h=Math.max(1,Math.round(got*e.traits.leech/100)); e.hp=Math.min(e.max,e.hp+h); setTimeout(()=>twFloat(`🩸+${h}`,"heal"),350); }   // 吸血
     if(m.k==="mimic") say(`👤 ${e.nm}が、あなたの打ち込みをまねした! ${got}ダメージ`);
     else say(got ? `⚔️ ${e.nm}の攻撃! ${got}ダメージ${blocked?`(守りで ${blocked} 防いだ)`:""}` : `🛡️ ${e.nm}の攻撃を、守りで受けきった!`);
     const rf=Math.min(tw.reflect||0, blocked); tw.reflect=0;   // 反射: 反射の守りで受けた分を返す
@@ -7699,7 +7709,7 @@ function twDexHTML(tab){
       for(const k of keys){ const E=C.enemies[k], o=g[k];
         if(!o && !TW_CONF.dexAll){ rows+=`<div class="dc lock"><div class="st"><span class="q">？</span></div><div class="tx"><b>？？？</b><p>まだ会っていない</p></div></div>`; continue; }
         const tr=E.traits||{}, t=[]; if(tr.shell) t.push(`🛞 殻: ${tr.shell}文字未満の語は半分しか効かない`); if(tr.curse) t.push(`🎋 呪い: ミスするたびに${tr.curse}ダメージ`); if(tr.lives) t.push("🍒 倒すと、もう1つ出てくる"); if(tr.phases) t.push("🌳 3段階: 攻撃の印しか効かない → すべての語が逆さま → ネジの詩で止め"); if(tr.booze) t.push("🍶 はじめから酔わされ、ターンごとに酔いが深まる(酔いざましの印がよく出る)"); t.push(...twPassiveTxt(tr,null));
-        const uniq=[...new Set(E.moves.filter(m=>!["atk","blk","str","heal"].includes(m.k)).map(m=>{ const D=TW_DEB[m.k]; return m.k==="mimic"?`👤 まね: 直前のラッシュで与えたダメージの${Math.round(m.v*100)}%を返す`:m.k==="steal"?`${TW_DEB.steal[0]}: 次のラッシュが${m.v}秒短くなる`:m.k==="drunk"?`${TW_DEB.drunk[0]}: ${TW_DEB.drunk[1]}`:D?`${D[0]}: ${D[1]}(${twDebLen(m.k)})`:twMoveTxt(m); }))];
+        const uniq=[...new Set(E.moves.filter(m=>!["atk","blk","str","heal"].includes(m.k)).map(m=>{ const D=TW_DEB[m.k]; return m.k==="mimic"?`👤 まね: 与えたダメージの${Math.round(m.v*100)}%を返す`:m.k==="steal"?`${TW_DEB.steal[0]}: 次のラッシュが${m.v}秒短くなる`:m.k==="drunk"?`${TW_DEB.drunk[0]}: ${TW_DEB.drunk[1]}`:D?`${D[0]}: ${D[1]}(${twDebLen(m.k)})`:twMoveTxt(m); }))];
         const all=[...uniq,...t];
         rows+=`<div class="dc${E.boss?" boss":""}"><div class="st">${twFoeHTML({ key:k, ic:E.ic, boss:!!E.boss, elite:"" })}</div><div class="tx"><b>${E.nm}${E.boss?" <small>ぬし</small>":""}</b><p>${TW_LORE[k]||""}</p>${all.length?`<ul>${all.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<ul><li>とくべつな行動はない。攻撃と守りで、まっすぐ向かってくる</li></ul>`}<span class="n">${o?`会った ${o.met||0} ・ 倒した ${o.beat||0}${o.elite?` ・ じまん ${o.elite}`:""}`:"(試作のため図鑑を全部見せています)"}</span></div></div>`;
       }
