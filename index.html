@@ -4025,6 +4025,52 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-foe{position:relative}
 .tw-fxbox{position:absolute; inset:0; pointer-events:none; z-index:4; overflow:visible}
 .tw-me{position:relative}
+.tw-cha.off{opacity:.5; filter:grayscale(.6)}
+/* スマホ: TOEくん(英語の問題だけ)で遊ぶための並び。敵は上に縦に並べ、文字は小さく */
+html.mobile #screen-tower .kbdh, html.mobile #screen-tower .tw-cha .k, html.mobile #screen-tower .tw-pick .k{display:none}
+html.mobile #screen-tower .tw-wrap{gap:0}
+html.mobile #screen-tower .tw-head{align-items:center; padding:0 .1rem .25rem}
+html.mobile #screen-tower .tw-head h2{font-size:.95rem; letter-spacing:.08em; white-space:nowrap}
+html.mobile #screen-tower .tw-head h2 small{display:none}
+html.mobile #screen-tower .tw-head .fl{white-space:nowrap; font-size:.8rem} html.mobile #screen-tower .tw-head .fl b{font-size:1.25rem} html.mobile #screen-tower .tw-head .fl .ly{margin-right:.4rem; font-size:.7rem}
+html.mobile #screen-tower .tw-stage{gap:.35rem; padding-top:.35rem}
+html.mobile #screen-tower .tw-hall{min-height:230px; max-height:none; flex:0 0 auto; height:250px; border-radius:30% 30% 12px 12px / 18% 18% 12px 12px}
+html.mobile #screen-tower .tw-enemy{grid-template-columns:1fr; grid-template-rows:auto auto; padding:4% 4% 3%; gap:0; justify-items:center; text-align:center; align-content:end}
+html.mobile #screen-tower .tw-eic{width:110px; height:100px; margin-bottom:2px}
+html.mobile #screen-tower .tw-body{font-size:4rem} html.mobile #screen-tower .tw-enemy.boss .tw-body{font-size:4.6rem}
+html.mobile #screen-tower .tw-enemy.boss .tw-eic{width:130px; height:115px}
+html.mobile #screen-tower .tw-einfo{width:100%; padding-bottom:.2rem}
+html.mobile #screen-tower .tw-ename{justify-content:center} html.mobile #screen-tower .tw-ename .nm{font-size:1.05rem; white-space:nowrap}
+html.mobile #screen-tower .tw-etr{justify-content:center}
+html.mobile #screen-tower .tw-ehp{justify-content:center; font-size:.78rem; margin-top:.15rem} html.mobile #screen-tower .tw-vine{flex:1 1 auto; max-width:60%}
+html.mobile #screen-tower .tw-intent{margin-top:.3rem; font-size:.8rem; padding:.2rem .6rem}
+html.mobile #screen-tower .tw-torch, html.mobile #screen-tower .tw-shroom{display:none}
+html.mobile #screen-tower .tw-board{padding:.6rem .6rem .7rem; min-height:0}
+html.mobile #screen-tower .tw-romaji{display:grid; grid-template-columns:1fr; gap:.4rem; letter-spacing:0}
+html.mobile #screen-tower .tw-ch{font-size:1rem; padding:.55rem .6rem; width:100%}
+html.mobile #screen-tower .tw-me{padding:.35rem .5rem; gap:.4rem}
+html.mobile #screen-tower .tw-stats{gap:.3rem} html.mobile #screen-tower .tw-chip{font-size:.75rem}
+html.mobile #screen-tower .tw-ov .box{padding:1rem .9rem; max-width:94vw}
+html.mobile #screen-tower .tw-ov{align-items:flex-start; overflow:auto; padding:.5rem 0}
+html.mobile #screen-tower .tw-charas{flex-direction:column; align-items:stretch; gap:.45rem}
+html.mobile #screen-tower .tw-cha{width:auto; flex-direction:row; text-align:left; gap:.6rem; padding:.5rem .6rem; align-items:center}
+html.mobile #screen-tower .tw-cha .ic{flex:none} html.mobile #screen-tower .tw-cha b{flex:none; min-width:6.5rem; font-size:.95rem} html.mobile #screen-tower .tw-cha .d{font-size:.72rem}
+html.mobile #screen-tower .tw-picks{flex-direction:column; align-items:stretch; gap:.4rem}
+html.mobile #screen-tower .tw-pick{width:auto; min-height:0; display:grid; grid-template-columns:2.4rem 1fr; grid-template-rows:auto auto auto; column-gap:.5rem; text-align:left; padding:.5rem .6rem}
+html.mobile #screen-tower .tw-pick .ic{grid-row:1/4; align-self:center} html.mobile #screen-tower .tw-pick .tag{position:static}
+html.mobile #screen-tower .tw-foot .tw-help{display:none}
+html.mobile #screen-tower.active{height:auto; min-height:100%}
+html.mobile #screen-tower .tw-wrap, html.mobile #screen-tower .tw-main{height:auto}
+html.mobile #screen-tower .tw-hall{height:215px; min-height:0}
+html.mobile #screen-tower .tw-pick .tag{justify-self:start}
+html.mobile #screen-tower .tw-foot{padding-bottom:1rem; justify-content:flex-end}
+html.mobile #screen-tower .tw-queue{display:none}
+html.mobile #screen-tower .tw-hall{height:200px}
+html.mobile #screen-tower .tw-ch{padding:.4rem .6rem; font-size:.95rem}
+html.mobile #screen-tower #twText{font-size:1.5rem}
+html.mobile #screen-tower .tw-cardnow{font-size:.78rem}
+html.mobile #screen-tower .tw-kit{font-size:.8rem}
+html.mobile body.towerbg{min-height:100vh}
 .tw-fxbox.me{inset:-.4rem 0 auto 0; height:0}
 .tw-fl{position:absolute; left:calc(50% + var(--dx,0px)); top:30%; transform:translateX(-50%); font-family:var(--tw-disp); font-size:1.5rem; white-space:nowrap; color:#ffe29a; text-shadow:0 2px 0 #6e3b0e, 0 0 10px rgba(0,0,0,.6); animation:twFl 1.4s ease-out forwards}
 .tw-fl.me{top:0; font-size:1.7rem}
@@ -7330,10 +7376,12 @@ function twOpen(){
 let twMenuSel=0, twView=null, twCharaSel=0;
 const TW_CHARA_KEYS=["pingu","toe","shigo"];
 /* キャラの解放: need のキャラで全員登頂していれば選べる */
+/* スマホでは、打たずに遊べるキャラ(quizOnly)だけ */
+const twMobOk = k => !window.IS_MOBILE || !!TW_CONF.charas[k].quizOnly;
 const twCharaOpen = k => { const c=TW_CONF.charas[k], cl=twLoad().clears||{}; return TW_CONF.charaAll || !c.need || c.need.every(x=>cl[x]); };
 function twMenuItems(){
   const r=twRunLoad(), it=[];
-  if(r) it.push(["resume","▶️","つづきから",`${r.floor>=TW_CONF.floors?"ぬし":r.floor+"階"} ・ 体力 ${r.hp}/${r.maxHp} ・ ${(TW_CONF.charas[r.ch]||TW_CONF.charas.pingu).nm}`]);
+  if(r && twMobOk(r.ch||"pingu")) it.push(["resume","▶️","つづきから",`${r.floor>=TW_CONF.floors?"ぬし":r.floor+"階"} ・ 体力 ${r.hp}/${r.maxHp} ・ ${(TW_CONF.charas[r.ch]||TW_CONF.charas.pingu).nm}`]);
   it.push(["go","🧗",r?"はじめから登る":"登りはじめる","幹の中の洞を、てっぺんのぬしまで"],["dex","📖","図鑑","会った敵・手に入れた印と部品"],["how","❔","遊び方","ラッシュ・印・報酬のこと"],["home","🏠","ホームへ",""]);
   return it;
 }
@@ -7361,9 +7409,10 @@ function twConfirmNew(){
 }
 function twChara(){
   twView="chara";
+  if(window.IS_MOBILE && !twMobOk(TW_CHARA_KEYS[twCharaSel])) twCharaSel=Math.max(0,TW_CHARA_KEYS.findIndex(twMobOk));
   const C=TW_CONF.charas;
   twOv(`<h2>だれで登る?</h2>
-    <div class="tw-charas">${TW_CHARA_KEYS.map((k,i)=>{ const c=C[k]; return `<button type="button" class="tw-cha${i===twCharaSel?" sel":""}" data-act="chara" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span>${twCharaOpen(k)?`<span class="ic">${twChPix(k)}</span><b>${c.nm}</b><span class="d">${c.d}</span>`:`<span class="ic lock">？</span><b>？？？</b><span class="d">${c.need.map(x=>C[x].nm).join("と")}で登頂すると解放</span>`}</button>`; }).join("")}</div>
+    <div class="tw-charas">${TW_CHARA_KEYS.map((k,i)=>{ const c=C[k]; return `<button type="button" class="tw-cha${i===twCharaSel?" sel":""}${twMobOk(k)?"":" off"}" data-act="chara" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span>${!twMobOk(k)?`<span class="ic">${twChPix(k)}</span><b>${c.nm}</b><span class="d">打ち込みで登るので、パソコンで遊べます</span>`:twCharaOpen(k)?`<span class="ic">${twChPix(k)}</span><b>${c.nm}</b><span class="d">${c.d}</span>`:`<span class="ic lock">？</span><b>？？？</b><span class="d">${c.need.map(x=>C[x].nm).join("と")}で登頂すると解放</span>`}</button>`; }).join("")}</div>
     <div class="tw-yn"><button type="button" class="mi go" data-act="charaGo" tabindex="-1"><b>🧗 この子で登る</b> <span class="kbdh">Enter</span></button></div>
     ${twBackBtn()}`);
   $("twOvBox").classList.add("wide");
@@ -7406,6 +7455,7 @@ function twResume(){
 }
 function twOv(html){ $("twOvBox").className="box"; $("twOvBox").innerHTML=html; $("twOv").hidden=!html; }
 function twBoardMsg(msg){
+  if(window.IS_MOBILE && msg) msg=String(msg).replace(/<span class="kbdh">Enter<\/span> ?で/g,"タップで");   // スマホ: キーの代わりにタップ
   for(const id of ["twText","twKana","twCardNow"]) $(id).innerHTML="&nbsp;"; $("twRomaji").innerHTML="";
   const p=$("twPanel"); p.className="tw-board";
   if(msg) $("twText").innerHTML=`<div class="idle">${msg}</div>`;
@@ -7509,7 +7559,7 @@ function twSetWord(){
     const Q=it.quiz, M=twMk(it.m);
     tw.cur={ it, quiz:Q, ts:performance.now() };
     const p=$("twPanel"); p.className="tw-board quiz m-"+it.m;
-    $("twCardNow").innerHTML=`<b>${twIcon(M.ic)} ${M.nm}${tw.chain?" ×2(連鎖)":""}</b> <i>1〜${Q.ch.length} で答える</i>`;
+    $("twCardNow").innerHTML=`<b>${twIcon(M.ic)} ${M.nm}${tw.chain?" ×2(連鎖)":""}</b> <i>${window.IS_MOBILE?"タップで答える":`1〜${Q.ch.length} で答える`}</i>`;
     $("twText").innerHTML=`<span class="${Q.kind==="fill"?"tw-qfill":Q.kind==="rev"?"tw-qja":"tw-qen"}">${escH(Q.q)}</span>`;
     $("twKana").textContent=Q.kind==="fill"?"空所に入る語は?":Q.kind==="rev"?"にあたる英単語は?":"の意味は?";
     $("twRomaji").innerHTML=Q.ch.map((c,i)=>`<button type="button" class="tw-ch" data-act="ans" data-v="${i}" tabindex="-1"><b>${i+1}</b>${escH(c)}</button>`).join("");
@@ -7790,7 +7840,7 @@ function twOptHTML(o){
 function twShowPick(title, sub, opts){
   tw.opts=opts; tw.sel=0;
   twOv(`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="tw-now">${twNowHTML()}</div><div class="tw-picks">${opts.map((o,i)=>{ const h=twOptHTML(o); return `<button type="button" class="tw-pick${i===0?" sel":""}${h.rar?" rar-"+h.rar:""}" data-act="pick" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="tag">${h.tag}</span><span class="ic">${twIcon(h.ic)}</span><b>${h.nm}</b><span class="d">${h.d}</span></button>`; }).join("")}</div>
-    <p class="sub"><span class="kbdh">1</span>〜<span class="kbdh">${opts.length}</span> か ←→ と <span class="kbdh">Enter</span> で選ぶ(クリックでも選べます) ・ <button type="button" class="tw-mini" data-act="info" tabindex="-1">今の印と部品 <span class="kbdh">Tab</span></button></p>`);
+    <p class="sub">${window.IS_MOBILE?"タップで選ぶ":`<span class="kbdh">1</span>〜<span class="kbdh">${opts.length}</span> か ←→ と <span class="kbdh">Enter</span> で選ぶ(クリックでも選べます)`} ・ <button type="button" class="tw-mini" data-act="info" tabindex="-1">今の印と部品 <span class="kbdh">Tab</span></button></p>`);
   $("twOvBox").classList.add("wide");
 }
 /* 選ぶ画面に出す、今の自分(体力・ラッシュ・印と部品) */
@@ -8215,7 +8265,7 @@ function twKey(e){
     if(twView==="chara"){
       if(k==="ArrowLeft"||k==="ArrowRight"||k==="ArrowUp"||k==="ArrowDown"){ const n=TW_CHARA_KEYS.length; twCharaSel=(twCharaSel+(k==="ArrowLeft"||k==="ArrowUp"?n-1:1))%n; twChara(); }
       else if(/^[1-9]$/.test(k) && +k<=TW_CHARA_KEYS.length){ twCharaSel=+k-1; twChara(); }
-      else if(k==="Enter"){ if(twCharaOpen(TW_CHARA_KEYS[twCharaSel])) twStart(TW_CHARA_KEYS[twCharaSel]); }
+      else if(k==="Enter"){ if(twCharaOpen(TW_CHARA_KEYS[twCharaSel]) && twMobOk(TW_CHARA_KEYS[twCharaSel])) twStart(TW_CHARA_KEYS[twCharaSel]); }
       else if(k==="Escape"||k==="Backspace") twIntro();
       return;
     }
@@ -8259,7 +8309,7 @@ function twAct(a,v){
   else if(a==="back") twIntro();
   else if(a==="newYes") twChara();
   else if(a==="chara"){ twCharaSel=+v; twChara(); }
-  else if(a==="charaGo"){ if(twCharaOpen(TW_CHARA_KEYS[twCharaSel])) twStart(TW_CHARA_KEYS[twCharaSel]); }
+  else if(a==="charaGo"){ if(twCharaOpen(TW_CHARA_KEYS[twCharaSel]) && twMobOk(TW_CHARA_KEYS[twCharaSel])) twStart(TW_CHARA_KEYS[twCharaSel]); }
   else if(a==="dexTab") twDexOpen(v);
   else if(a==="dexClose") twDexClose();
   else if(a==="pick") twPick(+v);
@@ -8275,7 +8325,7 @@ $("twOv").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.
 $("twRomaji").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twKit").addEventListener("click",()=>{ if(tw && tw.phase!=="rush") twInfo(true); });
 $("twPanel").addEventListener("click",ev=>{ if(ev.target.closest && ev.target.closest("[data-act]")) return; if(tw && tw.phase==="ready") twRushStart(); });
-if(TW_ON && !window.IS_MOBILE){ const g=$("twGroup"); if(g) g.hidden=false; }
+if(TW_ON){ const g=$("twGroup"); if(g) g.hidden=false; }   // スマホでは TOEくん(英語の問題だけ)で遊べる
 $("twBtn") && $("twBtn").addEventListener("click",()=>twOpen());
 
 
@@ -24383,7 +24433,9 @@ const TOWER_MB=[[[0,76,4],[4,79,2],[6,76,2],[8,74,4],[12,72,4]],
   [[0,79,4],[4,76,2],[6,72,2],[8,76,4],[12,79,4]],
   [[0,77,4],[4,74,2],[6,72,2],[8,71,4],[12,69,2],[14,71,2]],
   [[0,68,4],[4,71,4],[8,74,4],[12,76,4]]];
-const TOWER_HARM=(m,maj)=>m-(maj?4:3);   // 3度下(だいたい)
+/* ハモり: 旋律の下にある、その小節の和音の音(3〜9半音下でいちばん近いもの)。
+   前は「いつも3・4半音下」だったため、Am の上で F#・G#・C# など調にない音が出て、旋律とぶつかっていた */
+const TOWER_HARM=(m,root,maj)=>{ const pcs=[root%12,(root+(maj?4:3))%12,(root+7)%12]; for(let n=m-3;n>=m-9;n--) if(pcs.includes(((n%12)+12)%12)) return n; return m-12; };
 /* 第2層 幹の洞: ニ短調(Dm-Dm-B♭-C-Dm-Dm-Gm-A)。刻みが細かく、少し速い */
 const TOWER2_R=[[38,0],[38,0],[46,1],[48,1],[38,0],[38,0],[43,0],[45,1]];
 const TOWER2_M=[[[0,74,2],[2,77,2],[4,76,2],[6,74,2],[8,69,6],[14,72,2]],
@@ -24601,7 +24653,7 @@ const TR={
     const MEL = B ? TOWER_MB[b-8] : TOWER_MA[b];
     if(b>=2 || L>=1) for(const [a,m,len] of MEL) if(a===i){
       T(o,t,m,len*sp*.95,{ type:"square", lp:2100, v:.02, a:.006, r:.12, vib:6, hold:1, rv:.45, keep:1 }); T(o,t,m-12,len*sp*.95,{ type:"triangle", v:.016, a:.006, r:.12, hold:1, keep:1 });   // 旋律(軽い音でも省かない)
-      if(!B && (L&1)===1) T(o,t,TOWER_HARM(m,maj),len*sp*.95,{ type:"triangle", lp:2400, v:.012, a:.01, r:.12, hold:1, rv:.4, keep:1 });   // 2回目の A: ハモり
+      if(!B && (L&1)===1) T(o,t,TOWER_HARM(m,root,maj),len*sp*.95,{ type:"triangle", lp:2400, v:.012, a:.01, r:.12, hold:1, rv:.4, keep:1 });   // 2回目の A: ハモり
     }
     if(i===8 && (b&1)===1) T(o,t,root+36,.7,{ v:.012, r:1, rv:.8 });                         // 遠くの鈴
     if((b===7||b===15) && i===12) N(o,t,sp*4,{ ft:"highpass", f:2000, to:8000, v:.012, a:sp*3.5 });
