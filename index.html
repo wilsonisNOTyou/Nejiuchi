@@ -24649,7 +24649,7 @@ const TR={
     if(i%2===0) T(o,t,root-12+(B?[0,7,12,7,0,7,12,14]:[0,0,12,0,7,0,12,7])[i>>1],sp*.9,{ type:"sawtooth", lp:520, q:2.2, v:.06, r:.03 });   // 刻むベース(B は少し歩く)
     if(i===0) for(const m of tri) for(const det of (LITE?[7]:[-7,7])) T(o,t,m,sp*15,{ type:"sawtooth", lp:820, v:LITE?.013:.0055, a:.35, r:.9, det, hold:1, rv:.5 });   // 洞の響き(軽い音でも残す)
     if(i%4===2) T(o,t,tri[(i>>2)%3]+12,sp*1.2,{ type:"triangle", lp:2400, v:.014, r:.2, rv:.4 });
-    if(B && i%2===1) T(o,t,tri[[0,1,2,1,2,1,0,1][i>>1]]+24,.12,{ type:"triangle", lp:3200, v:.009, r:.12, rv:.35 });   // B: きらめく刻み
+    if(B && i%2===0) T(o,t,tri[[0,1,2,1,2,1,0,1][i>>1]]+24,.12,{ type:"triangle", lp:3200, v:.008, r:.12, rv:.35 });   // B: きらめく刻み(旋律と同じ拍で。裏の16分だと、旋律を追いかけて遅れて聞こえた)
     const MEL = B ? TOWER_MB[b-8] : TOWER_MA[b];
     if(b>=2 || L>=1) for(const [a,m,len] of MEL) if(a===i){
       T(o,t,m,len*sp*.95,{ type:"square", lp:2100, v:.02, a:.006, r:.12, vib:6, hold:1, rv:.45, keep:1 }); T(o,t,m-12,len*sp*.95,{ type:"triangle", v:.016, a:.006, r:.12, hold:1, keep:1 });   // 旋律(軽い音でも省かない)
