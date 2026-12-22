@@ -4119,6 +4119,12 @@ html.mobile body.towerbg{min-height:100vh}
 .tw-review .kd{font-size:.68rem; color:#8d6440} .tw-review .q{font-family:Georgia,serif; font-size:1rem; color:#2a1b10; overflow-wrap:anywhere}
 .tw-review .q u{text-decoration:none; background:#ffe68a; padding:0 .15rem; border-radius:3px}
 .tw-review .a{font-size:.84rem} .tw-review .a s{color:#a04030; margin-left:.4rem} .tw-review .tr{font-size:.78rem; color:#5a3d24}
+.tw-board.quiz.qfog .tw-ch{opacity:0; animation:twGoIn .3s ease forwards; animation-delay:calc(var(--qi)*.6s)}
+.tw-board.quiz.qmirror .tw-ch .t{display:inline-block; transform:scaleX(-1)}
+.tw-board.quiz.qbite .tw-ch .t{position:relative}
+.tw-board.quiz.qbite .tw-ch .t::after{content:""; position:absolute; top:-2px; bottom:-2px; right:-2px; width:52%; background:linear-gradient(90deg,#7a5232,#5a3a22); border-radius:3px; animation:twBite 1.6s ease forwards}
+@keyframes twBite{0%,70%{opacity:1} 100%{opacity:0}}
+#twSkipBtn{margin-right:auto}
 .tw-debuff small{margin-left:.25rem; font-size:.7em; opacity:.85}
 .tw-debuff .pw{color:#ffc890; background:rgba(255,200,120,.16); border-color:rgba(255,200,120,.5)}
 .tw-debuff{flex-wrap:wrap}
@@ -4378,7 +4384,7 @@ html.mobile body.towerbg{min-height:100vh}
             </div>
             <div class="tw-kit" id="twKit" title="Tab で詳しく"></div>
           </div>
-          <div class="tw-foot"><span class="tw-help" id="twHelp">&nbsp;</span><button class="btn" id="twQuit" tabindex="-1">中断して入口へ <span class="kbdh">Esc</span></button></div>
+          <div class="tw-foot"><span class="tw-help" id="twHelp">&nbsp;</span><button class="btn" id="twSkipBtn" tabindex="-1" hidden>⏭ 飛ばす</button><button class="btn" id="twQuit" tabindex="-1">中断して入口へ <span class="kbdh">Esc</span></button></div>
           <div class="tw-ov" id="twOv" hidden><div class="box" id="twOvBox"></div></div>
         </div>
       </div>
@@ -7011,6 +7017,15 @@ const TW_DEB = {
   shout: ["🦜 早口",     "ラッシュ中に割り込み語が出る。3秒以内に打たないと攻撃される(打ちかけの語は、あとで続きから)"],
 };
 const TW_DRINKS = ["drunk","party"];
+/* 英語の問題で登るキャラ(TOEくん)のときの妨害の効き方。覚えまちがえそうなもの(入れ替え・化かし)は効かせない */
+const TW_DEB_Q = {
+  fog:"選択肢が1つずつ遅れて出てくる", rev:"問題がすべて逆引き(日本語→英語)になる", roll:"選択肢が1つ増える(r が5つのときは2つ)", revroll:"逆引きになり、選択肢も1つ増える",
+  drunk:"問題の板が揺れる", party:"酔って、問題の板が揺れる", long:"穴埋め(長い英文)の問題が出やすくなる", spore:"ときどき問題がかすむ",
+  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"TOEくんには効かない", mirror:"選択肢の文字が左右反転して見える", sticky:"即答・早答えのボーナスが出ない",
+  ojama:"選択肢に「ねじ」というはずれが3つ混ざる", dry:"r の入っていない英単語の攻撃は、はじかれて0。r の入った英単語は3倍", fox:"TOEくんには効かない",
+  trap:"選ぶとダメージを受ける「罠」の選択肢が混ざる", shout:"1問5秒の制限時間がつく。過ぎるとまちがいになる",
+};
+const twDebD = k => (twCh().quizOnly && TW_DEB_Q[k]) || (TW_DEB[k]||["",""])[1];
 /* 妨害の続くラッシュの数(-1 はその戦闘のあいだずっと)。お酒は弱いのでずっと、強いものは1回だけ */
 const TW_DEB_T = { awe:1, drunk:-1, party:-1, rev:2, roll:1, revroll:1, shout:1, steal:1, fast:1, dry:1, fog:2, bite:2, swap:2, mirror:2, ojama:2, fox:2, trap:2, long:3, spore:3, sticky:3, trick:3, magnet:3 };
 /* 妨害をかける。予防の印があれば1つ防ぐ。かかったら true */
@@ -7280,7 +7295,7 @@ function twIntentOne(e,m){
   else if(m.k==="steal") s=`<span class="deb">${TW_DEB.steal[0]} −${m.v}秒</span>`;
   else if(m.k==="mimic") s=`<span class="atk">👤 まね(与えたダメージの${Math.round(m.v*100)}%を返す)</span>`;
   else if(m.k==="drunk") s=`<span class="deb">${TW_DEB.drunk[0]} ${TW_DRUNK_NM[Math.min(4,m.lv)]}<em>${twDebLen("drunk")}</em></span>`;
-  else s=`<span class="deb">${(TW_DEB[m.k]||["?"])[0]}<em>${(TW_DEB[m.k]||["",""])[1]}・${twDebLen(m.k)}</em></span>`;
+  else s=`<span class="deb">${(TW_DEB[m.k]||["?"])[0]}<em>${twDebD(m.k)}・${twDebLen(m.k)}</em></span>`;
   if(e.traits.booze && m.k!=="drunk") s+=` <em>・ 酔いが深まる</em>`;
   return s;
 }
@@ -7353,8 +7368,8 @@ function twMark(){
 }
 /* 英語の問題(TOEIC の単語から。リスニングはなし)。階でレベルが上がる */
 const TW_TQ_LV=["b1","b1","b2","b3","470","630","730","860","990","990","i1"];
-function twQuiz(kind){
-  const lv=TW_TQ_LV[Math.min(TW_TQ_LV.length-1,tw.floor-1)], n=twCh().choices||4;
+function twQuiz(kind,extra){
+  const lv=TW_TQ_LV[Math.min(TW_TQ_LV.length-1,tw.floor-1)], n=(twCh().choices||4)+(extra||0);
   let pool=TQ.filter(w=>w.lv===lv); if(pool.length<8) pool=TQ;
   const sh=a=>twShuffle(a.slice());
   if(kind==="fill"){
@@ -7375,13 +7390,33 @@ function twQuiz(kind){
   const ch=sh([ans,...wr]);
   return { kind, q:w.en, sub:w.pos?`(${w.pos})`:"", ch, ans:ch.indexOf(ans), en:w.en };
 }
+/* 英語の問題にかかる妨害(覚えまちがえないものだけ)。
+   巻き舌: 選択肢が増える / さかさま: 逆引きになる / のびる: 穴埋めが増える / おじゃまネジ: 「ねじ」のはずれが3つ / ネジ罠: 選ぶと痛い罠の選択肢 */
+function twQuizKind(def){
+  const D=tw.deb;
+  if(D.rev||D.revroll) return "rev";
+  if(D.long && Math.random()<0.6) return "fill";
+  return def;
+}
+function twQuizMake(kind){
+  const D=tw.deb, extra=(D.roll?(D.roll>3?2:1):0)+(D.revroll?1:0);
+  const qz=twQuiz(kind,extra);
+  if(D.ojama || D.trap){
+    const L=qz.ch.map((t,i)=>({ t, a:i===qz.ans }));
+    if(D.ojama) for(let i=0;i<3;i++) L.push({ t:"ねじ" });
+    if(D.trap) L.push({ t:"🪤 罠", trap:true });
+    twShuffle(L); qz.ch=L.map(x=>x.t); qz.ans=L.findIndex(x=>x.a); qz.trap=L.findIndex(x=>x.trap);
+  }
+  return qz;
+}
 function twItem(force){
   const m0=force||twMark();
   if(twCh().quizOnly && !TW_CONF.marks[m0].quiz){   // TOEくん: どの印の語も英語の問題になる
-    const r=Math.random(), kind = r<0.5 ? "mean" : r<0.8 ? "rev" : "fill", qz=twQuiz(kind);
-    return { w:{ t:TW_CONF.marks[m0].ic+" "+(kind==="rev"?qz.q:qz.en), k:"" }, m:m0, a:m0, quiz:qz };
+    const r=Math.random(), kind = twQuizKind(r<0.5 ? "mean" : r<0.8 ? "rev" : "fill"), qz=twQuizMake(kind);
+    let a=m0; if(tw.deb.trick && Math.random()<0.35){ const ks=Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && k!==m0 && !TW_CONF.marks[k].quiz); if(ks.length) a=ks[Math.floor(Math.random()*ks.length)]; }   // すり替え
+    return { w:{ t:TW_CONF.marks[m0].ic+" "+(kind==="rev"?qz.q:qz.en), k:"" }, m:m0, a, quiz:qz };
   }
-  if(TW_CONF.marks[m0].quiz){ const qz=twQuiz(TW_CONF.marks[m0].quiz); return { w:{ t:TW_CONF.marks[m0].ic+" "+(qz.kind==="rev"?qz.q:qz.en), k:"" }, m:m0, a:m0, quiz:qz }; }
+  if(TW_CONF.marks[m0].quiz){ const qz=twQuizMake(twQuizKind(TW_CONF.marks[m0].quiz)); return { w:{ t:TW_CONF.marks[m0].ic+" "+(qz.kind==="rev"?qz.q:qz.en), k:"" }, m:m0, a:m0, quiz:qz }; }
   const w=twWord(), m=m0; let a=m;
   if(tw.deb.trap && Math.random()<0.25) return { w, m:"trap", a:"trap" };   // ネジ罠
   if(tw.deb.trick && Math.random()<0.35){ const ks=Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && k!==m); if(ks.length) a=ks[Math.floor(Math.random()*ks.length)]; }   // すり替え: 本当の効果は別の印
@@ -7543,7 +7578,12 @@ function twLoop(now){
   let dt=(now-tw.last)/1000; tw.last=now;
   if(dt>0.25) dt=0.25;   // 別のタブにいた・重かった: 一気に減らさない
   tw.left-=dt*(tw.deb.fast?1.5:1); tw.el+=dt;
-  if(tw.shouts.length && tw.el>=tw.shouts[0] && tw.cur && tw.cur.it.m!=="shout"){   // 早口: 割り込み語
+  if(tw.cur && tw.cur.quiz && tw.cur.limit && !tw.cur.done){   // 早口: 英語の問題は1問5秒。過ぎたらまちがい
+    const r=(tw.cur.limit-performance.now())/1000;
+    $("twCardNow").querySelector("i") && ($("twCardNow").querySelector("i").textContent=`📢 あと${Math.max(0,r).toFixed(1)}秒`);
+    if(r<=0) twAnswer("timeout");
+  }
+  if(tw.shouts.length && tw.el>=tw.shouts[0] && tw.cur && !tw.cur.quiz && tw.cur.it.m!=="shout"){   // 早口: 割り込み語
     tw.shouts.shift();
     const t0=twTiers()[0], w=t0[Math.floor(Math.random()*t0.length)];
     const cd=tw.cur; if(!cd.quiz) cd.it.resume={ tk:tkSave(), keys:cd.keys, miss:cd.miss, free:cd.free, ts:cd.ts, at:performance.now() };   // 打ちかけの語は、割り込みのあとに続きから
@@ -7582,12 +7622,16 @@ function twSetWord(){
   const it=tw.q[0], w=it.w, D=tw.deb;
   if(it.quiz){   // 英語の問題: 打たずに数字で答える
     const Q=it.quiz, M=twMk(it.m);
-    tw.cur={ it, quiz:Q, ts:performance.now() };
+    tw.cur={ it, quiz:Q, ts:performance.now(), limit: D.shout ? performance.now()+5000 : 0 };   // 早口: 1問5秒
     const p=$("twPanel"); p.className="tw-board quiz m-"+it.m;
+    const dl=Math.max(D.drunk||0, D.party?2:0); if(dl) p.classList.add("dr"+Math.min(4,dl));   // 酔い・宴会: 揺れるだけ
+    if(D.fog) p.classList.add("qfog");      // 霧: 選択肢が1つずつ遅れて出る
+    if(D.mirror) p.classList.add("qmirror");   // 鏡写し: 選択肢が左右反転
+    if(D.bite) p.classList.add("qbite");    // かじる: 選択肢の後ろ半分が、少しのあいだ隠れる
     $("twCardNow").innerHTML=`<b>${twIcon(M.ic)} ${M.nm}${tw.chain?" ×2(連鎖)":""}</b> <i>${window.IS_MOBILE?"タップで答える":`1〜${Q.ch.length} で答える`}</i>`;
     $("twText").innerHTML=`<span class="${Q.kind==="fill"?"tw-qfill":Q.kind==="rev"?"tw-qja":"tw-qen"}">${escH(Q.q)}</span>`;
     $("twKana").textContent=Q.kind==="fill"?"空所に入る語は?":Q.kind==="rev"?"にあたる英単語は?":"の意味は?";
-    $("twRomaji").innerHTML=Q.ch.map((c,i)=>`<button type="button" class="tw-ch" data-act="ans" data-v="${i}" tabindex="-1"><b>${i+1}</b>${escH(c)}</button>`).join("");
+    $("twRomaji").innerHTML=Q.ch.map((c,i)=>`<button type="button" class="tw-ch" data-act="ans" data-v="${i}" tabindex="-1" style="--qi:${i}"><b>${i+1}</b><span class="t">${escH(c)}</span></button>`).join("");
     twRenderQueue(); return;
   }
   tw.cur={ it, keys:0, miss:0, free:0, ts:performance.now() };
@@ -7616,24 +7660,32 @@ function twSetWord(){
 function twAnswer(i){
   if(!tw || tw.phase!=="rush" || !tw.cur || !tw.cur.quiz || tw.cur.done) return;
   const cd=tw.cur, Q=cd.quiz, it=cd.it, C=TW_CONF, M=C.marks[it.m];
-  if(i<0 || i>=Q.ch.length) return;
+  const timeout = i==="timeout";
+  if(timeout) i=-1; else if(i<0 || i>=Q.ch.length) return;
   cd.done=true;
   (tw.qlog=tw.qlog||[]).push({ k:Q.kind, q:Q.q, en:Q.en, sub:Q.sub||"", ch:Q.ch, ans:Q.ans, pick:i, f:tw.floor });   // 見返す用
   document.querySelectorAll("#twRomaji .tw-ch").forEach((b,j)=>b.classList.add(j===Q.ans?"ok":j===i?"ng":"x"));
   if(i!==Q.ans){
     tw.combo=0; tw.qStreak=0; sndMiss();
-    if(it.m==="swing"){ const n=twHurtMe(3); twFloat(`🔨−${n}`,"me atk"); if(tw.phase!=="rush") return; }   // 大振り: まちがえると自分が痛い twPop(`✗ 正解は「${Q.ch[Q.ans]}」`,"time"); twRenderTop();
+    if(i>=0 && i===Q.trap){ const e=tw.enemy, n=twHurtMe(twVal(e,7)+e.str); twFloat(`🪤−${n}`,"me atk"); if(tw.phase!=="rush") return; }   // ネジ罠の選択肢
+    if(timeout) twFloat("📢 時間切れ","me atk");
+    if(it.m==="swing"){ const n=twHurtMe(3); twFloat(`🔨−${n}`,"me atk"); if(tw.phase!=="rush") return; }   // 大振り: まちがえると自分が痛い
+    twPop(`✗ 正解は「${Q.ch[Q.ans]}」`,"time"); twRenderTop();
     setTimeout(()=>{ if(tw && tw.cur===cd && tw.phase==="rush") twNextWord(); },650); return;
   }
   tw.combo++; tw.words++; sndDone();
-  const sec=(performance.now()-cd.ts)/1000, sp = sec<=2.5 ? { nm:"即答", add:0.3 } : sec<=4.5 ? { nm:"早答え", add:0.15 } : null;
+  const sec=(performance.now()-cd.ts)/1000, sp = tw.deb.sticky ? null : sec<=2.5 ? { nm:"即答", add:0.3 } : sec<=4.5 ? { nm:"早答え", add:0.15 } : null;   // ねばねば: ボーナスなし
   const ch=tw.chain; tw.chain=false;
   const e=tw.enemy, ph=twPhase(e);
   tw.qStreak=(tw.qStreak||0)+1;
   const pf = twRel("perfect") ? 1+Math.min(1+0.5*(twRel("perfect")-1), 0.1*(tw.qStreak-1)) : 1;   // 満点の証
   if(twRel("perfect") && tw.qStreak>1) twFloat(`🏅 ${tw.qStreak}問`,"me buf");
   if(!M.quiz){   // TOEくん: 問題に付いた印の効果を出す(問題1つを、12+階×1.5 打鍵の語として数える)
-    twApply(it, { keys:Math.round(12+tw.floor*1.5), miss:0 }, 1, sp, (ch?2:1)*pf);
+    if(it.a && it.a!==it.m) twPop(`🦎 すり替え! 本当は${twMk(it.a).ic}`,"time");
+    const AM=C.marks[it.a||it.m]; let dm=1;
+    if(tw.deb.dry && AM && AM.atk){ if(/r/i.test(Q.en)) dm=3; else dm=0; }   // r抜きの構え: r の入った英単語だけ効く
+    if(dm===0) twPop("🐍 はじかれた(r がない)","time");
+    else twApply(it, { keys:Math.round(12+tw.floor*1.5), miss:0 }, 1, sp, (ch?2:1)*pf*dm);
   }
   else if(e.traits.phases && ph===1){ twPop(`${M.ic} 芯には効かない`,"time"); }
   else{
@@ -7974,7 +8026,7 @@ function twEnemySpecial(e,m){
   if(!twAddDeb(k,v)) return `${e.nm}の${(TW_DEB[k]||[k])[0]}を、🧿 予防で防いだ!`;
   const D=TW_DEB[k]||[k,""];
   const what = k==="steal" ? `砂時計の砂を盗まれた(−${v}秒)` : k==="drunk" ? `お酒をあびせられた(${TW_DRUNK_NM[Math.min(4,tw.deb.drunk)]})` : k==="roll"&&v>3 ? `${D[0]}(r が${v}つ)` : D[0];
-  return `${e.nm}の妨害! ${what}<br><small>${extra}${D[1]} ・ ${twDebLen(k)}</small>`;
+  return `${e.nm}の妨害! ${what}<br><small>${extra}${twDebD(k)} ・ ${twDebLen(k)}</small>`;
 }
 /* 1ターン目の先制: 固有の行動を、ラッシュの前に使う。使ったら true */
 function twFirstStrike(){
@@ -8125,7 +8177,7 @@ function twEnd(win){
 let twRevBack=null, twRevOnlyNg=false;
 function twReviewHTML(){
   const L=(tw&&tw.qlog)||[], ng=L.filter(x=>x.pick!==x.ans), rows=(twRevOnlyNg?ng:[...ng,...L.filter(x=>x.pick===x.ans)]);
-  const one=x=>{ const ok=x.pick===x.ans, A=x.ch[x.ans], P=x.ch[x.pick];
+  const one=x=>{ const ok=x.pick===x.ans, A=x.ch[x.ans], P=x.pick<0?"(時間切れ)":x.ch[x.pick];
     const q = x.k==="fill" ? escH(x.q).replace("＿＿＿＿",`<u>${escH(A)}</u>`) : escH(x.q);
     const what = x.k==="fill" ? "穴埋め" : x.k==="rev" ? "逆引き" : "意味";
     return `<div class="rv ${ok?"ok":"ng"}"><span class="mk">${ok?"○":"✗"}</span><div class="bd"><span class="kd">${what} ・ ${x.f}階</span><b class="q">${q}</b>`
@@ -8252,7 +8304,7 @@ function twRenderTop(){
   $("twCombo").innerHTML=`${tw.combo}語<small>${cb?` 攻撃+${Math.round(cb*100)}%`:""}</small>`;
   const ds=tw.debs||{};
   $("twDebuff").innerHTML=(tw.str?`<span class="pw" title="攻撃の語のダメージに、この数だけ足される(この登頂のあいだずっと)">💪 力 +${tw.str}</span>`:"")+(tw.ward?`<span class="pw" title="次にかかる妨害を防ぐ">🧿 予防 ${tw.ward}</span>`:"")
-    +Object.keys(ds).map(k=>{ const o=ds[k], v=o.v; return `<span title="${(TW_DEB[k]||["",""])[1]}">${(TW_DEB[k]||[k])[0]}${k==="steal"?` −${v}秒`:k==="drunk"?" "+TW_DRUNK_NM[Math.min(4,v)]:""}<small>${o.t<0?"ずっと":`あと${o.t}`}</small></span>`; }).join("");
+    +Object.keys(ds).map(k=>{ const o=ds[k], v=o.v; return `<span title="${twDebD(k)}">${(TW_DEB[k]||[k])[0]}${k==="steal"?` −${v}秒`:k==="drunk"?" "+TW_DRUNK_NM[Math.min(4,v)]:""}<small>${o.t<0?"ずっと":`あと${o.t}`}</small></span>`; }).join("");
   $("twKit").innerHTML=twKitHTML(false);
   twRenderClimb(tw.floor, tw.phase==="end" && tw.hp>0);
 }
@@ -8275,6 +8327,7 @@ function twRenderEnemy(){
   $("twIntent").innerHTML = tw.phase==="clear"||tw.phase==="end"||tw.phase==="reward"||tw.phase==="camp" ? "" : twIntentHTML(e);
 }
 function twRenderHelp(){
+  const sb=$("twSkipBtn"); if(sb) sb.hidden = !(window.IS_MOBILE && tw && tw.phase==="rush");   // スマホ: Space の代わりのボタン
   $("twHelp").innerHTML = !tw ? "&nbsp;"
     : tw.phase==="ready" ? `<span class="kbdh">Enter</span> ラッシュ開始 ・ <span class="kbdh">Tab</span> 印と部品`
     : tw.phase==="rush" ? `${twCh().quizOnly?"数字キーかタップで答える":"打ち続ける"} ・ <span class="kbdh">Space</span> 飛ばす(${twRel("feather")?"時間は減らない":"−"+TW_CONF.skipCost+"秒"})`
@@ -8382,6 +8435,7 @@ function twAct(a,v){
   else if(a==="revAll"||a==="revNg"){ twRevOnlyNg=a==="revNg"; twReview(true); }
 }
 $("twQuit").addEventListener("click",()=>twQuit());
+$("twSkipBtn").addEventListener("click",()=>twSkip());
 $("twOv").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twRomaji").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twKit").addEventListener("click",()=>{ if(tw && tw.phase!=="rush") twInfo(true); });
