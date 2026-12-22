@@ -3691,8 +3691,10 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-board.fog #twKana,.tw-board.fog .tw-romaji .rest{visibility:hidden}
 .tw-board .tw-fog{position:absolute; inset:0; border-radius:18px; pointer-events:none; background:radial-gradient(ellipse at 50% 70%, rgba(225,232,236,0), rgba(225,232,236,.4)); opacity:0; transition:opacity .4s}
 .tw-board.fog .tw-fog{opacity:1}
-.tw-board .idle{font-family:var(--tw-body); font-weight:500; color:#3d2816; font-weight:800; font-size:1.15rem; letter-spacing:.1em; padding-top:1.1rem}
+.tw-board .idle{font-family:var(--tw-body); font-weight:500; color:#3d2816; font-weight:800; font-size:1.35rem; letter-spacing:.1em; padding-top:1.1rem}
 .tw-board .idle .kbdh{font-family:inherit}
+.tw-board .idle small{color:#3d2816; opacity:1; font-weight:700}   /* 看板の小さい行も、木の色に負けない濃さで */
+.tw-board .idle .kbdh{background:#3d2816; color:#fbf3df; border-color:#2a1b10}
 
 /* つぎの語 */
 .tw-queue{flex:none; display:flex; gap:.6rem; justify-content:center; min-height:1.9rem; flex-wrap:wrap}
@@ -4107,9 +4109,9 @@ html.mobile body.towerbg{min-height:100vh}
 .tw-me.hit{animation:twMeHit .45s ease}
 @keyframes twMeHit{0%,100%{transform:none} 20%{transform:translateX(-8px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(3px)}}
 .tw-logs{display:flex; flex-direction:column; gap:.15rem; margin-bottom:.35rem}
-.tw-lg{font-size:1rem; line-height:1.45; color:#2a1b10; letter-spacing:.04em} .tw-lg small{font-size:.82em; color:#5a3d24}
-.tw-lg:not(:last-child){opacity:.8; font-size:.9rem}
-.tw-go{font-size:1.05rem} .tw-go.late{opacity:0; animation:twGoIn .5s ease 1.1s forwards}
+.tw-lg{font-size:1.3rem; line-height:1.45; color:#2a1b10; letter-spacing:.04em} .tw-lg small{font-size:.78em; color:#3d2816}
+.tw-lg:not(:last-child){opacity:1}
+.tw-go{font-size:1.45rem; margin-top:.2rem} .tw-go.late{opacity:0; animation:twGoIn .5s ease 1.1s forwards}
 @keyframes twGoIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
 .tw-review{width:min(40rem,84vw); margin:0 auto; max-height:min(56vh,30rem); overflow:auto; text-align:left; display:flex; flex-direction:column; gap:.4rem; padding:.2rem}
 .tw-review .rv{display:flex; gap:.6rem; padding:.5rem .7rem; border-radius:8px; background:rgba(255,250,235,.75); border-left:5px solid #6aa83a}
@@ -6860,9 +6862,9 @@ const TW_CONF = {
   floorWait: 1.2,           // 敵を倒してから報酬まで(秒)
   /* キャラ。missDown: 1ミスで落ちる威力 / freeMiss: 各語で数えないミスの数 / typeMul: 打ち込みの威力 / choices: 英語の問題の選択肢の数 / start: はじめから混ざる印 */
   charas: {
-    pingu: { nm:"ピングーちゃん", ic:"🐧", missDown:0.05, freeMiss:1, typeMul:1,   choices:4, start:[], d:"ミスで落ちる威力が半分。各語の最初のミスは数えない" },
-    toe:   { nm:"TOEくん",       ic:"🎓", missDown:0.10, freeMiss:0, typeMul:1, choices:3, start:["eng","fill"], quizOnly:true, rushAdd:5, d:"打たずに、英語の問題だけで登る(数字キーかタップで答える)。答えた問題に付いた印の効果が出る。印の強さは「問題の点数」(12+階×1.5)で決まる。ラッシュが5秒長い。選択肢は3つ。TOEくんだけの部品が報酬に出る" },
-    shigo: { nm:"シゴデキ村人",  ic:"🧑‍🌾", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], hp:40, rushes:2, noMarks:["heal","dew","drain"], need:["pingu","toe"], d:"庭のシゴデキ村人。1ターンにラッシュを2回できる。そのかわり最大体力は40で、回復の印(回復・夜露・吸収)が出ない" },
+    pingu: { nm:"ピングーちゃん", ic:"🐧", missDown:0.05, freeMiss:1, typeMul:1,   choices:4, start:[], d:"タイピングが得意なペンギン。ミスに強く、1つの語でまちがえた最初の1回は数えない。ミスしても威力があまり落ちない" },
+    toe:   { nm:"TOEくん",       ic:"🎓", missDown:0.10, freeMiss:0, typeMul:1, choices:3, start:["eng","fill"], quizOnly:true, rushAdd:5, d:"英語を勉強中の大学生。打たずに、英語の問題に答えてタワーを登る。ラッシュが5秒長い" },
+    shigo: { nm:"シゴデキ村人",  ic:"🧑‍🌾", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], hp:40, rushes:2, noMarks:["heal","dew","drain"], need:["pingu","toe"], d:"庭で働くシゴデキ村人。1ターンにラッシュを2回できる。そのかわり体力が少なく、回復の印が出ない" },
   },
   /* 印。base: はじめから混ざる / w: 出やすさ。攻撃の印(atk:true)には、連打・部品などの攻撃の倍率がかかる */
   marks: {
@@ -7213,6 +7215,22 @@ function twPxURL(id, layers, N){
   }catch(e){ return ""; }
 }
 const twPxImg=(id,layers,N,cls)=>`<img class="tw-px${cls?" "+cls:""}" src="${twPxURL(id,layers,N)}" alt="" draggable="false">`;
+/* フォントの候補(試作): ?twfont=名前 か twFont("名前") で切り替える。決まったら --tw-disp / --tw-body を書きかえる */
+const TW_FONTS={
+  now:  { nm:"今のまま(Dela Gothic One + Kiwi Maru)" },
+  dot:  { nm:"ぜんぶドット(DotGothic16)", disp:"'DotGothic16'", body:"'DotGothic16'", g:["DotGothic16"] },
+  dela: { nm:"見出し Dela Gothic One + 本文 DotGothic16", disp:"'Dela Gothic One'", body:"'DotGothic16'", g:["DotGothic16","Dela+Gothic+One"] },
+  rock: { nm:"見出し RocknRoll One + 本文 DotGothic16", disp:"'RocknRoll One'", body:"'DotGothic16'", g:["DotGothic16","RocknRoll+One"] },
+  stick:{ nm:"見出し Stick + 本文 DotGothic16", disp:"'Stick'", body:"'DotGothic16'", g:["DotGothic16","Stick"] },
+  reggae:{ nm:"見出し Reggae One + 本文 Kosugi Maru", disp:"'Reggae One'", body:"'Kosugi Maru'", g:["Reggae+One","Kosugi+Maru"] },
+};
+function twFont(k){
+  const F=TW_FONTS[k]||TW_FONTS.now, el=$("screen-tower"); if(!el) return;
+  if(F.g){ const id="twFontLink-"+k; if(!document.getElementById(id)){ const l=document.createElement("link"); l.id=id; l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?"+F.g.map(f=>"family="+f).join("&")+"&display=swap"; document.head.appendChild(l); } }
+  el.style.setProperty("--tw-disp", F.disp ? F.disp+",sans-serif" : ""); el.style.setProperty("--tw-body", F.body ? F.body+",sans-serif" : "");
+  if(!F.disp){ el.style.removeProperty("--tw-disp"); el.style.removeProperty("--tw-body"); }
+}
+{ const m=/[?&]twfont=(\w+)/.exec(location.search); if(m) setTimeout(()=>twFont(m[1]),0); }
 /* キャラのドット絵 */
 const twChPix = k => TW_PIX[k] ? `<span class="tw-pxc">${twPixHTML(k)}</span>` : (TW_CONF.charas[k]||{}).ic||"";
 const twChURL = k => TW_PIX[k] ? "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(twPixHTML(k)) : "";
@@ -7269,7 +7287,7 @@ function twEliteReveal(){
   beep(220,.25,"sawtooth",.06); setTimeout(()=>beep(330,.3,"sawtooth",.06),160); setTimeout(()=>beep(495,.4,"sawtooth",.06),360);
   const X=TW_ELITE[e.elite];
   twBanner(`${X.ic} ${X.pre}${e.nm}`, "morph", "先攻! 姿が変わった");
-  twSay(`先攻! ${e.nm}は力をためた —— <b>${X.pre}${e.nm}</b>になった!<br><small>${X.d}・倒すと報酬が1つ多い</small>`);
+  twSay(`先攻! ${e.nm}は力をためた —— <b>${X.pre}${e.nm}</b>になった!<br><small>${X.d}・倒すと報酬が1つ多い</small>`); tw.logNow=true; twShowLog(false);
   twRenderAll();
   return true;
 }
@@ -7531,6 +7549,18 @@ function twResume(){
   twReady();
 }
 function twOv(html){ $("twOvBox").className="box"; $("twOvBox").innerHTML=html; $("twOv").hidden=!html; }
+/* 知らせと、ラッシュ開始の案内を並べて見せる */
+function twShowLog(late){
+  const ph=twPhase(tw.enemy), lg=(tw.log||[]).map(x=>`<div class="tw-lg">${x}</div>`).join("");
+  twBoardMsg(`${lg?`<div class="tw-logs">${lg}</div>`:""}<div class="tw-go${lg&&late?" late":""}"><span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}</div>`);
+}
+/* 先制・変身のあいだに Enter: 待たずに先へ進めて、すぐラッシュを始める */
+function twSkipMorph(){
+  if(!tw || tw.phase!=="morph") return;
+  tw.gen++;   // 待っている続き(twLater)を止める
+  for(let i=0;i<4 && tw.phase!=="ready";i++){ if(tw.phase==="morph") tw.phase="ready"; twReady(); }
+  if(tw.phase==="ready") twRushStart();
+}
 /* 敵の番などの知らせを残す(ラッシュ開始の前に、もう一度並べて見せる) */
 function twSay(msg){ if(tw){ (tw.log=tw.log||[]).push(msg); if(tw.log.length>4) tw.log.shift(); } twBoardMsg(msg); }
 function twBoardMsg(msg){
@@ -7563,8 +7593,7 @@ function twReady(){
   }
   twRunSave("ready");
   const ph=twPhase(tw.enemy);
-  const lg=(tw.log||[]).map(x=>`<div class="tw-lg">${x}</div>`).join("");   // さっきの敵の番の知らせを残したまま、少し遅れてラッシュ開始の案内
-  twBoardMsg(`${lg?`<div class="tw-logs">${lg}</div>`:""}<div class="tw-go${lg?" late":""}"><span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}</div>`);
+  twShowLog(!tw.logNow);   // さっきの知らせを残したまま、ラッシュ開始の案内(敵の番のあとは少し遅れて、先制のあとはすぐ)
   $("twQueue").innerHTML="";
   const t=twRushLen(tw.deb);
   twRenderTime(t,t,false);
@@ -7575,7 +7604,7 @@ const twRushLen = d => Math.max(3, tw.rushBase-(d.steal||0));
 /* ---- ラッシュ ---- */
 function twRushStart(){
   if(!tw || tw.phase!=="ready") return;
-  tw.log=[];
+  tw.log=[]; tw.logNow=false;
   const again=(tw.rushN||0)>0;   // シゴデキ村人の2回目: 守りやダメージの記録は続ける
   if(!again){ tw.blk=tw.rootBlk+4*twRel("shield"); tw.rootBlk=0; }
   tw.flute=0;
@@ -8061,7 +8090,7 @@ function twFirstStrike(){
   tw.phase="morph";
   twEnemyAnim("cast");
   twBanner(`先制! ${(TW_DEB[m.k]||[m.k])[0]}`, "deb", e.nm);
-  twSay(twEnemySpecial(e,m));
+  twSay(twEnemySpecial(e,m)); tw.logNow=true; twShowLog(false);
   twRenderAll();
   return true;
 }
@@ -8237,9 +8266,8 @@ function twDexHTML(tab){
     const L=twLoad(), cl=L.clears||{}, bb=L.bestBy||{};
     rows+=`<div class="tw-cards ch">`+TW_CHARA_KEYS.map(k=>{ const c=C.charas[k], op=twCharaOpen(k), real=!c.need||c.need.every(x=>cl[x]);
       if(!op) return `<div class="dk lock rar-c"><span class="ic big">？</span><b>？？？</b><p>${c.need.map(x=>C.charas[x].nm).join("と")}で登頂すると解放</p></div>`;
-      const lim=[...Object.keys(C.marks).filter(m=>C.marks[m].ch===k).map(m=>C.marks[m]),...Object.keys(C.relics).filter(r=>C.relics[r].ch===k).map(r=>C.relics[r])];
       return `<div class="dk rar-${cl[k]?"l":"c"}"><span class="rb">${cl[k]?"登頂":"まだ"}</span><span class="ic big">${twChPix(k)}</span><b>${c.nm}</b><p>${c.d}</p>`
-        +`${lim.length?`<p class="up">限定: ${lim.map(x=>twIcon(x.ic)+" "+x.nm).join("・")}</p>`:""}${c.need?`<p class="up">解放: ${c.need.map(x=>C.charas[x].nm).join("と")}で登頂${real?"(済み)":"(試作のため選べます)"}</p>`:""}`
+        +`${c.need?`<p class="up">解放: ${c.need.map(x=>C.charas[x].nm).join("と")}で登頂${real?"(済み)":"(試作のため選べます)"}</p>`:""}`
         +`<span class="n">いちばん上 ${bb[k]?(bb[k]>=C.floors?"登頂":bb[k]+"階"):"まだ"} ・ 登頂 ${cl[k]||0}回</span></div>`; }).join("")+`</div>`;
   }else if(tab==="e"){
     const groups=[["第1層 根の洞",C.pool1],["第2層 幹の洞",C.pool2],["てっぺんのぬし",C.bosses]];
@@ -8427,6 +8455,7 @@ function twKey(e){
     return;
   }
   if(k==="Escape"){ e.preventDefault(); twQuit(); return; }
+  if(tw.phase==="morph"){ if(k==="Enter"){ e.preventDefault(); twSkipMorph(); } return; }
   if(tw.phase==="ready"){ if(k==="Enter"){ e.preventDefault(); twRushStart(); } return; }
   if(tw.phase!=="rush" || !tw.cur) return;
   if(k===" "){ e.preventDefault(); if(!e.repeat) twSkip(); return; }
@@ -8461,7 +8490,7 @@ $("twSkipBtn").addEventListener("click",()=>twSkip());
 $("twOv").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twRomaji").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twKit").addEventListener("click",()=>{ if(tw && tw.phase!=="rush") twInfo(true); });
-$("twPanel").addEventListener("click",ev=>{ if(ev.target.closest && ev.target.closest("[data-act]")) return; if(tw && tw.phase==="ready") twRushStart(); });
+$("twPanel").addEventListener("click",ev=>{ if(ev.target.closest && ev.target.closest("[data-act]")) return; if(tw && tw.phase==="ready") twRushStart(); else if(tw && tw.phase==="morph") twSkipMorph(); });
 if(TW_ON){ const g=$("twGroup"); if(g) g.hidden=false; }   // スマホでは TOEくん(英語の問題だけ)で遊べる
 $("twBtn") && $("twBtn").addEventListener("click",()=>twOpen());
 
