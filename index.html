@@ -7017,12 +7017,12 @@ const TW_DEB = {
   shout: ["🦜 早口",     "ラッシュ中に割り込み語が出る。3秒以内に打たないと攻撃される(打ちかけの語は、あとで続きから)"],
 };
 const TW_DRINKS = ["drunk","party"];
-/* 英語の問題で登るキャラ(TOEくん)のときの妨害の効き方。覚えまちがえそうなもの(入れ替え・化かし)は効かせない */
+/* 英語の問題で登るキャラ(TOEくん)のときの妨害の効き方。答えを覚えまちがえないように、問題用の妨害に置きかえる */
 const TW_DEB_Q = {
   fog:"選択肢が1つずつ遅れて出てくる", rev:"問題がすべて逆引き(日本語→英語)になる", roll:"選択肢が1つ増える(r が5つのときは2つ)", revroll:"逆引きになり、選択肢も1つ増える",
   drunk:"問題の板が揺れる", party:"酔って、問題の板が揺れる", long:"穴埋め(長い英文)の問題が出やすくなる", spore:"ときどき問題がかすむ",
-  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"TOEくんには効かない", mirror:"選択肢の文字が左右反転して見える", sticky:"即答・早答えのボーナスが出ない",
-  ojama:"選択肢に「ねじ」というはずれが3つ混ざる", dry:"r の入っていない英単語の攻撃は、はじかれて0。r の入った英単語は3倍", fox:"TOEくんには効かない",
+  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"はずれの選択肢に、直前の問題の正解が混ざる", mirror:"選択肢の文字が左右反転して見える", sticky:"即答・早答えのボーナスが出ない",
+  ojama:"選択肢に「ねじ」というはずれが3つ混ざる", dry:"r の入っていない英単語の攻撃は、はじかれて0。r の入った英単語は3倍", fox:"はずれの選択肢が、正解とつづりの似た語になる(意味の問題なら、その似た語の意味)",
   trap:"選ぶとダメージを受ける「罠」の選択肢が混ざる", shout:"1問5秒の制限時間がつく。過ぎるとまちがいになる",
 };
 const twDebD = k => (twCh().quizOnly && TW_DEB_Q[k]) || (TW_DEB[k]||["",""])[1];
@@ -7398,9 +7398,30 @@ function twQuizKind(def){
   if(D.long && Math.random()<0.6) return "fill";
   return def;
 }
+/* つづりの似た英単語(化かし)。編集距離が近い順に、少しばらして選ぶ */
+function twLev(a,b){ const m=a.length, n=b.length; if(Math.abs(m-n)>3) return 9; let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[n]; }
+function twLookalike(word, k){
+  const w=String(word).toLowerCase(), seen=new Set([w]), out=[];
+  for(const x of TQ){ const e=x.en.toLowerCase(); if(seen.has(e) || / /.test(e) !== / /.test(w)) continue; seen.add(e);
+    const d=twLev(w,e)+(e[0]===w[0]?0:0.5); if(d<=Math.max(2,Math.ceil(w.length/3))) out.push({ x, d:d+Math.random()*0.6 }); }
+  return out.sort((a,b)=>a.d-b.d).slice(0,k).map(o=>o.x);
+}
 function twQuizMake(kind){
   const D=tw.deb, extra=(D.roll?(D.roll>3?2:1):0)+(D.revroll?1:0);
   const qz=twQuiz(kind,extra);
+  const wrongIdx=()=>qz.ch.map((_,i)=>i).filter(i=>i!==qz.ans);
+  if(D.fox){   // 化かし: はずれが、正解とつづりの似た語(意味の問題なら、その語の意味)になる
+    const A=qz.ch[qz.ans], base = qz.kind==="fill" ? A : qz.en, wi=wrongIdx();
+    const looks=twLookalike(base, wi.length*2);
+    const cand = (qz.kind==="mean" ? looks.map(x=>x.means[0].j) : looks.map(x=>qz.kind==="fill" && /^[A-Z]/.test(A) ? x.en[0].toUpperCase()+x.en.slice(1) : x.en)).filter((c,i,a)=>c!==A && a.indexOf(c)===i);
+    wi.forEach((i,n)=>{ if(cand[n]) qz.ch[i]=cand[n]; });
+    qz.fox=true;
+  }
+  if(D.swap && tw.lastAns && tw.lastAns[qz.kind]){   // 入れ替え: はずれに、直前の問題の正解が混ざる
+    const L=tw.lastAns[qz.kind], wi=wrongIdx();
+    if(L!==qz.ch[qz.ans] && !qz.ch.includes(L) && wi.length) qz.ch[wi[Math.floor(Math.random()*wi.length)]]=L;
+  }
   if(D.ojama || D.trap){
     const L=qz.ch.map((t,i)=>({ t, a:i===qz.ans }));
     if(D.ojama) for(let i=0;i<3;i++) L.push({ t:"ねじ" });
@@ -7663,6 +7684,7 @@ function twAnswer(i){
   const timeout = i==="timeout";
   if(timeout) i=-1; else if(i<0 || i>=Q.ch.length) return;
   cd.done=true;
+  tw.lastAns=Object.assign(tw.lastAns||{}, { [Q.kind]:Q.ch[Q.ans] });   // 入れ替え用: 直前の問題の正解
   (tw.qlog=tw.qlog||[]).push({ k:Q.kind, q:Q.q, en:Q.en, sub:Q.sub||"", ch:Q.ch, ans:Q.ans, pick:i, f:tw.floor });   // 見返す用
   document.querySelectorAll("#twRomaji .tw-ch").forEach((b,j)=>b.classList.add(j===Q.ans?"ok":j===i?"ng":"x"));
   if(i!==Q.ans){
