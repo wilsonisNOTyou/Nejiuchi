@@ -7217,12 +7217,15 @@ function twPxURL(id, layers, N){
 const twPxImg=(id,layers,N,cls)=>`<img class="tw-px${cls?" "+cls:""}" src="${twPxURL(id,layers,N)}" alt="" draggable="false">`;
 /* フォントの候補(試作): ?twfont=名前 か twFont("名前") で切り替える。決まったら --tw-disp / --tw-body を書きかえる */
 const TW_FONTS={
-  now:  { nm:"今のまま(Dela Gothic One + Kiwi Maru)" },
-  dot:  { nm:"ぜんぶドット(DotGothic16)", disp:"'DotGothic16'", body:"'DotGothic16'", g:["DotGothic16"] },
-  dela: { nm:"見出し Dela Gothic One + 本文 DotGothic16", disp:"'Dela Gothic One'", body:"'DotGothic16'", g:["DotGothic16","Dela+Gothic+One"] },
-  rock: { nm:"見出し RocknRoll One + 本文 DotGothic16", disp:"'RocknRoll One'", body:"'DotGothic16'", g:["DotGothic16","RocknRoll+One"] },
-  stick:{ nm:"見出し Stick + 本文 DotGothic16", disp:"'Stick'", body:"'DotGothic16'", g:["DotGothic16","Stick"] },
+  now:   { nm:"今のまま(Dela Gothic One + Kiwi Maru)" },
   reggae:{ nm:"見出し Reggae One + 本文 Kosugi Maru", disp:"'Reggae One'", body:"'Kosugi Maru'", g:["Reggae+One","Kosugi+Maru"] },
+  pixel: { nm:"見出し PixelMplus(ドット) + 本文 Kosugi Maru", disp:"'PixelMplus12'", body:"'Kosugi Maru'", g:["Kosugi+Maru"] },
+  dot:   { nm:"見出し DotGothic16 + 本文 Kosugi Maru", disp:"'DotGothic16'", body:"'Kosugi Maru'", g:["DotGothic16","Kosugi+Maru"] },
+  potta: { nm:"見出し Potta One + 本文 Kosugi Maru", disp:"'Potta One'", body:"'Kosugi Maru'", g:["Potta+One","Kosugi+Maru"] },
+  daruma:{ nm:"見出し Darumadrop One + 本文 Kosugi Maru", disp:"'Darumadrop One'", body:"'Kosugi Maru'", g:["Darumadrop+One","Kosugi+Maru"] },
+  rampart:{ nm:"見出し Rampart One + 本文 Kosugi Maru", disp:"'Rampart One'", body:"'Kosugi Maru'", g:["Rampart+One","Kosugi+Maru"] },
+  yusei: { nm:"見出し Yusei Magic + 本文 Kosugi Maru", disp:"'Yusei Magic'", body:"'Kosugi Maru'", g:["Yusei+Magic","Kosugi+Maru"] },
+  train: { nm:"見出し Train One + 本文 Kosugi Maru", disp:"'Train One'", body:"'Kosugi Maru'", g:["Train+One","Kosugi+Maru"] },
 };
 function twFont(k){
   const F=TW_FONTS[k]||TW_FONTS.now, el=$("screen-tower"); if(!el) return;
