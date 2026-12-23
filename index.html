@@ -7069,7 +7069,7 @@ const TW_DRINKS = ["drunk","party"];
 const TW_DEB_Q = {
   fog:"選択肢が1つずつ遅れて出てくる", rev:"問題がすべて逆引き(日本語→英語)になる", roll:"選択肢が1つ増える(r が5つのときは2つ)", revroll:"逆引きになり、選択肢も1つ増える",
   drunk:"問題の板が揺れる", party:"酔って、問題の板が揺れる", long:"穴埋め(長い英文)の問題が出やすくなる", spore:"ときどき問題がかすむ",
-  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"はずれの選択肢に、直前の問題の正解が混ざる", mirror:"選択肢の文字が左右反転して見える", sticky:"即答・早答えのボーナスが出ない",
+  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"選択肢が1つ増え、さらに直前の問題の正解も混ざる", mirror:"選択肢の文字が左右反転して見える", sticky:"即答・早答えのボーナスが出ない",
   ojama:"選択肢に「ねじ」というはずれが3つ混ざる", dry:"r の入っていない英単語の攻撃は、はじかれて0。r の入った英単語は3倍", fox:"はずれの選択肢が、正解とつづりの似た語になる(意味の問題なら、その似た語の意味)",
   trap:"選ぶとダメージを受ける「罠」の選択肢が混ざる", shout:"1問5秒の制限時間がつく。過ぎるとまちがいになる",
 };
@@ -7442,24 +7442,32 @@ function twMark(){
 }
 /* 英語の問題(TOEIC の単語から。リスニングはなし)。階でレベルが上がる */
 const TW_TQ_LV=["b1","b1","b2","b3","470","630","730","860","990","990","i1"];
+/* 最近出した単語は、しばらく出さない(戦いが変わっても覚えておく) */
+let twQRecent=[];
+function twQPick(a){
+  const rec=new Set(twQRecent.slice(0,Math.floor(a.length/2))), fresh=a.filter(w=>!rec.has(w.en)), b=fresh.length?fresh:a;
+  const w=b[Math.floor(Math.random()*b.length)];
+  if(w){ twQRecent.unshift(w.en); if(twQRecent.length>100) twQRecent.length=100; }
+  return w;
+}
 function twQuiz(kind,extra){
   const lv=TW_TQ_LV[Math.min(TW_TQ_LV.length-1,tw.floor-1)], n=(twCh().choices||4)+(extra||0);
   let pool=TQ.filter(w=>w.lv===lv); if(pool.length<8) pool=TQ;
   const sh=a=>twShuffle(a.slice());
   if(kind==="fill"){
-    const fp=pool.filter(w=>TQ_SENT[w.en]); const w=fp[Math.floor(Math.random()*fp.length)] || TQ.find(x=>TQ_SENT[x.en]);
+    const fp=pool.filter(w=>TQ_SENT[w.en]); const w=twQPick(fp) || TQ.find(x=>TQ_SENT[x.en]);
     const S=TQ_SENT[w.en], m=/\[([^\]]+)\]/.exec(S[0]), ans=m?m[1]:w.en;
     const wr=sh(S[1].split("/").filter(x=>x && x!==ans)).slice(0,n-1);
     const ch=sh([ans,...wr]);
     return { kind, q:S[0].replace(/\[[^\]]+\]/,"＿＿＿＿"), sub:S[2]||"", ch, ans:ch.indexOf(ans), en:w.en };
   }
   if(kind==="rev"){   // 逆4択: 日本語の意味から英単語を選ぶ
-    const w=pool[Math.floor(Math.random()*pool.length)], ans=w.en;
+    const w=twQPick(pool), ans=w.en;
     const wr=sh(pool.filter(x=>x!==w && x.en!==ans && x.means[0].j!==w.means[0].j).map(x=>x.en)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,n-1);
     const ch=sh([ans,...wr]);
     return { kind, q:w.means[0].j, sub:w.pos?`(${w.pos})`:"", ch, ans:ch.indexOf(ans), en:w.en };
   }
-  const w=pool[Math.floor(Math.random()*pool.length)], ans=w.means[0].j;
+  const w=twQPick(pool), ans=w.means[0].j;
   const wr=sh(pool.filter(x=>x!==w && x.means[0].j!==ans).map(x=>x.means[0].j)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,n-1);
   const ch=sh([ans,...wr]);
   return { kind, q:w.en, sub:w.pos?`(${w.pos})`:"", ch, ans:ch.indexOf(ans), en:w.en };
@@ -7482,19 +7490,19 @@ function twLookalike(word, k){
   return out.sort((a,b)=>a.d-b.d).slice(0,k).map(o=>o.x);
 }
 function twQuizMake(kind){
-  const D=tw.deb, extra=(D.roll?(D.roll>3?2:1):0)+(D.revroll?1:0);
+  const D=tw.deb, extra=(D.roll?(D.roll>3?2:1):0)+(D.revroll?1:0)+(D.swap?1:0);
   const qz=twQuiz(kind,extra);
   const wrongIdx=()=>qz.ch.map((_,i)=>i).filter(i=>i!==qz.ans);
   if(D.fox){   // 化かし: はずれが、正解とつづりの似た語(意味の問題なら、その語の意味)になる
     const A=qz.ch[qz.ans], base = qz.kind==="fill" ? A : qz.en, wi=wrongIdx();
     const looks=twLookalike(base, wi.length*2);
-    const cand = (qz.kind==="mean" ? looks.map(x=>x.means[0].j) : looks.map(x=>qz.kind==="fill" && /^[A-Z]/.test(A) ? x.en[0].toUpperCase()+x.en.slice(1) : x.en)).filter((c,i,a)=>c!==A && a.indexOf(c)===i);
+    const cand = (qz.kind==="mean" ? looks.map(x=>x.means[0].j) : looks.map(x=>qz.kind==="fill" && /^[A-Z]/.test(A) ? x.en[0].toUpperCase()+x.en.slice(1) : x.en)).filter((c,i,a)=>!qz.ch.includes(c) && a.indexOf(c)===i);   // 今ある選択肢と同じものは使わない
     wi.forEach((i,n)=>{ if(cand[n]) qz.ch[i]=cand[n]; });
     qz.fox=true;
   }
-  if(D.swap && tw.lastAns && tw.lastAns[qz.kind]){   // 入れ替え: はずれに、直前の問題の正解が混ざる
-    const L=tw.lastAns[qz.kind], wi=wrongIdx();
-    if(L!==qz.ch[qz.ans] && !qz.ch.includes(L) && wi.length) qz.ch[wi[Math.floor(Math.random()*wi.length)]]=L;
+  if(D.swap && tw.lastAns && tw.lastAns[qz.kind]){   // 入れ替え: 選択肢を1つ増やしたうえで、直前の問題の正解も足す(はずれを置きかえると、見おぼえのある1つを消せて簡単になる)
+    const L=tw.lastAns[qz.kind], A=qz.ch[qz.ans];
+    if(!qz.ch.includes(L)){ qz.ch.splice(Math.floor(Math.random()*(qz.ch.length+1)),0,L); qz.ans=qz.ch.indexOf(A); }
   }
   if(D.ojama || D.trap){
     const L=qz.ch.map((t,i)=>({ t, a:i===qz.ans }));
