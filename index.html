@@ -3643,6 +3643,7 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-ehp{display:flex; align-items:center; gap:.6rem; margin-top:.3rem; font-size:.9rem; color:var(--tw-ink-d); white-space:nowrap; font-variant-numeric:tabular-nums}
 .tw-ehp b{color:var(--tw-ink); font-size:1.15rem}
 .tw-vine{flex:1; height:14px; border-radius:10px; background:#1d130b; border:2px solid #5a3d24; box-shadow:inset 0 2px 4px rgba(0,0,0,.6); overflow:hidden}
+.tw-enemy.ph3 .tw-vine{position:relative} .tw-enemy.ph3 .tw-vine::after{content:""; position:absolute; inset:0; background:linear-gradient(#ffe9b0,#ffe9b0) 33.33% 0/3px 100% no-repeat, linear-gradient(#ffe9b0,#ffe9b0) 66.67% 0/3px 100% no-repeat}   /* 千年の芯: 姿が変わる目印 */
 .tw-vine>i{display:block; height:100%; width:100%; background:linear-gradient(180deg,#f08a62,#c8442c); transition:width .3s ease; box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
 .tw-intent{position:relative; display:inline-flex; align-items:center; gap:.5rem; margin-top:.75rem; padding:.35rem .9rem .35rem .7rem; border-radius:8px;
   background:linear-gradient(180deg,var(--tw-wood-ll),var(--tw-wood-l)); color:var(--tw-carve); font-weight:800; font-size:1.1rem; box-shadow:0 4px 0 #6e4a2c, 0 8px 14px rgba(0,0,0,.45)}
@@ -7027,7 +7028,7 @@ const TW_CONF = {
     chestnut:{ nm:"はぜ栗",          ic:"🌰", hp:1.05, traits:{ boom:10 }, moves:[ {k:"atk",v:11}, {k:"blk",v:12}, {k:"atk",v:13} ] },
     core:   { nm:"千年の芯",         ic:"🌳", boss:true, hp:1.0, traits:{ phases:true }, moves:[ {k:"atk",v:14}, {k:"blk",v:16}, {k:"atk",v:9,n:2}, {k:"steal",v:3} ] },
     barrel: { nm:"大酒呑みの古樽",   ic:"🛢️", boss:true, hp:1.0, traits:{ booze:true }, moves:[ {k:"atk",v:12}, {k:"atk",v:8,n:2}, {k:"heal",v:6}, {k:"atk",v:16} ] },
-    ryutei: { nm:"リュウテイ",       ic:"🐉", boss:true, guest:true, hp:1.05, traits:{ rage:true }, moves:[ {k:"awe"}, {k:"teiou",v:13}, {k:"str",v:3}, {k:"atk",v:10,n:2}, {k:"teiou",v:13}, {k:"blk",v:18} ] },
+    ryutei: { nm:"リュウテイ",       ic:"🐉", boss:true, guest:true, hp:1.05, traits:{ rage:true }, moves:[ {k:"awe"}, {k:"teiou",v:11}, {k:"str",v:3}, {k:"atk",v:10,n:2}, {k:"teiou",v:11}, {k:"blk",v:18} ] },
     snake:  { nm:"巻き舌の大蛇",     ic:"🐍", boss:true, hp:1.0, traits:{ grow:1 }, moves:[ {k:"roll",n:5}, {k:"atk",v:15}, {k:"revroll"}, {k:"atk",v:9,n:2}, {k:"dry"}, {k:"atk",v:13} ] },
   },
 };
@@ -7418,7 +7419,25 @@ function twIntentOne(e,m){
   return s;
 }
 /* ボスの段階(千年の芯) */
-function twPhase(e){ if(!e.traits.phases) return 1; const r=e.hp/e.max; return r>2/3?1:r>1/3?2:3; }
+function twPhase(e){ return e.traits.phases ? e.phase||1 : 1; }
+/* 次の段へ移る体力(ここより下には、姿が変わるまで減らない) */
+const twPhaseHp = e => e.traits.phases && twPhase(e)<3 ? Math.ceil(e.max*(3-twPhase(e))/3) : 0;
+/* 段の境まで削ったら、体力をそこで止める。止めたら true */
+function twPhaseCut(e){ const h=twPhaseHp(e); if(!h || e.hp>h) return false; e.hp=h; return true; }
+/* 千年の芯: ラッシュも敵の行動もそこで止めて、姿を変える。そのあと、次のラッシュから */
+function twPhaseShift(){
+  const e=tw.enemy, rush=tw.phase==="rush";
+  cancelAnimationFrame(tw.raf); tw.gen++;   // 待っている続き(敵の行動など)を止める
+  if(rush){ tw.lastRushDmg=tw.rushDmg; twDebTick(); }
+  e.phase=twPhase(e)+1; tw.rushN=0; tw.cur=null; tw.q=[]; tw.moon=null; tw.phase="morph";
+  twRunSave("ready");
+  $("twQueue").innerHTML=""; tw.log=[];
+  twRenderAll(); twEnemyAnim("morph");
+  beep(165,.35,"sawtooth",.07); setTimeout(()=>beep(247,.35,"sawtooth",.07),200); setTimeout(()=>beep(370,.5,"sawtooth",.07),420);
+  twBanner(`第${e.phase}段`, "morph", `${e.nm}の姿が変わった!`);
+  twSay(`🌳 ${e.nm}は行動をやめて、姿を変えた!`); tw.logNow=true; twShowLog(false);
+  twLater(3.0, twReady);
+}
 const TW_PHASE = ["","第1段: 固い樹皮。エンチャントが効かない","第2段: すべての語が逆さま","第3段: ネジの詩で止めを刺せ(攻撃 ×2)"];
 
 /* ---- 語 ---- */
@@ -8068,8 +8087,9 @@ function twHit(v, note, k){
   let b = k==="pierce" ? 0 : Math.min(e.blk,n);   // 貫通の印は守りを無視
   if(b && twRel("awl")) b=Math.round(b*(1-Math.min(.9,.4+.2*twRel("awl"))));   // 千枚通し
   e.blk-=b; n-=b;
-  const ph0=twPhase(e);
-  e.hp=Math.max(0,e.hp-n); tw.rushDmg+=n;
+  const hp0=e.hp; e.hp=Math.max(0,e.hp-n);
+  const cut=twPhaseCut(e); if(cut) n=hp0-e.hp;   // 千年の芯: 段の境で止まる
+  tw.rushDmg+=n;
   const en=$("twEnemy"); en.classList.remove("hit"); void en.offsetWidth; en.classList.add("hit");
   twSlash(k, n);
   twPop((b?`🛡️${b} `:"")+"−"+n+(note||""),"atk");
@@ -8077,9 +8097,8 @@ function twHit(v, note, k){
     e.lives--; e.max=Math.round(e.max*0.7); e.hp=e.max; e.nm=TW_CONF.enemies[e.key].nm+"(残り1つ)";
     twPop("🍒 もう1つが出てきた!","heal"); beep(440,.15,"triangle",.06);
   }
-  if(e.traits.phases && twPhase(e)!==ph0 && e.hp>0){ twPop(TW_PHASE[twPhase(e)].split(":")[0]+"へ","time"); beep(220,.3,"sawtooth",.06); }
   twRenderEnemy();
-  if(e.hp<=0) twKill();
+  if(cut) twPhaseShift(); else if(e.hp<=0) twKill();
   return n;
 }
 /* こちらの攻撃の演出: 印の色の斬撃 */
@@ -8341,7 +8360,7 @@ function twEnemyAct(){
   // 火と毒: 敵の番のはじめに効く
   if(e.burn.length){ let d=0; for(const b of e.burn){ d+=b.d; b.t--; } e.burn=e.burn.filter(b=>b.t>0); e.hp=Math.max(0,e.hp-d); twFloat(`🔥−${d}`,"atk"); dot++; }
   if(e.poison>0){ const d=e.poison; e.poison--; e.hp=Math.max(0,e.hp-d); setTimeout(()=>twFloat(`🧪−${d}`,"atk"),dot?260:0); dot++; }   // 毒
-  if(dot){ twEnemyAnim("hurt"); twRenderEnemy(); if(e.hp<=0){ tw.phase="rush"; twKill(); return; } twLater(0.9, ()=>twEnemyStep(0)); return; }
+  if(dot){ twEnemyAnim("hurt"); twRenderEnemy(); if(twPhaseCut(e)){ twRenderEnemy(); twLater(0.9, twPhaseShift); return; } if(e.hp<=0){ tw.phase="rush"; twKill(); return; } twLater(0.9, ()=>twEnemyStep(0)); return; }
   twEnemyStep(0);
 }
 /* 敵の1回の行動。構え → 当たる → 結果 の順に見せる。シゴデキは2回 */
@@ -8377,9 +8396,10 @@ function twEnemyHit(nth,m){
     else if(m.k==="teiou") say(`👑 ${e.nm}のていおうざん! 守りごと断ち切られた ${got}ダメージ`);
     else say(got ? `⚔️ ${e.nm}の攻撃! ${got}ダメージ${blocked?`(守りで ${blocked} 防いだ)`:""}` : `🛡️ ${e.nm}の攻撃を、守りで受けきった!`);
     const rf=Math.min(tw.reflect||0, blocked); tw.reflect=0;   // 反射: 反射の守りで受けた分を返す
-    if(rf>0){ e.hp=Math.max(0,e.hp-rf); setTimeout(()=>twFloat(`🪞−${rf}`,"atk"),300); }
+    let cut=false; if(rf>0){ e.hp=Math.max(0,e.hp-rf); cut=twPhaseCut(e); setTimeout(()=>twFloat(`🪞−${rf}`,"atk"),300); }
     twRenderAll();
     if(tw.hp<=0 && twEnd(false)) return;
+    if(cut){ e.mi++; twLater(1.2, twPhaseShift); return; }
     if(e.hp<=0){ tw.phase="rush"; twLater(0.6, twKill); return; }
   }
   else if(m.k==="blk"){ const v=twVal(e,m.v); e.blk+=v; twFloat(`🛡️+${v}`,"blk"); beep(500,.08,"triangle",.05); say(`🛡️ ${e.nm}は守りを固めた(+${v})`); }
@@ -8493,7 +8513,7 @@ function twDexHTML(tab){
       rows+=`<h3>${nm}</h3>`;
       for(const k of keys){ const E=C.enemies[k], o=g[k];
         if(!o && !TW_CONF.dexAll){ rows+=`<div class="dc lock"><div class="st"><span class="q">？</span></div><div class="tx"><b>？？？</b><p>まだ会っていない</p></div></div>`; continue; }
-        const tr=E.traits||{}, t=[]; if(tr.shell) t.push(twShellTxt(tr.shell,twDexFoeToe())); if(tr.curse) t.push(`🎋 呪い: ${twDexFoeToe()?"まちがえる":"ミスする"}たびに${tr.curse}ダメージ`); if(tr.lives) t.push("🍒 倒すと、もう1つ出てくる"); if(tr.phases) t.push("🌳 3段階: エンチャントが効かない → すべての語が逆さま → ネジの詩で止め"); if(tr.booze) t.push("🍶 はじめから酔わされ、ターンごとに酔いが深まる(回復の印がよく出て、打つと酔いがさめる)"); t.push(...twPassiveTxt(tr,null));
+        const tr=E.traits||{}, t=[]; if(tr.shell) t.push(twShellTxt(tr.shell,twDexFoeToe())); if(tr.curse) t.push(`🎋 呪い: ${twDexFoeToe()?"まちがえる":"ミスする"}たびに${tr.curse}ダメージ`); if(tr.lives) t.push("🍒 倒すと、もう1つ出てくる"); if(tr.phases) t.push("🌳 3段階: エンチャントが効かない → すべての語が逆さま → ネジの詩で止め。体力を3分の1削るごとに、行動をやめて姿を変える"); if(tr.booze) t.push("🍶 はじめから酔わされ、ターンごとに酔いが深まる(回復の印がよく出て、打つと酔いがさめる)"); t.push(...twPassiveTxt(tr,null));
         const uniq=[...new Set(E.moves.filter(m=>!["atk","blk","str","heal"].includes(m.k)).map(m=>{ const D=TW_DEB[m.k]; return m.k==="teiou"?`👑 ていおうざん: 守りを無視して断ち切る大技`:m.k==="mimic"?`👤 まね: ${m.v>=1?"与えたダメージをそのまま返す":`与えたダメージの${Math.round(m.v*100)}%を返す`}`:m.k==="steal"?`${TW_DEB.steal[0]}: 次のラッシュが${m.v}秒短くなる`:m.k==="drunk"?`${TW_DEB.drunk[0]}: ${TW_DEB.drunk[1]}`:D?`${D[0]}: ${D[1]}(${twDebLen(m.k)})`:twMoveTxt(m); }))];
         const all=[...uniq,...t];
         rows+=`<div class="dc${E.boss?" boss":""}"><div class="st${k==="core"?" forms":""}">${k==="core" ? `<button type="button" class="cf-a" data-act="coreForm" data-v="-1" tabindex="-1">◀</button><span class="fm"><span class="px art-core"><span class="core-f core-f${twCoreForm}">${twPixHTML("core"+twCoreForm)}${twCoreForm>1?'<i class="cglow"></i>':""}</span></span><small>第${twCoreForm}段 / 3</small></span><button type="button" class="cf-a" data-act="coreForm" data-v="1" tabindex="-1">▶</button>` : twFoeHTML({ key:k, ic:E.ic, boss:!!E.boss, elite:"" })}</div><div class="tx"><b>${E.nm}${E.boss?" <small>ぬし</small>":""}${E.guest?" <small>ゲスト</small>":""}</b>${TW_CONF.dexAll?`<button type="button" class="tw-dbgf" data-act="dbgFight" data-v="${k}" tabindex="-1">⚔ 戦う</button>`:""}<p>${TW_LORE[k]||""}</p>${all.length?`<ul>${all.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<ul><li>とくべつな行動はない。攻撃と守りで、まっすぐ向かってくる</li></ul>`}<span class="n">${o?`会った ${o.met||0} ・ 倒した ${o.beat||0}${o.elite?` ・ じまん ${o.elite}`:""}`:"(試作のため図鑑を全部見せています)"}</span></div></div>`;
@@ -8599,7 +8619,7 @@ function twRenderEnemy(){
   const shown=e.revealed?e.elite:"";
   const ak=e.key+shown+twArtN(e);
   if($("twEIc").dataset.k!==ak){ $("twEIc").innerHTML=twFoeHTML(Object.assign({},e,{ elite:shown })); $("twEIc").dataset.k=ak; } $("twEName").innerHTML=(shown?`<span class="epi">${TW_ELITE[shown].ic} ${TW_ELITE[shown].pre}</span>`:"")+escH(e.nm)+(e.boss?"(ぬし)":"");
-  $("twEnemy").classList.toggle("boss",!!e.boss);
+  $("twEnemy").classList.toggle("boss",!!e.boss); $("twEnemy").classList.toggle("ph3",!!e.traits.phases);
   $("twEHp").textContent=e.hp; $("twEHpMax").textContent=e.max;
   const tr=[]; if(e.traits.shell) tr.push(twCh().quizOnly?`🛞 殻(${TW_SHELL_EN}文字未満の英単語は半分)`:`🛞 殻(${e.traits.shell}文字未満は半分)`); if(e.traits.curse) tr.push(`🎋 呪い(${twCh().quizOnly?"まちがい":"ミス"}で${e.traits.curse}ダメージ)`); if(e.lives>1) tr.push("🍒 もう1つ控えている"); if(e.traits.phases) tr.push(TW_PHASE[twPhase(e)]); if(e.traits.booze) tr.push(`🍶 酔い ${e.drunkLv}/4(回復の印でさめる)`);
   if(shown) tr.push(`${TW_ELITE[shown].ic} ${TW_ELITE[shown].nm}(${TW_ELITE[shown].d}・倒すと報酬+1)`);
