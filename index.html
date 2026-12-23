@@ -3763,6 +3763,7 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-kit .ki.rel{background:rgba(224,180,86,.12)}
 .tw-kit .ki sup{font-size:.6rem; color:var(--tw-brass); margin-left:1px}
 .tw-kit .kn{font-size:.75rem; color:#8a7a60}
+.ki .en{margin-left:.15rem; padding-left:.2rem; border-left:1px solid rgba(201,157,106,.5); font-size:.82em}
 /* 報酬・焚き火の選択 */
 .tw-ov .box.wide{max-width:min(54rem,92vw)}
 .tw-picks{display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; margin:.6rem 0 .4rem}
@@ -3774,6 +3775,23 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-pick .tag{font-size:.66rem; color:#fff; background:#8d6440; border-radius:999px; padding:0 .5rem}
 .tw-pick .k{position:absolute; left:.45rem; top:.35rem; font-family:"FluentEmojiGame",'DotGothic16',monospace; font-size:.8rem; color:#8d6440}
 .tw-pick.sel{transform:translateY(-5px); border-color:#4f8a30; box-shadow:0 4px 0 #4f7a35, 0 0 0 3px rgba(185,226,140,.9), 0 10px 18px rgba(0,0,0,.3)}
+.tw-pick .en{display:block; margin-top:.2rem; padding-top:.2rem; border-top:1px dashed rgba(90,61,36,.35); font-size:.74rem; color:#3d2816}
+/* 札が多いとき(鍛える・間引く): 低い札を並べて、はみ出す分は中で送る */
+.tw-ov .box.pick{display:flex; flex-direction:column; max-height:100%; box-sizing:border-box}
+.tw-ov .box.pick>*{flex:none} .tw-ov .box.pick .tw-picks{flex:0 1 auto; min-height:0; overflow-y:auto; padding:.4rem .3rem .5rem}
+.tw-picks.many{display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); grid-auto-rows:max-content; align-content:start; gap:.55rem}
+.tw-picks.many .tw-pick{width:auto; min-height:0; display:grid; grid-template-columns:2.3rem 1fr; grid-auto-rows:min-content; column-gap:.5rem; row-gap:.1rem; text-align:left; align-content:start; justify-items:start; padding:.45rem .6rem .5rem}
+.tw-picks.many .tw-pick .ic{grid-column:1; grid-row:1/4; align-self:center; font-size:1.6rem}
+.tw-picks.many .tw-pick .tag,.tw-picks.many .tw-pick b,.tw-picks.many .tw-pick .d{grid-column:2} .tw-picks.many .tw-pick b{font-size:.95rem} .tw-picks.many .tw-pick .d{font-size:.75rem; line-height:1.35}
+.tw-picks.many .tw-pick.sel{transform:none}
+/* 導きの栞 */
+.tw-guide{margin-top:.35rem; font-size:.9rem; letter-spacing:.02em} .tw-guide .gh{font-size:.85rem}
+.tw-guide .gs{display:flex; flex-wrap:wrap; gap:.35rem; justify-content:center; margin:.2rem 0}
+.tw-guide .g{font:inherit; font-size:.92rem; color:#2a1b10; padding:.2rem .6rem; border-radius:8px; border:2px solid #b4875a; background:linear-gradient(180deg,#fbf3df,#eadbb6); cursor:pointer; display:inline-flex; align-items:center; gap:.25rem}
+.tw-guide .g small{color:#8d6440!important; font-size:.72rem} .tw-guide .g.sel{border-color:#4f8a30; box-shadow:0 0 0 2px rgba(120,190,80,.8)}
+.tw-guide .g .en{border-left:1px solid rgba(90,61,36,.4); padding-left:.25rem; font-size:.8rem} .tw-guide .g sup{font-size:.6rem}
+.tw-guide .gd{font-size:.8rem; line-height:1.4; font-weight:600; letter-spacing:0}
+.tw-kitlist .kr.sub{padding-left:1.6rem; grid-template-columns:1.8rem 8.4rem 2.6rem 1fr}
 .tw-kitlist{text-align:left; max-height:52vh; overflow:auto; margin:.4rem 0}
 .tw-kitlist h3{font-family:var(--tw-disp); font-size:1rem; margin:.5rem 0 .2rem; color:#3d2816; border-bottom:1px solid rgba(90,61,36,.3)}
 .tw-kitlist .kr{display:grid; grid-template-columns:1.8rem 9.5rem 3rem 1fr; gap:.4rem; align-items:baseline; font-size:.85rem; padding:.15rem 0}
@@ -4095,7 +4113,7 @@ html.mobile #screen-tower .tw-ov{align-items:flex-start; overflow:auto; padding:
 html.mobile #screen-tower .tw-charas{flex-direction:column; align-items:stretch; gap:.45rem}
 html.mobile #screen-tower .tw-cha{width:auto; flex-direction:row; text-align:left; gap:.6rem; padding:.5rem .6rem; align-items:center}
 html.mobile #screen-tower .tw-cha .ic{flex:none} html.mobile #screen-tower .tw-cha b{flex:none; min-width:6.5rem; font-size:.95rem} html.mobile #screen-tower .tw-cha .d{font-size:.72rem}
-html.mobile #screen-tower .tw-picks{flex-direction:column; align-items:stretch; gap:.4rem}
+html.mobile #screen-tower .tw-picks{display:flex; flex-direction:column; align-items:stretch; gap:.4rem; flex:none; overflow:visible} html.mobile #screen-tower .tw-pick{flex:none} html.mobile #screen-tower .box.pick{max-height:none}
 html.mobile #screen-tower .tw-pick{width:auto; min-height:0; display:grid; grid-template-columns:2.4rem 1fr; grid-template-rows:auto auto auto; column-gap:.5rem; text-align:left; padding:.5rem .6rem}
 html.mobile #screen-tower .tw-pick .ic{grid-row:1/4; align-self:center} html.mobile #screen-tower .tw-pick .tag{position:static}
 html.mobile #screen-tower .tw-foot .tw-help{display:none}
@@ -6909,36 +6927,18 @@ const TW_CONF = {
   charas: {
     pingu: { nm:"ピングーちゃん", ic:"🐧", missDown:0.05, freeMiss:1, typeMul:1,   choices:4, start:[], d:"タイピングが得意なペンギン。1語につき1回までミスしてもノーカウント。ミスしても威力があまり落ちない" },
     toe:   { nm:"TOEくん",       ic:"🎓", missDown:0.10, freeMiss:0, typeMul:1, choices:3, start:["eng","fill"], quizOnly:true, rushAdd:5, d:"英語を勉強中の大学生。タイピングの代わりに英語の問題に答えてタワーを登る。最初から英単語と穴埋めの印を持つ。ラッシュの時間が5秒長くなる。スマホでもプレイできる" },
-    shigo: { nm:"シゴデキ村人",  ic:"🧑‍🌾", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], hp:40, rushes:2, noMarks:["heal","dew","drain"], need:["pingu","toe"], d:"庭で働くシゴデキ村人。1ターンにラッシュを2回できる。そのかわり体力が少なく、回復の印が出ない" },
+    shigo: { nm:"シゴデキ村人",  ic:"🧑‍🌾", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], hp:40, rushes:2, noMarks:["heal"], noItems:["drain","honey"], need:["pingu","toe"], d:"庭で働くシゴデキ村人。1ターンにラッシュを2回できる。そのかわり体力が少なく、回復の印が出ない" },
   },
-  /* 印。base: はじめから混ざる / w: 出やすさ。攻撃の印(atk:true)には、連打・部品などの攻撃の倍率がかかる */
+  /* 印。効果を変えるものはエンチャント(TW_ENCH)にある。base: はじめから混ざる / w: 出やすさ。攻撃の印(atk:true)には、連打・部品などの攻撃の倍率がかかる */
   marks: {
     atk:   { nm:"攻撃",       ic:"⚔️", f:[0.25,"ダメージ"], base:true, w:55, atk:true, mul:1,   d:"打鍵数×1 のダメージ" },
     blk:   { nm:"守り",       ic:"🛡️", f:[0.3,"守り"], base:true, w:22, mul:0.8, d:"打鍵数×0.8 の守り(次の敵の攻撃を減らす)" },
     time:  { nm:"時間",       ic:"⏳", f:[0.3,"増える時間"], base:true, w:12, per:0.4, min:2, d:"よみがな1文字につき 0.4秒(最低2秒)、ラッシュの残り時間が増える", toe:3, dq:"正解で、ラッシュの残り時間が 3秒 増える" },
     heal:  { nm:"回復",       ic:"✨", f:[0.4,"回復量"], base:true, w:11, mul:0.3, d:"打鍵数×0.3 だけ体力を回復する" },
-    fire:  { nm:"火",         ic:"🔥", f:[0.25,"ダメージ"], w:12, atk:true, mul:0.6, turns:3, d:"打鍵数×0.6 のダメージ。さらに3ターン、敵の番ごとに同じダメージを与える" },
-    ice:   { nm:"氷",         ic:"❄️", f:[0.25,"弱める割合"], w:10, v:0.07, max:0.8, turns:2, d:"2ターンのあいだ、敵の攻撃を 打鍵数×7% 弱める(最大80%)" },
-    drain: { nm:"吸収",       ic:"🧲", f:[0.25,"ダメージ"], w:12, atk:true, mul:0.8, rate:0.3, d:"打鍵数×0.8 のダメージ。与えた分の30%だけ回復" },
     crit:  { nm:"会心",       ic:"💥", f:[0.3,"ダメージ"], w:10, atk:true, mul:3.5, d:"打鍵数×3.5 のダメージ。1ミスでもしたら0" },
-    chain: { nm:"連鎖",       ic:"🔁", f:[0,"倍率 +1"], w:8, x:6, d:"次の語が必ず攻撃の印になり、効果が6倍" },
-    ward:  { nm:"予防",       ic:"🧿", f:[0,"ためられる数 +1"], w:8, blk:2, d:"打鍵数×2 の守り。次にかかる妨害を1つ防ぎ(最大3つためられる)、いまかかっている妨害を1つ、すぐに消す" },
-    root:  { nm:"根",         ic:"🌱", f:[0.3,"守り"], w:10, mul:0.8, d:"打鍵数×0.8 の守り。この守りは次のラッシュまで残る" },
-    sober: { nm:"酔いざまし", ic:"🍵", f:[0,"最大体力の増え +5"], w:8, hp:8, d:"体力が8回復する。お酒の妨害をすべて消す。消せた場合、最大体力 +10" },
-    reflect:{ nm:"反射",      ic:"🪞", f:[0.3,"守り"], w:9, mul:2.4, d:"打鍵数×2.4 の守り。この守りで受けた攻撃は、そのまま敵に返す" },
     moon:  { nm:"満月",       ic:"🌕", f:[0.3,"ダメージ"], w:18, atk:true, x:15, d:"時を止める。言葉を3つ打ち、ノーミスなら打鍵数×15、それ以外は×0.1 のダメージ", dq:"時を止める。問題に3つ答え、全部正解なら3問分の問題の点数×15、それ以外は×0.1 のダメージ" },
-    wave:  { nm:"波",         ic:"🌊", f:[0.3,"回数"], w:9, d:"このあとの攻撃が +80%。回数は 打鍵数×0.25(最低2回)。戦闘が終わっても残る" },
-    axe:   { nm:"割る",       ic:"🪓", f:[0.3,"ダメージ"], w:8, atk:true, mul:3, d:"敵の守りをぜんぶ壊してから、打鍵数×3 のダメージ" },
-    lucky: { nm:"幸運",       ic:"🍀", f:[0,"3倍になる確率 +10%"], w:9, atk:true, mul:2.3, d:"打鍵数×2.3 のダメージ。30%で3倍" },
-    poison:{ nm:"毒",         ic:"🧪", f:[0.4,"毒"], w:9, v:2.5, d:"敵に毒(打鍵数×2.5)。敵の番ごとに毒の数だけダメージを受け、毒は1ずつ減る" },
-    sleep: { nm:"眠り",       ic:"💤", f:[0.3,"確率"], w:12, v:0.1, max:0.9, d:"この戦闘中、敵が次の行動をとばす確率が、打鍵数×10% 上がる(最大90%)" },
     reckless:{ nm:"捨て身",   ic:"🩸", f:[0.2,"ダメージ"], w:7, atk:true, mul:4, d:"打鍵数×4 のダメージ。自分も3ダメージ" },
-    pierce:{ nm:"貫通",       ic:"🗡️", f:[0.25,"ダメージ"], w:9, atk:true, mul:3, d:"打鍵数×3 のダメージ。敵の守りを無視して、体力に直接通る" },
-    back:  { nm:"背水",       ic:"🌋", f:[0.25,"ダメージ"], w:8, atk:true, lo:2, hi:6, d:"体力が減っているほど強い。打鍵数×2〜6 のダメージ" },
     swing: { nm:"大振り",     ic:"🔨", f:[0.2,"ダメージ"], w:8, atk:true, mul:4, d:"打鍵数×4 のダメージ。この語でミスするたびに、自分が3ダメージ受ける" },
-    bash:  { nm:"盾殴り",     ic:"🪨", f:[0.3,"ダメージ"], w:8, atk:true, g:8, x:2.5, d:"守り +8。そのあと、今ある守り×2.5 のダメージを与える" },
-    dew:   { nm:"夜露",       ic:"🌙", f:[0.4,"回復量"], w:8, d:"このあと3ラッシュ、ラッシュのはじめに 打鍵数×0.2 ずつ体力を回復する" },
-    charge:{ nm:"ため",       ic:"🔋", f:[0.3,"増える時間"], w:8, v:0.7, d:"次のラッシュの時間が、打鍵数×0.7秒 増える" },
     eng:   { nm:"英単語",     ic:"📘", f:[0.25,"ダメージ"], w:10, atk:true, quiz:"mean", dmg0:20, per:2, typ:2, d:"英単語の意味を4択で答える。そのあいだ、時間は半分の速さで減る。正解で 40+階×4 のダメージ", dq:"英単語の意味を選ぶ。正解で 20+階×2 のダメージ" },
     fill:  { nm:"穴埋め",     ic:"📝", f:[0.25,"ダメージ"], w:8, atk:true, quiz:"fill", dmg0:30, per:3, typ:3, d:"英文の空所に入る語を4択で答える。そのあいだ、時間は半分の速さで減る。正解で 90+階×9 のダメージ", dq:"英文の空所に入る語を選ぶ。正解で 30+階×3 のダメージ" },
     erev:  { nm:"逆引き",       ic:"🔁", f:[0.25,"ダメージ"], w:9, atk:true, quiz:"rev", dmg0:20, per:2, typ:2, d:"日本語の意味から、英単語を選ぶ(逆4択)。そのあいだ、時間は半分の速さで減る。正解で 40+階×4 のダメージ", dq:"日本語の意味から、英単語を選ぶ。正解で 20+階×2 のダメージ" },
@@ -6959,7 +6959,7 @@ const TW_CONF = {
     key:     { nm:"古い鍵",       ic:"🗝️", d:l=>`報酬の選択肢が ${3+l}つになり、レアと伝説が2倍出やすくなる` },
     scope:   { nm:"遠眼鏡",       ic:"🔭", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。敵の次の行動の、${l>1?"その次と、そのまた次":"その次"}まで見える` },
     whet:    { nm:"砥石",         ic:"🔪", d:l=>`攻撃の語のダメージ +${2*l}` },
-    flint:   { nm:"火打ち石",     ic:"🎇", d:l=>`ラッシュ最初の攻撃で敵が焼ける。3ターン、敵の番ごとに${12*l}%のダメージ。火の効果は +${l+1}ターン` },
+    flint:   { nm:"火打ち石",     ic:"🎇", d:l=>`ラッシュ最初の攻撃で敵が焼ける。3ターン、敵の番ごとに${12*l}%のダメージ。火のエンチャントは +${l+1}ターン` },
     honey:   { nm:"蜜の壺",       ic:"🫙", d:l=>`回復の印の効果 +${100*l}%` },
     lantern: { nm:"夜光茸の灯り", ic:"🏮", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。霧・胞子・かじるの妨害がかからない` },
     compass: { nm:"方位磁石",     ic:"🧭", sec:1, d:l=>`ラッシュ +${l}秒。さかさま・鏡写し・入れ替えの妨害がかからない` },
@@ -6967,7 +6967,7 @@ const TW_CONF = {
     awl:     { nm:"千枚通し",     ic:"📌", hit:4, d:l=>`攻撃の語のダメージ +${4*l}。敵の守りの ${Math.min(90,40+20*l)}% を無視する` },
     charm:   { nm:"お守り",       ic:"📿", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。戦闘のはじめに、予防を${Math.min(3,1+l)}つ持つ` },
     /* 伝説の部品 */
-    guide:   { nm:"導きの栞",     ic:"📑", d:l=>`ラッシュのはじめに毎回、最初の語の印を自分で選べる。その語の効果は${l+1}倍`, dt:l=>`ラッシュのはじめに毎回、最初の問題の印を自分で選べる。正解すると効果は${l+1}倍` },
+    guide:   { nm:"導きの栞",     ic:"📑", each:true, x:1.5, d:l=>`ラッシュのはじめに毎回、最初の語の印を自分で選べる。その語の効果は${1+0.5*l}倍`, dt:l=>`ラッシュのはじめに毎回、最初の問題の印を自分で選べる。正解すると効果は${1+0.5*l}倍` },
     ring:    { nm:"千年の年輪",   ic:"🪵", max:1, d:l=>`手に入れたとき、すぐに焚き火に寄れる。焚き火で2回選べて、休むと体力が全部戻る`, up:l=>"鍛えられない" },
     twohead: { nm:"双頭のネジ",   ic:"🔱", d:l=>`報酬の選択肢が1つ増えて、${1+l}つ選べる` },
     heart:   { nm:"錆びない心",   ic:"❤️‍🔥", d:l=>`体力が0になっても、${l>1?l+"回まで":"1回だけ"}、最大体力の半分で立ち上がる`, up:l=>`立ち上がれる回数が、${l}回から${l+1}回にふえる` },
@@ -7033,7 +7033,8 @@ const TW_CONF = {
 };
 /* レア度: c ふつう(銅) / r レア(銀) / l 伝説(金)。報酬に出る重み */
 const TW_RARE={
-  m:{ atk:"s", blk:"s", time:"s", heal:"s", crit:"r", reflect:"r", axe:"r", lucky:"r", sleep:"r", reckless:"r", ward:"r", back:"r", swing:"r", bash:"r", pierce:"r", efire:"r", eice:"r", eheal:"r", moon:"l", echain:"l" },
+  m:{ atk:"s", blk:"s", time:"s", heal:"s", crit:"r", reckless:"r", swing:"r", moon:"l" },
+  e:{ reflect:"r", axe:"r", lucky:"r", sleep:"r", ward:"r", back:"r", bash:"r", pierce:"r" },
   r:{ hexnut:"l", oil:"r", shield:"r", sandbag:"r", metro:"r", cup:"r", flute:"r", rclock:"r", key:"r", scope:"r", lantern:"r", compass:"r", awl:"r", charm:"r", twin:"r", guide:"l", ring:"l", twohead:"l", heart:"l", perfect:"l" },
 };
 const TW_RARE_NM={ s:"スターター", c:"ふつう", r:"レア", l:"伝説" }, TW_RARE_W={ s:1, c:1, r:0.5, l:0.15 };
@@ -7078,7 +7079,7 @@ const TW_DEB_Q = {
 const twDebD = k => (twCh().quizOnly && TW_DEB_Q[k]) || (TW_DEB[k]||["",""])[1];
 /* 妨害の続くラッシュの数(-1 はその戦闘のあいだずっと)。お酒は弱いのでずっと、強いものは1回だけ */
 const TW_DEB_T = { awe:1, drunk:-1, party:-1, rev:2, roll:1, revroll:1, shout:1, steal:1, fast:1, dry:1, fog:2, bite:2, swap:2, mirror:2, ojama:2, fox:2, trap:2, long:3, spore:3, sticky:3, trick:3, magnet:3 };
-/* 妨害をかける。予防の印があれば1つ防ぐ。かかったら true */
+/* 妨害をかける。予防があれば1つ防ぐ。かかったら true */
 const TW_IMMUNE={ lantern:[["fog","spore","bite"],[]], compass:[["rev","mirror","revroll","swap"],[]], earplug:[["shout","steal","fast"],[]] };   // 部品で、かからなくなる妨害 [Lv1, Lv2から]
 function twAddDeb(k,v){
   for(const r of Object.keys(TW_IMMUNE)){ const l=twRel(r); if(l && (TW_IMMUNE[r][0].includes(k) || (l>1 && TW_IMMUNE[r][1].includes(k)))){ twFloat(`${TW_CONF.relics[r].ic} ${(TW_DEB[k]||[k])[0]}は効かない`,"me heal"); return false; } }
@@ -7118,8 +7119,7 @@ const twML = k => { const M=TW_CONF.marks[k]; return 1+(M&&M.f?M.f[0]:TW_CONF.fo
 function twForgeTxt(M,l){ l=l||1; const f=M.f||[TW_CONF.forge,"効果"];
   if(!f[0]) return f[1].replace(/([+])([\d.]+)/,(a,b,n)=>b+(+(n*l).toFixed(1)));
   return `${f[1]} +${Math.round(f[0]*100*l)}%`; }
-const twChainX = () => TW_CONF.marks.chain.x+twMLv("chain");
-const twChMul = c => c===true ? twChainX() : (c||1);   // 次の語にかかる倍率(連鎖の印・導きの栞・連鎖のエンチャント)
+const twChMul = c => c||1;   // 次の語にかかる倍率(導きの栞・連鎖のエンチャント)
 /* 持っている部品の、いつも効く分を足す。f: sec ラッシュの秒 / grd ラッシュのはじめの守り / hit 攻撃の語のダメージ */
 const twRelSum = f => tw ? Object.keys(tw.relics).reduce((a,k)=>{ const r=TW_CONF.relics[k]; return a+(r&&r[f]?r[f]*tw.relics[k]:0); },0) : 0;
 const twHitAdd = () => tw.str+2*twRel("whet")+twRelSum("hit");
@@ -7127,32 +7127,37 @@ const twRelD = (k,l,toe) => { const r=TW_CONF.relics[k]; return ((toe!=null?toe:
 const twComboMax = () => TW_CONF.combo.max+0.5*twRel("metro"), twComboStep = () => TW_CONF.combo.step+0.02*twRel("metro");
 const TW_REGEN_T=5;   // 再生が続くターン数(打つのが遅いと、いつまでも倒せなくなるので)
 const TW_SHELL_EN=7;   // 殻: 英語の問題では、この文字数に足りない英単語が半分
-/* ---- エンチャント(試作のもう1つの路線) ----
-   攻撃・守り・時間・回復の印に、効果を2つまで付ける。同じものをもう1度取るとLvが上がる。名前と絵は、もとの印のものを使う */
+/* ---- エンチャント ----
+   攻撃・守り・時間・回復の印に、効果を2つまで付ける。同じものをもう1度取るとLvが上がる */
 const TW_ENCH={
-  poison: { on:"atk", v:2, d:l=>`攻撃が当たるたび、敵に毒 +${2*l}。敵の番ごとに毒の数だけダメージを受け、毒は1ずつ減る` },
-  fire: { on:"atk", v:0.09, d:l=>`攻撃が当たるたび、敵が焼ける。3ターン、敵の番ごとに ${9*l}% のダメージ` },
-  drain: { on:"atk", v:0.05, d:l=>`攻撃で与えたダメージの ${5*l}% だけ、体力を回復する` },
-  pierce: { on:"atk", v:7, d:l=>`攻撃が、敵の守りを無視する。ダメージ +${7*l}` },
-  axe: { on:"atk", v:1, d:l=>`敵に守りがあるとき、攻撃のダメージ +${100*l}%。ないときは +${20*l}%` },
-  lucky: { on:"atk", v:0.15, d:l=>`攻撃が ${15*l}% の確率で3倍になる` },
-  back: { on:"atk", v:0.7, d:l=>`体力が減っているほど、攻撃が強くなる。最大 +${70*l}%` },
-  reflect: { on:"blk", v:0.8, d:l=>`守りの印の守りが ${80*l}% 増える。その守りで受けた攻撃は、そのまま敵に返す` },
-  root:  { on:"blk",  v:0.5,  d:l=>`守りの印で得た守りの ${50*l}% が、次のラッシュにも残る` },
-  bash: { on:"blk", v:1.8, d:l=>`守りの印を打つと、得た守りの ${180*l}% のダメージも与える` },
-  ice: { on:"blk", v:0.2, d:l=>`守りの印を打つと、2ターンのあいだ敵の攻撃が ${20*l}% 弱くなる(最大80%)` },
-  charge: { on:"time", v:1.2, d:l=>`時間の印で増えた時間の ${120*l}% が、次のラッシュにも足される` },
-  wave:  { on:"time", v:1,    d:l=>`時間の印を打つと、このあとの攻撃 ${1+l}回が +80%` },
-  chain: { on:"time", v:1.5, d:l=>`時間の印を打つと、次の語の効果が ${1+1.5*l}倍` },
-  sleep: { on:"time", v:0.6, d:l=>`時間の印を打つと、敵が次の行動をとばす確率が ${60*l}% 上がる(最大90%)` },
-  dew:   { on:"heal", v:0.6,  d:l=>`回復の印を打つと、次の2ラッシュのはじめにも、回復量の ${60*l}% だけ回復する` },
-  ward: { on:"heal", v:9, d:l=>`回復の印を打つと、守り +${9*l}。妨害を1つ消し、次の妨害を1つ防ぐ` },
-  sober: { on:"heal", v:4, d:l=>`回復の印を打つたび、最大体力 +${4*l}(体力も同じだけ回復する)。お酒の妨害も消える` },
+  poison: { nm:"毒", ic:"🧪", on:"atk", v:2, d:l=>`攻撃が当たるたび、敵に毒 +${2*l}。敵の番ごとに毒の数だけダメージを与え、毒は1ずつ減る` },
+  fire: { nm:"火", ic:"🔥", on:"atk", v:0.09, d:l=>`攻撃が当たるたび、敵が焼ける。3ターン、敵の番ごとに ${9*l}% のダメージ` },
+  drain: { nm:"吸収", ic:"🧲", on:"atk", v:0.05, d:l=>`攻撃で与えたダメージの ${5*l}% だけ、体力を回復する` },
+  pierce: { nm:"貫通", ic:"🗡️", on:"atk", v:7, d:l=>`攻撃が、敵の守りを無視する。ダメージ +${7*l}` },
+  axe: { nm:"割る", ic:"🪓", on:"atk", v:1, d:l=>`敵に守りがあるとき、攻撃のダメージ +${100*l}%。ないときは +${20*l}%` },
+  lucky: { nm:"幸運", ic:"🍀", on:"atk", v:0.15, d:l=>`攻撃が ${15*l}% の確率で3倍になる` },
+  back: { nm:"背水", ic:"🌋", on:"atk", v:0.7, d:l=>`体力が減っているほど、攻撃が強くなる。最大 +${70*l}%` },
+  reflect: { nm:"反射", ic:"🪞", on:"blk", v:0.8, d:l=>`守りの印の守りが ${80*l}% 増える。その守りで受けた攻撃は、そのまま敵に返す` },
+  root: { nm:"根", ic:"🌱", on:"blk",  v:0.5,  d:l=>`守りの印で得た守りの ${50*l}% が、次のラッシュにも残る` },
+  bash: { nm:"盾殴り", ic:"🪨", on:"blk", v:1.8, d:l=>`守りの印を打つと、得た守りの ${180*l}% のダメージも与える` },
+  ice: { nm:"氷", ic:"❄️", on:"blk", v:0.2, d:l=>`守りの印を打つと、2ターンのあいだ敵の攻撃が ${20*l}% 弱くなる(最大80%)` },
+  charge: { nm:"ため", ic:"🔋", on:"time", v:1.2, d:l=>`時間の印で増えた時間の ${120*l}% が、次のラッシュにも足される` },
+  wave: { nm:"波", ic:"🌊", on:"time", v:1,    d:l=>`時間の印を打つと、このあとの攻撃 ${1+l}回が +80%` },
+  chain: { nm:"連鎖", ic:"🔁", on:"time", v:1.5, d:l=>`時間の印を打つと、次の語の効果が ${1+1.5*l}倍` },
+  sleep: { nm:"眠り", ic:"💤", on:"time", v:0.6, d:l=>`時間の印を打つと、敵が次の行動をとばす確率が ${60*l}% 上がる(最大90%)` },
+  dew: { nm:"夜露", ic:"🌙", on:"heal", v:0.6,  d:l=>`回復の印を打つと、次の2ラッシュのはじめにも、回復量の ${60*l}% だけ回復する` },
+  ward: { nm:"予防", ic:"🧿", on:"heal", v:9, d:l=>`回復の印を打つと、守り +${9*l}。妨害を1つ消し、次の妨害を1つ防ぐ` },
+  sober: { nm:"酔いざまし", ic:"🍵", on:"heal", v:4, d:l=>`回復の印を打つたび、最大体力 +${4*l}(体力も同じだけ回復する)。お酒の妨害も消える` },
 };
 const TW_ENCH_MAX=2;
-let twPath=(()=>{ try{ return localStorage.getItem("nejiuchi:towerPath")==="ench"?"ench":"mark"; }catch(e){ return "mark"; } })();   // 試作: どちらの路線で登るか
-const twEnOn = () => (tw && tw.path || twPath)==="ench";
-const twEn = k => (tw && tw.path==="ench" && tw.ench && tw.ench[TW_ENCH[k].on] && tw.ench[TW_ENCH[k].on][k]) || 0;
+const twEnLv = k => (tw && tw.ench && tw.ench[TW_ENCH[k].on] && tw.ench[TW_ENCH[k].on][k]) || 0;   // 付いているLv
+const twEn = k => tw && tw.enemy && tw.enemy.traits.phases && twPhase(tw.enemy)===1 ? 0 : twEnLv(k);   // いま効くLv(千年の芯の第1段では効かない)
+const twEnOf = on => tw && tw.ench && tw.ench[on] ? Object.keys(tw.ench[on]) : [];
+/* 説明。TOEくん(打たないキャラ)は、語ではなく問題で書く */
+const twEnD = (k,l,toe) => { const d=TW_ENCH[k].d(l); return (toe!=null?toe:twCh().quizOnly) ? d.replace(/の印を打つと/,"の印の問題に正解すると").replace(/の印を打つたび/,"の印の問題に正解するたび").replace(/次の語/,"次の問題") : d; };
+/* その印に付いているもの。カードや選択肢に小さく出す */
+const twEnTag = on => { const ks=twEnOf(on); return ks.length ? `<span class="en">付いている: ${ks.map(k=>`${twIcon(TW_ENCH[k].ic)} ${TW_ENCH[k].nm}${twEnLv(k)>1?` Lv${twEnLv(k)}`:""}`).join("・")}</span>` : ""; };
+const twEnIcs = on => twEnOf(on).map(k=>`${twIcon(TW_ENCH[k].ic)}${twEnLv(k)>1?`<sup>${twEnLv(k)}</sup>`:""}`).join("");
 const twEnList = () => tw && tw.ench ? Object.values(tw.ench).flatMap(o=>Object.keys(o)) : [];
 const twEnV = k => TW_ENCH[k].v*twEn(k);
 
@@ -7414,7 +7419,7 @@ function twIntentOne(e,m){
 }
 /* ボスの段階(千年の芯) */
 function twPhase(e){ if(!e.traits.phases) return 1; const r=e.hp/e.max; return r>2/3?1:r>1/3?2:3; }
-const TW_PHASE = ["","第1段: 攻撃の印しか効かない","第2段: すべての語が逆さま","第3段: ネジの詩で止めを刺せ(攻撃 ×2)"];
+const TW_PHASE = ["","第1段: 固い樹皮。エンチャントが効かない","第2段: すべての語が逆さま","第3段: ネジの詩で止めを刺せ(攻撃 ×2)"];
 
 /* ---- 語 ---- */
 function twPickTier(){
@@ -7479,8 +7484,7 @@ function twWord(){
 function twMark(){
   const M=TW_CONF.marks, e=tw.enemy;
   const no=twCh().noMarks||[], ks=Object.keys(M).filter(k=>tw.marks[k] && tw.marks[k].on && twChOk(M[k]) && !no.includes(k));
-  const wt=k=>M[k].w*(tw.marks[k].wm||1) + (k==="sober" && e.traits.booze ? 25 : 0);
-  if(e.traits.booze && !ks.includes("sober")) ks.push("sober");   // 大酒呑みの古樽: 酔いざましがよく出る
+  const wt=k=>M[k].w*(tw.marks[k].wm||1) + (k==="heal" && e.traits.booze ? 15 : 0);   // 大酒呑みの古樽: 回復の印がよく出て、打つと酔いがさめる
   const tot=ks.reduce((a,k)=>a+wt(k),0); let r=Math.random()*tot;
   for(const k of ks){ if((r-=wt(k))<0) return k; }
   return "atk";
@@ -7586,8 +7590,7 @@ const twCharaOpen = k => { const c=TW_CONF.charas[k], cl=twLoad().clears||{}; re
 function twMenuItems(){
   const r=twRunLoad(), it=[];
   if(r && twMobOk(r.ch||"pingu")) it.push(["resume","▶️","つづきから",`${r.floor>=TW_CONF.floors?"ぬし":r.floor+"階"} ・ 体力 ${r.hp}/${r.maxHp} ・ ${(TW_CONF.charas[r.ch]||TW_CONF.charas.pingu).nm}`]);
-  it.push(["go","🧗",r?"はじめから登る":"登りはじめる","幹の中の洞を、てっぺんのぬしまで"],["dex","📖","図鑑","会った敵・手に入れた印と部品"],["how","❔","遊び方","ラッシュ・印・報酬のこと"],["home","🏠","ホームへ",""]);
-  if(TW_CONF.dexAll) it.push(["path","🔀",`試作: ${twPath==="ench"?"エンチャントの路線":"印の路線"}`,twPath==="ench"?"4つの印に効果を付けていく。選ぶと「印の路線」に変わる":"新しい印を集める。選ぶと「エンチャントの路線」に変わる"]);
+  it.push(["go","🧗",r?"はじめから登る":"登りはじめる","幹の中の洞を、てっぺんのぬしまで"],["dex","📖","図鑑","会った敵・手に入れた印・エンチャント・部品"],["how","❔","遊び方","ラッシュ・印・報酬のこと"],["home","🏠","ホームへ",""]);
   return it;
 }
 function twIntro(){
@@ -7604,7 +7607,6 @@ function twMenuGo(k){
   else if(k==="go"){ if(twRunLoad()) twConfirmNew(); else twChara(); }
   else if(k==="dex") twDexOpen("e");
   else if(k==="how") twHow();
-  else if(k==="path"){ twPath=twPath==="ench"?"mark":"ench"; try{ localStorage.setItem("nejiuchi:towerPath",twPath); }catch(e){} twIntro(); }
   else if(k==="home") twQuit(true);
 }
 function twBackBtn(t){ return `<div class="tw-backrow"><button type="button" class="tw-back" data-act="back" tabindex="-1">← ${t||"もどる"} <span class="kbdh">Esc</span></button></div>`; }
@@ -7629,8 +7631,8 @@ function twHow(){
     <p class="sub">敵の頭の上に「次の行動」が出ます。見てから <span class="kbdh">Enter</span> でラッシュ開始。${TW_CONF.rush}秒の砂時計が切れるまで、流れてくる語を打ち続けます。</p>
     <p class="sub">語には印が付いていて、打ち切ると効果が出ます(⚔️ 攻撃・🛡️ 守り・⏳ 時間・✨ 回復 …)。📘 英単語・📝 穴埋めの印は、打たずに <span class="kbdh">1</span>〜<span class="kbdh">4</span> で答えます。要らない語は <span class="kbdh">Space</span> で飛ばせます(−${TW_CONF.skipCost}秒)。</p>
     <p class="sub">ノーミスで打ち続けると攻撃が上がり、速く打つほど威力が上がります。ミスすると、続いた数は0に戻ります。</p>
-    <p class="sub">敵を倒すと、報酬を1つ選べます(${twPath==="ench"?"部品・エンチャント・新しい印・印の強化":"部品・新しい印・印の強化"})。5階と10階のあとは焚き火で、休む・鍛える・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
-    ${twPath==="ench"?`<p class="sub">エンチャントは、攻撃・守り・時間・回復の印に${TW_ENCH_MAX}つまで付けられます。同じものをもう一度取ると強くなります。</p>`:""}
+    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。5階と10階のあとは焚き火で、休む・鍛える・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
+    <p class="sub">エンチャントは、攻撃・守り・時間・回復の印に${TW_ENCH_MAX}つまで付けられます。同じものをもう一度取ると強くなります。</p>
     <p class="sub">途中でやめても、つぎに入口から「つづきから」で続きを登れます(ラッシュの途中でやめたときは、そのラッシュは時間切れになります)。</p>
     ${twBackBtn()}`);
 }
@@ -7649,7 +7651,7 @@ function twRunSave(sp){
 function twResume(){
   const o=twRunLoad(); if(!o){ twIntro(); return; }
   tw=Object.assign(o,{ gen:((tw&&tw.gen)||0)+1, used:new Set(o.used||[]), seen:new Set(o.seen||[]), q:[], cur:null, raf:0, info:false, opts:null, debs:o.debs||{}, ward:o.ward||0, str:o.str||0, flute:0, dew:o.dew||[] });
-  if(!tw.ench) tw.ench={ atk:{}, blk:{}, time:{}, heal:{} }; if(!tw.path) tw.path="mark";
+  if(!tw.ench) tw.ench={ atk:{}, blk:{}, time:{}, heal:{} };
   twDebSync();
   for(const k of Object.keys(TW_CONF.marks)) if(!tw.marks[k]) tw.marks[k]={ on:false, lv:0, wm:1 };   // あとから増えた印
   for(const k of Object.keys(tw.marks)) if(!TW_CONF.marks[k]) delete tw.marks[k];   // なくなった印
@@ -7665,9 +7667,22 @@ function twResume(){
 function twOv(html){ $("twOvBox").className="box"; $("twOvBox").innerHTML=html; $("twOv").hidden=!html; }
 /* 知らせと、ラッシュ開始の案内を並べて見せる */
 function twShowLog(late){
-  const ph=twPhase(tw.enemy), lg=(tw.log||[]).map(x=>`<div class="tw-lg">${x}</div>`).join("");
-  twBoardMsg(`${lg?`<div class="tw-logs">${lg}</div>`:""}<div class="tw-go${lg&&late?" late":""}"><span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}</div>`);
+  const ph=twPhase(tw.enemy), again=(tw.rushN||0)>0, lg=again ? `<div class="tw-lg">もう1回ラッシュできる(${tw.rushN+1}回目)</div>` : (tw.log||[]).map(x=>`<div class="tw-lg">${x}</div>`).join("");
+  twBoardMsg(`${lg?`<div class="tw-logs">${lg}</div>`:""}<div class="tw-go${lg&&late?" late":""}"><span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}</div>${twGuideHTML()}`);
 }
+/* 導きの栞: ラッシュ開始の案内の下に、最初の語の印を並べる。敵の次の行動を見ながら選べる */
+const twGuideX = l => TW_CONF.relics.guide.x+0.5*(l-1);
+const twGuideOn = () => twRel("guide")>0 && (TW_CONF.relics.guide.each || !(tw.enemy&&tw.enemy.guided));
+const twGuideKs = () => Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && twChOk(TW_CONF.marks[k]) && !(twCh().noMarks||[]).includes(k));
+const twGuideK = () => { const ks=twGuideKs(); return ks.includes(tw.guideK) ? tw.guideK : ks[0]; };   // 前に選んだ印を覚えておく
+function twGuideHTML(){
+  if(tw.phase!=="ready" || !twGuideOn()) return "";
+  const M=TW_CONF.marks, sel=twGuideK(), en=twEnOf(sel), x=twGuideX(twRel("guide"));
+  return `<div class="tw-guide"><div class="gh">📑 最初の${twCh().quizOnly?"問題":"語"}の印${x>1?`(効果${x}倍)`:""}</div><div class="gs">${twGuideKs().map((k,i)=>`<button type="button" class="g${k===sel?" sel":""}" data-act="gm" data-v="${k}" tabindex="-1"><small>${i+1}</small>${twIcon(M[k].ic)} ${M[k].nm}${twEnOf(k).length?`<span class="en">${twEnIcs(k)}</span>`:""}</button>`).join("")}</div>`
+    +`<div class="gd">${twMd(M[sel])}${en.map(k=>`<br>${twIcon(TW_ENCH[k].ic)} ${TW_ENCH[k].nm}${twEnLv(k)>1?` Lv${twEnLv(k)}`:""}: ${twEnD(k,twEnLv(k))}`).join("")}</div></div>`;
+}
+function twGuideSet(k){ if(!tw || tw.phase!=="ready" || !twGuideOn() || !twGuideKs().includes(k)) return; tw.guideK=k; beep(660,.04,"square",.03); twShowLog(false); }
+function twGuideMove(d){ const ks=twGuideKs(); twGuideSet(ks[(ks.indexOf(twGuideK())+d+ks.length)%ks.length]); }
 /* 先制・変身のあいだに Enter: 待たずに先へ進めて、ラッシュ開始の案内をすぐ出す(ラッシュは始めない) */
 function twSkipMorph(){
   if(!tw || tw.phase!=="morph") return;
@@ -7689,7 +7704,7 @@ function twStart(ch, noReady){
   const hp0=C.charas[ch].hp||C.hp;
   tw={ gen:(tw&&tw.gen||0)+1, wave:0, floor:1, hp:hp0, maxHp:hp0, blk:0, rootBlk:0, phase:"ready", combo:0, deb:{}, debs:{}, ward:0, str:0, flute:0, dew:[],
        marks, relics:{}, rushBase:C.rush+(C.charas[ch].rushAdd||0), keys:0, sentKeys:0, words:0, used:new Set(), seen:new Set(), t0:Date.now(), q:[], cur:null,
-       left:0, total:0, raf:0, rushDmg:0, lastRushDmg:0, sel:0, opts:null, info:false, forceEnemy:null, ch, path:twPath, ench:{ atk:{}, blk:{}, time:{}, heal:{} }, twinN:0 };
+       left:0, total:0, raf:0, rushDmg:0, lastRushDmg:0, sel:0, opts:null, info:false, forceEnemy:null, ch, ench:{ atk:{}, blk:{}, time:{}, heal:{} }, twinN:0 };
   for(const k of Object.keys(C.marks)) if(marks[k].on) twDex("m",k);
   if(noReady) return;   // 試作: 図鑑から選んだ敵と戦うときは、はじめの敵を出さない
   tw.enemy=twEnemyFor(1);
@@ -7701,11 +7716,6 @@ function twReady(){
   twRunSave("ready");   // 先制・変身の前にも残す(そこでやめても、この階から)
   if(tw.enemy.elite && !tw.enemy.revealed){ tw.phase="morph"; twEliteReveal(); twLater(3.0, twReady); return; }   // じまんの個体: 1ターン目の先攻で変わる
   if(!tw.enemy.opened && twFirstStrike()){ tw.phase="morph"; twLater(3.0, twReady); return; }   // 先制の知らせのあいだは morph(Enter で、待たずにラッシュへ)   // 固有の行動は、1ターン目の先制で使う
-  if(twRel("guide") && !tw.guided){   // 導きの栞: ラッシュのはじめに毎回、最初の語の印を選ぶ
-    tw.guided=true; tw.phase="guide";
-    const C=TW_CONF, opts=Object.keys(C.marks).filter(k=>tw.marks[k].on && twChOk(C.marks[k])).map(k=>{ const M=C.marks[k]; return { t:"guide", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"最初の語", d:twMd(M) } }; });
-    twShowPick("📑 導きの栞", `最初の語の印を選ぶ。効果は${twRel("guide")+1}倍`, opts); twRenderAll(); return;
-  }
   twRunSave("ready");
   const ph=twPhase(tw.enemy);
   twShowLog(!tw.logNow);   // さっきの知らせを残したまま、ラッシュ開始の案内(敵の番のあとは少し遅れて、先制のあとはすぐ)
@@ -7731,9 +7741,9 @@ function twRushStart(){
   if(!again && tw.dew && tw.dew.length){ const v=tw.dew.reduce((a,d)=>a+d.v,0); tw.hp=Math.min(tw.maxHp,tw.hp+v); tw.dew.forEach(d=>d.t--); tw.dew=tw.dew.filter(d=>d.t>0); twFloat(`🌙+${v}`,"me heal"); }   // 夜露
   tw.phase="rush"; tw.last=performance.now();
   if(window.FX && FX.now) FX.now();   // 音楽を、押した瞬間に速くする
-  tw.q=[twItem(tw.guideMark),twItem(),twItem()];
-  if(tw.guideMark){ tw.guideMark=null; tw.chain=1+twRel("guide"); }
-  tw.guided=false;
+  const gd=twGuideOn();   // 導きの栞: 最初の語の印を選んである
+  tw.q=[twItem(gd?twGuideK():null),twItem(),twItem()];
+  if(gd){ tw.enemy.guided=true; tw.chain=twGuideX(twRel("guide")); if(tw.chain<=1) tw.chain=false; }
   twRunSave("rush");   // ここでやめたら、このラッシュは時間切れ(やり直しはできない)
   twSetWord();
   twRenderAll();
@@ -7774,7 +7784,7 @@ function twRushEnd(){
     tw.rushN=(tw.rushN||0)+1; tw.cur=null; tw.q=[]; tw.phase="ready";
     beep(660,.08,"square",.04); setTimeout(()=>beep(990,.1,"square",.04),90);
     twBanner(`${twCh().ic} シゴデキ! もう1回`, "deb");
-    twBoardMsg(`もう1回ラッシュできる(${tw.rushN+1}回目)<br><span class="kbdh">Enter</span> でラッシュ開始`); $("twQueue").innerHTML="";
+    twShowLog(false); $("twQueue").innerHTML="";
     const t=twRushLen(tw.deb); twRenderTime(t,t,false); twRenderAll(); return;
   }
   tw.rushN=0;
@@ -7869,7 +7879,6 @@ function twAnswer(i){
     if(dm===0) twPop("🐍 はじかれた(r がない)","time");
     else for(let t=0;t<times && tw.phase==="rush";t++) twApply(it, { keys:Math.round(12+tw.floor*1.5), miss:0 }, 1, sp, twChMul(ch)*pf*dm);
   }
-  else if(e.traits.phases && ph===1){ twPop(`${M.ic} 芯には効かない`,"time"); }
   else{
     let a=1+Math.min(twComboMax(), twComboStep()*Math.max(0,tw.combo-1));
     if(tw.hex>0){ tw.hex--; a*=2; }
@@ -7881,7 +7890,9 @@ function twAnswer(i){
     if(e.traits.shell && Q.en.replace(/[^a-z]/gi,"").length<TW_SHELL_EN) a*=0.5;   // 殻
     if(a===0) twPop("🐍 はじかれた(r がない)","time");
     else for(let t=0;t<times && tw.phase==="rush";t++){
-      const v=(M.dmg0+M.per*tw.floor)*(twCh().quizOnly?1:M.typ||1)*a*(1+(sp?sp.add:0))*twChMul(ch)*twML(it.m)*(tw.deb.awe?0.75:1)*pf+twHitAdd(), n0=twHit(v, sp?" "+sp.nm:"", it.m);
+      const en=TW_CONF.enAll, X=en?twEnHit():{ x:1 };
+      const v=(M.dmg0+M.per*tw.floor)*(twCh().quizOnly?1:M.typ||1)*a*X.x*(1+(sp?sp.add:0))*twChMul(ch)*twML(it.m)*(tw.deb.awe?0.75:1)*pf+twHitAdd()+(en?twEnV("pierce"):0), n0=twHit(v, (X.lk?" 🍀×3":"")+(sp?" "+sp.nm:""), en&&twEn("pierce")?"pierce":it.m);
+      if(en && tw.phase==="rush") twEnAtk(v,n0);
       twFlint(v);
       if(e.traits.thorn && n0>0 && tw.phase==="rush"){ const n=twHurtMe(e.traits.thorn); if(n) twFloat(`🦔−${n}`,"me atk"); }   // トゲ
     }
@@ -7981,9 +7992,8 @@ function twHurtMe(n){
 function twApply(it, cd, q, sp, mul){
   const C=TW_CONF, k=it.a||it.m, M=C.marks[k], w=it.w, e=tw.enemy, ph=twPhase(e);
   const spAdd=sp?sp.add:0, spTxt=sp?` ${sp.nm}`:"", base=cd.keys*q*(1+spAdd)*mul*twML(k)*(twCh().typeMul||1);
-  if(e.traits.phases && ph===1 && k!=="atk"){ twPop(`${M.ic} 芯には効かない`,"time"); return; }   // 千年の芯 第1段
   if(k==="moon" && !cd.moonEnd){ tw.moon={ n:3, keys:0, miss:0 }; twFloat("🌕","me ic"); twPop("🌕 時が止まった! 言葉を3つ","time"); tw.moon.mul=mul; $("twPanel").classList.add("moonstop"); return; }   // 満月: 時を止めて3語
-  if(!M.atk) twFloat(M.ic, ["ice","poison","sleep"].includes(k) ? "ic" : "me ic");   // 印の演出: 自分にかかる印は自分の側に
+  if(!M.atk) twFloat(M.ic,"me ic");   // 印の演出: 自分にかかる印は自分の側に
   if(M.atk){
     let a=1+Math.min(twComboMax(), twComboStep()*Math.max(0,tw.combo-1));
     if(tw.hex>0){ tw.hex--; a*=2; }
@@ -7998,25 +8008,15 @@ function twApply(it, cd, q, sp, mul){
     if(k==="crit" && cd.miss>0){ twPop("💥 ミスで不発","time"); return; }
     const ch=Array.from((w.orig||w).k).length;
     let mm=M.mul;
-    if(k==="back") mm=M.lo+(M.hi-M.lo)*(1-tw.hp/tw.maxHp);
-    if(k==="bash"){ tw.blk+=M.g; mm=tw.blk*M.x*mul*twML(k)/Math.max(1,base); }
     if(k==="moon") mm = cd.miss>0 ? 0.1 : M.x;
-    if(k==="atk"){   // エンチャント: 攻撃の強さ
-      if(twEn("lucky") && Math.random()<twEnV("lucky")) mm*=3;
-      if(twEn("back")) mm*=1+twEnV("back")*(1-tw.hp/tw.maxHp);
-      if(twEn("axe")) mm*=1+twEn("axe")*(e.blk>0?1:0.2);
-    }
-    if(k==="lucky" && Math.random()<0.3+0.1*twMLv("lucky")) mm*=3;
-    if(k==="axe" && e.blk){ e.blk=0; twRenderEnemy(); }
+    const en=k==="atk"||TW_CONF.enAll, X=en?twEnHit():null; if(X) mm*=X.x;   // エンチャント: 攻撃の強さ
     if(tw.deb.awe) a*=0.75;   // 威圧
-    const hitV=base*mm*a+(twHitAdd()+(k==="atk"?twEnV("pierce"):0))*mul;
-    const dealt=twHit(hitV, (k==="lucky"&&mm>=M.mul*3||k==="atk"&&mm>=3?" 🍀×3":"")+spTxt, k==="atk"&&twEn("pierce")?"pierce":k);
-    if(k==="atk" && tw.phase==="rush") twEnAtk(hitV,dealt);
+    const hitV=base*mm*a+(twHitAdd()+(en?twEnV("pierce"):0))*mul;
+    const dealt=twHit(hitV, (X&&X.lk?" 🍀×3":"")+spTxt, en&&twEn("pierce")?"pierce":k);
+    if(en && tw.phase==="rush") twEnAtk(hitV,dealt);
     twFlint(hitV);
     if(k==="reckless" && tw.phase==="rush"){ twHurtMe(3); }
-    if(k==="fire" && tw.phase==="rush"){ e.burn.push({ d:Math.max(1,Math.round(hitV)), t:M.turns+twBurnAdd() }); twRenderEnemy(); }
     if(e.traits.thorn && dealt>0 && tw.phase==="rush"){ const n=twHurtMe(e.traits.thorn); if(n) twFloat(`🦔−${n}`,"me atk"); }   // トゲ
-    if(k==="drain" && dealt>0){ const h=Math.max(1,Math.round(dealt*M.rate)); tw.hp=Math.min(tw.maxHp,tw.hp+h); }
     return;
   }
   if(k==="blk"){ const v=Math.round(base*M.mul*(1+twEnV("reflect"))); tw.blk+=v; twPop(`🛡️ +${v}${spTxt}`,"blk");
@@ -8025,14 +8025,8 @@ function twApply(it, cd, q, sp, mul){
     if(twEn("ice")){ e.weak=Math.min(0.8,(e.weak||0)+twEnV("ice")); e.weakT=2; e.weakAt=e.actN||0; twRenderEnemy(); }
     if(twEn("bash")) twHit(v*twEnV("bash"),"","bash");
     return; }
-  if(k==="reflect"){ const v=Math.round(base*M.mul); tw.blk+=v; tw.reflect+=v; twPop(`🪞 +${v}${spTxt}`,"blk"); return; }
-  if(k==="wave"){ tw.wave+=Math.round(Math.max(2,cd.keys/4)*q*mul*twML(k)); twPop(`🌊 次の攻撃${tw.wave}回 +80%`,"time"); return; }
-  if(k==="poison"){ const v=Math.max(1,Math.round(cd.keys*M.v*q*mul*twML(k))); e.poison=(e.poison||0)+v; twPop(`🧪 毒 +${v}`,"heal"); twRenderEnemy(); return; }
-  if(k==="sleep"){ e.sleep=Math.min(M.max,(e.sleep||0)+M.v*cd.keys*mul*twML(k)*q); twPop(`💤 眠り ${Math.round(e.sleep*100)}%`,"blk"); twRenderEnemy(); return; }
-  if(k==="charge"){ const v=+(M.v*cd.keys*mul*twML(k)*q).toFixed(1); tw.charge=(tw.charge||0)+v; twPop(`🔋 次のラッシュ +${v}秒`,"time"); return; }
-  if(k==="root"){ const v=Math.round(base*M.mul); tw.blk+=v; tw.rootBlk+=v; twPop(`🌱 +${v}${spTxt}`,"blk"); return; }
-  if(k==="dew"){ const v=Math.max(1,Math.round(cd.keys*0.2*q*mul*twML(k))); tw.dew.push({ v, t:3 }); twPop(`🌙 3ラッシュ +${v}ずつ`,"heal"); return; }
   if(k==="heal"){ const v=Math.max(1,Math.round(base*M.mul*(1+twRel("honey")))), b=tw.hp;
+    if(e.traits.booze && tw.debs.drunk){ e.drunkLv=0; twDebDel("drunk"); $("twPanel").classList.remove("dr1","dr2","dr3","dr4"); twFloat("🍵 酔いがさめた","me heal"); twRenderEnemy(); }   // 大酒呑みの古樽
     if(twEn("sober")){ tw.maxHp+=twEnV("sober"); tw.hp+=twEnV("sober"); for(const x of TW_DRINKS) if(tw.debs[x]) twDebDel(x); $("twPanel").classList.remove("dr1","dr2","dr3","dr4","walk"); }
     tw.hp=Math.min(tw.maxHp,tw.hp+v); twPop(tw.hp>b?`✨ +${tw.hp-b}${spTxt}`:"✨ 体力は満タン","heal");
     if(twEn("dew")) tw.dew.push({ v:Math.max(1,Math.round(v*twEnV("dew"))), t:2 });
@@ -8048,24 +8042,13 @@ function twApply(it, cd, q, sp, mul){
     if(twEn("sleep")){ e.sleep=Math.min(0.9,(e.sleep||0)+twEnV("sleep")); twRenderEnemy(); }
     return;
   }
-  if(k==="ice"){ e.weak=Math.min(M.max,(e.weak||0)+M.v*cd.keys*mul*twML(k)*q); e.weakT=M.turns; e.weakAt=e.actN||0; twPop(`❄️ 敵の攻撃 −${Math.round(e.weak*100)}%`,"blk"); twRenderEnemy(); return; }
-  if(k==="chain"){ tw.chain=true; const nx=tw.q[1]; if(nx && !TW_SPECIAL[nx.m]) nx.m=nx.a = nx.quiz && !twCh().quizOnly ? nx.m : "atk"; twPop(`🔁 次は攻撃 ${twChainX()}倍`,"time"); return; }   // 次の語を攻撃の印にする
-  if(k==="ward"){
-    { const v=Math.round(base*M.blk); tw.blk+=v; twFloat(`🛡️+${v}`,"me blk"); }
-    const add=Math.min(3+twMLv("ward")-tw.ward, Math.max(1,Math.round(mul))); tw.ward+=Math.max(0,add);
-    const ks=Object.keys(tw.debs);   // かかっている妨害を1つ、すぐに消す
-    if(ks.length){ const x=ks[Math.floor(Math.random()*ks.length)]; twDebDel(x); twPop(`🧿 予防 ${tw.ward}・${(TW_DEB[x]||[x])[0]}が消えた`,"heal"); }
-    else twPop(`🧿 予防 ${tw.ward}(次の妨害を防ぐ)`,"heal");
-    twRenderTop(); return;
-  }
-  if(k==="sober"){
-    let n=0; for(const x of TW_DRINKS) if(tw.debs[x]){ twDebDel(x); n++; }
-    const h=Math.round(M.hp*mul); tw.hp=Math.min(tw.maxHp,tw.hp+h);   // 体力はいつも回復
-    if(n){ const v=Math.round((10+5*twMLv("sober"))*mul); tw.maxHp+=v; twPop(`🍵 酔いがさめた! 体力 +${h}・最大体力 +${v}`,"heal"); twFloat(`❤️+${v}`,"me heal"); }
-    else twPop(`🍵 体力 +${h}`,"heal");
-    const p=$("twPanel"); p.classList.remove("dr1","dr2","dr3","dr4","walk");
-    twRenderTop(); return;
-  }
+}
+/* エンチャント: 攻撃の倍率。幸運は当たったときだけ lk */
+function twEnHit(){
+  let x=1; const lk=twEn("lucky")>0 && Math.random()<twEnV("lucky"); if(lk) x*=3;
+  if(twEn("back")) x*=1+twEnV("back")*(1-tw.hp/tw.maxHp);
+  if(twEn("axe")) x*=1+twEn("axe")*(tw.enemy.blk>0?1:0.2);
+  return { x, lk };
 }
 /* エンチャント: 攻撃の印が当たったあと */
 function twEnAtk(hit,dealt){
@@ -8102,7 +8085,7 @@ function twHit(v, note, k){
   return n;
 }
 /* こちらの攻撃の演出: 印の色の斬撃 */
-const TW_SLASH={ pierce:"#e0f0ff", back:"#ff7a30", swing:"#ffd080", atk:"#fff2c8", fire:"#ff8a3a", drain:"#c070ff", crit:"#ffe040", aim:"#ff6a6a", moon:"#f0f0a0", axe:"#c0c8d8", lucky:"#7af07a", beat:"#ffb060", reckless:"#ff4060", eng:"#7ab8ff", fill:"#7ab8ff" };
+const TW_SLASH={ pierce:"#e0f0ff", swing:"#ffd080", atk:"#fff2c8", crit:"#ffe040", moon:"#f0f0a0", bash:"#c0c8d8", reckless:"#ff4060", eng:"#7ab8ff", fill:"#7ab8ff" };
 function twSlash(k, n){
   const box=$("twFoeFx"); if(!box) return;
   const sl=document.createElement("i"); sl.className="tw-slash"+(n>=40?" big":"");
@@ -8133,10 +8116,10 @@ function twKill(){
 }
 
 /* ---- 報酬・焚き火 ---- */
-/* エンチャントの路線: 部品2つと、エンチャント(ときどき印・印の強化)1つ */
+/* 部品2つと、エンチャント(ときどき印・印の強化)1つ */
 function twEnRewards(n, relics, newm, upm){
-  const no=twCh().noMarks||[], en=Object.keys(TW_ENCH).filter(k=>!no.includes(TW_ENCH[k].on)).map(k=>({ t:"ench", k }));
-  const rel=twWShuffle(relics,"r"), side=[]; let e2=twWShuffle(en,"m"), m2=twWShuffle(newm,"m"), u2=twWShuffle(upm,"m");
+  const no=twCh().noMarks||[], en=Object.keys(TW_ENCH).filter(k=>!no.includes(TW_ENCH[k].on) && !(twCh().noItems||[]).includes(k) && tw.marks[TW_ENCH[k].on].on).map(k=>({ t:"ench", k }));
+  const rel=twWShuffle(relics,"r"), side=[]; let e2=twWShuffle(en,"e"), m2=twWShuffle(newm,"m"), u2=twWShuffle(upm,"m");
   while(side.length<3){ const r=Math.random(), g = r<0.6 ? e2 : r<0.8 ? (m2.length?m2:e2) : (u2.length?u2:e2); if(!g.length) break; side.push(g.shift()); }
   const out=[]; for(let i=0;i<n;i++){ const g = i%3===2 ? (side.length?side:rel) : (rel.length?rel:side); if(g.length) out.push(g.shift()); }
   return out;
@@ -8144,40 +8127,35 @@ function twEnRewards(n, relics, newm, upm){
 /* エンチャントを付ける。2つ付いていたら、入れ替える相手を選ばせて true を返す */
 function twEnAdd(k){
   const g=tw.ench[TW_ENCH[k].on]; twDex("m",k);
-  if(g[k]){ g[k]++; return false; }
+  if(g[k]){ g[k]++; twDexLv("m",k,g[k]); return false; }
   if(Object.keys(g).length<TW_ENCH_MAX){ g[k]=1; return false; }
   tw.phase="enswap"; tw.enNew=k;
-  const M=TW_CONF.marks, on=TW_ENCH[k].on, opts=Object.keys(g).map(x=>({ t:"enout", k:x, v:{ ic:M[x].ic, nm:`${M[x].nm}${g[x]>1?` Lv${g[x]}`:""} を外す`, tag:`${M[on].nm}の印`, d:TW_ENCH[x].d(g[x]) } }));
-  opts.push({ t:"enout", k:"", v:{ ic:"↩️", nm:"付けない", tag:"", d:`${M[k].nm}をあきらめる` } });
-  twShowPick(`${M[on].nm}の印には、${TW_ENCH_MAX}つまで`, `${M[k].nm}を付ける代わりに、外すものを選ぶ`, opts); return true;
+  const M=TW_CONF.marks, E=TW_ENCH, on=E[k].on, opts=Object.keys(g).map(x=>({ t:"enout", k:x, v:{ ic:E[x].ic, nm:`${E[x].nm}${g[x]>1?` Lv${g[x]}`:""} を外す`, tag:`${M[on].nm}の印`, d:twEnD(x,g[x]) } }));
+  opts.push({ t:"enout", k:"", v:{ ic:"↩️", nm:"付けない", tag:"", d:`${E[k].nm}をあきらめる` } });
+  twShowPick(`${M[on].nm}の印には、${TW_ENCH_MAX}つまで`, `${E[k].nm}(${twEnD(k,1)})を付ける代わりに、外すものを選ぶ`, opts); return true;
 }
 function twRewardOpts(){
-  const C=TW_CONF, n=Math.min(6,3+twRel("key")+(twRel("twohead")?1:0)+(tw.enemy && tw.enemy.elite && tw.enemy.revealed?1:0)), cats=[];
-  const relics=Object.keys(C.relics).filter(k=>(!tw.relics[k] || C.relics[k].again) && twChOk(C.relics[k]) && (twRare("r",k)!=="l" || tw.floor>=3) && (k!=="spring" || tw.hp<tw.maxHp)).map(k=>({ t:"relic", k }));
-  const newm=Object.keys(C.marks).filter(k=>!tw.marks[k].on && !(twEnOn() && TW_ENCH[k]) && twChOk(C.marks[k]) && !(twCh().noMarks||[]).includes(k)).map(k=>({ t:"mark", k }));
+  const C=TW_CONF, n=Math.min(6,3+twRel("key")+(twRel("twohead")?1:0)+(tw.enemy && tw.enemy.elite && tw.enemy.revealed?1:0));
+  const relics=Object.keys(C.relics).filter(k=>(!tw.relics[k] || C.relics[k].again) && twChOk(C.relics[k]) && !(twCh().noItems||[]).includes(k) && (twRare("r",k)!=="l" || tw.floor>=3) && (k!=="spring" || tw.hp<tw.maxHp)).map(k=>({ t:"relic", k }));
+  const newm=Object.keys(C.marks).filter(k=>!tw.marks[k].on && twChOk(C.marks[k]) && !(twCh().noMarks||[]).includes(k)).map(k=>({ t:"mark", k }));
   const upm=Object.keys(C.marks).filter(k=>tw.marks[k].on).map(k=>({ t:"up", k }));
-  if(twEnOn()) return twEnRewards(n, relics, newm, upm);
-  for(const [g,kd] of [[relics,"r"],[newm,"m"],[upm,"m"]]) if(g.length) cats.push(twWShuffle(g,kd).reverse());   // pop で取るので、出やすいものを後ろに
-  const out=[]; let i=0;
-  twShuffle(cats);
-  while(out.length<n && cats.some(g=>g.length)){ const g=cats[i++%cats.length]; if(g.length) out.push(g.pop()); }
-  return out;
+  return twEnRewards(n, relics, newm, upm);
 }
 function twOptHTML(o){
   const C=TW_CONF;
   if(o.v) return o.v;   // 焚き火の選択肢は、見た目を持っている
   if(o.t==="relic"){ const R=C.relics[o.k], ra=twRare("r",o.k); return { ic:R.ic, nm:R.nm, tag:`部品・${TW_RARE_NM[ra]}`, rar:ra, d:twRelD(o.k,1) }; }
   if(o.t==="mark"){ const M=C.marks[o.k], ra=twRare("m",o.k); return { ic:M.ic, nm:`${M.nm}の印`, tag:`新しい印・${TW_RARE_NM[ra]}`, rar:ra, d:twMd(M)+"(次の戦闘から混ざる)" }; }
-  if(o.t==="ench"){ const E=TW_ENCH[o.k], M=C.marks[o.k], ra=twRare("m",o.k), l=tw.ench[E.on][o.k]||0; return { ic:M.ic, nm:`${M.nm}${l?` Lv${l}→${l+1}`:""}`, tag:`${C.marks[E.on].nm}に付ける・${TW_RARE_NM[ra]}`, rar:ra, d:E.d(l+1) }; }
-  if(o.t==="up"){ const M=C.marks[o.k]; return { ic:M.ic, nm:`${M.nm}の印を強く`, tag:"印の強化", d:`${twForgeTxt(M)}・出やすさ +30%(今 Lv${tw.marks[o.k].lv})` }; }
+  if(o.t==="ench"){ const E=TW_ENCH[o.k], ra=twRare("e",o.k), l=tw.ench[E.on][o.k]||0; return { ic:E.ic, nm:`${E.nm}${l?` Lv${l}→${l+1}`:""}`, tag:`${C.marks[E.on].nm}に付ける・${TW_RARE_NM[ra]}`, rar:ra, d:twEnD(o.k,l+1)+(l?"":twEnTag(E.on)) }; }
+  if(o.t==="up"){ const M=C.marks[o.k]; return { ic:M.ic, nm:`${M.nm}の印を強く`, tag:"印の強化", d:`${twForgeTxt(M)}・出やすさ +30%(今 Lv${tw.marks[o.k].lv})${twEnTag(o.k)}` }; }
   if(o.t==="boon"){ const B=C.boons[o.k]; return { ic:B.ic, nm:B.nm, tag:B.tag, d:B.d }; }
   return { ic:"?", nm:"?", tag:"", d:"" };
 }
 function twShowPick(title, sub, opts){
   tw.opts=opts; tw.sel=0;
-  twOv(`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="tw-now">${twNowHTML()}</div><div class="tw-picks">${opts.map((o,i)=>{ const h=twOptHTML(o); return `<button type="button" class="tw-pick${i===0?" sel":""}${h.rar?" rar-"+h.rar:""}" data-act="pick" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="tag">${h.tag}</span><span class="ic">${twIcon(h.ic)}</span><b>${h.nm}</b><span class="d">${h.d}</span></button>`; }).join("")}</div>
-    <p class="sub">${window.IS_MOBILE?"タップで選ぶ":`<span class="kbdh">1</span>〜<span class="kbdh">${opts.length}</span> か ←→ と <span class="kbdh">Enter</span> で選ぶ(クリックでも選べます)`} ・ <button type="button" class="tw-mini" data-act="info" tabindex="-1">今の印と部品 <span class="kbdh">Tab</span></button></p>`);
-  $("twOvBox").classList.add("wide");
+  twOv(`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="tw-now">${twNowHTML()}</div><div class="tw-picks${opts.length>6?" many":""}">${opts.map((o,i)=>{ const h=twOptHTML(o); return `<button type="button" class="tw-pick${i===0?" sel":""}${h.rar?" rar-"+h.rar:""}" data-act="pick" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="tag">${h.tag}</span><span class="ic">${twIcon(h.ic)}</span><b>${h.nm}</b><span class="d">${h.d}</span></button>`; }).join("")}</div>
+    <p class="sub">${window.IS_MOBILE?"タップで選ぶ":`<span class="kbdh">1</span>〜<span class="kbdh">${Math.min(9,opts.length)}</span> か ${opts.length>6?"←→↑↓":"←→"} と <span class="kbdh">Enter</span> で選ぶ(クリックでも選べます)`} ・ <button type="button" class="tw-mini" data-act="info" tabindex="-1">今の印と部品 <span class="kbdh">Tab</span></button></p>`);
+  $("twOvBox").classList.add("wide","pick");
 }
 /* 選ぶ画面に出す、今の自分(体力・ラッシュ・印と部品) */
 function twNowHTML(){
@@ -8210,12 +8188,18 @@ function twDbgEnd(won){
 }
 function twDbgDex(){ if(tw){ cancelAnimationFrame(tw.raf); tw.gen++; } tw=null; twRunClear(); twOv(""); twOpen(); twDexOpen("e"); }
 function twReward(){ if(tw.dbg) return twDbgEnd(true); tw.phase="reward"; tw.pickLeft=twRel("twohead"); tw.lastOpts=twRewardOpts(); twShowPick(`${tw.floor}階 突破! 報酬を${1+tw.pickLeft}つ`, "", tw.lastOpts); twRunSave("reward"); twRenderAll(); }
-function twPickMove(d){ if(!tw.opts) return; tw.sel=(tw.sel+d+tw.opts.length)%tw.opts.length; document.querySelectorAll("#twOvBox .tw-pick").forEach((b,i)=>b.classList.toggle("sel",i===tw.sel)); }
+function twPickMove(d){ if(!tw.opts) return; tw.sel=(tw.sel+d+tw.opts.length)%tw.opts.length; document.querySelectorAll("#twOvBox .tw-pick").forEach((b,i)=>{ b.classList.toggle("sel",i===tw.sel); if(i===tw.sel && d) b.scrollIntoView({ block:"nearest" }); }); }
+/* 上下: 札が何段かに並ぶとき、同じ列の上下へ */
+function twPickRow(d){
+  const B=[...document.querySelectorAll("#twOvBox .tw-pick")]; if(!B.length) return;
+  const n=B.filter(b=>Math.abs(b.offsetTop-B[0].offsetTop)<8).length;
+  if(n>=B.length) return twPickMove(d);
+  const t=tw.sel+d*n; if(t>=0 && t<B.length) twPickMove(d*n); else if(d>0 && tw.sel<B.length-1 && Math.floor(tw.sel/n)<Math.floor((B.length-1)/n)) twPickMove(B.length-1-tw.sel);
+}
 function twPick(i){
   if(!tw || !tw.opts || i<0 || i>=tw.opts.length) return;
   const o=tw.opts[i], C=TW_CONF; tw.opts=null;
   beep(880,.06,"square",.04); setTimeout(()=>beep(1320,.08,"square",.04),70);
-  if(tw.phase==="guide"){ tw.guideMark=o.k; twOv(""); return twReady(); }   // 導きの栞
   if(tw.phase==="reward"){
     if(o.t==="relic"){ tw.relics[o.k]=(tw.relics[o.k]||0)+1; twDex("r",o.k); twRelicGot(o.k); }
     else if(o.t==="mark"){ tw.marks[o.k].on=true; twDex("m",o.k); }
@@ -8240,7 +8224,7 @@ function twPick(i){
   }
   if(tw.phase==="forge"){
     if(o.k==="back") return twCamp();
-    if(o.t==="relic"){ tw.relics[o.k]++; twDexLv("r",o.k,tw.relics[o.k]); } else if(o.t==="enchf"){ tw.ench[TW_ENCH[o.k].on][o.k]++; } else { tw.marks[o.k].lv++; twDexLv("m",o.k,tw.marks[o.k].lv); }
+    if(o.t==="relic"){ tw.relics[o.k]++; twDexLv("r",o.k,tw.relics[o.k]); } else if(o.t==="enchf"){ tw.ench[TW_ENCH[o.k].on][o.k]++; twDexLv("m",o.k,twEnLv(o.k)); } else { tw.marks[o.k].lv++; twDexLv("m",o.k,tw.marks[o.k].lv); }
     return twCampDone();
   }
   if(tw.phase==="cull"){
@@ -8277,14 +8261,14 @@ function twForge(){
   tw.phase="forge";
   const C=TW_CONF, opts=[];
   for(const k of Object.keys(tw.relics)){ const R=C.relics[k], l=tw.relics[k]; if(R.max && l>=R.max) continue; opts.push({ t:"relic", k, v:{ ic:R.ic, nm:`${R.nm} Lv${l}→${l+1}`, tag:"部品", d:`<span class="now">今: ${twRelD(k,l)}</span><span class="up">鍛えると: ${twRelicUp(k,l)}</span>` } }); }
-  for(const k of Object.keys(C.marks)) if(tw.marks[k].on){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+1}`, tag:"印", d:twForgeTxt(M) } }); }
-  for(const k of twEnList()){ const l=twEn(k), M=C.marks[k]; if(l) opts.push({ t:"enchf", k, v:{ ic:M.ic, nm:`${M.nm} Lv${l}→${l+1}`, tag:`${C.marks[TW_ENCH[k].on].nm}に付いている`, d:TW_ENCH[k].d(l+1) } }); }
+  for(const k of Object.keys(C.marks)) if(tw.marks[k].on){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+1}`, tag:"印", d:twForgeTxt(M)+twEnTag(k) } }); }
+  for(const k of twEnList()){ const l=twEnLv(k), E=TW_ENCH[k]; if(l) opts.push({ t:"enchf", k, v:{ ic:E.ic, nm:`${E.nm} Lv${l}→${l+1}`, tag:`${C.marks[E.on].nm}に付いている`, d:`<span class="now">今: ${twEnD(k,l)}</span><span class="up">鍛えると: ${twEnD(k,l+1)}</span>` } }); }
   opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
   twShowPick("🔨 鍛える", "強くするものを1つ", opts);
 }
 function twCull(){
   tw.phase="cull";
-  const C=TW_CONF, opts=Object.keys(C.marks).filter(k=>k!=="atk" && tw.marks[k].on).map(k=>{ const M=C.marks[k]; return { t:"cullm", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"間引く", d:twMd(M) } }; });
+  const C=TW_CONF, opts=Object.keys(C.marks).filter(k=>k!=="atk" && tw.marks[k].on).map(k=>{ const M=C.marks[k]; return { t:"cullm", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"間引く", d:twMd(M)+(twEnOf(k).length?twEnTag(k)+`<span class="up">間引くと、付けたものも働かなくなる</span>`:"") } }; });
   opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
   twShowPick("✂️ 間引く", "出なくする印を1つ", opts);
 }
@@ -8495,7 +8479,7 @@ function twMoveTxt(m){
 }
 function twDexHTML(tab){
   const C=TW_CONF, dex=twLoad().dex||{}, g=dex[tab]||{};
-  const tabs=TW_DEX_TABS.map(([k,n])=>{ if(k==="c") return `<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="c">${n} ${TW_CHARA_KEYS.filter(twCharaOpen).length}/${TW_CHARA_KEYS.length}</span>`; const all=Object.keys(k==="e"?C.enemies:k==="m"?C.marks:C.relics).length; return `<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="${k}">${n} ${TW_CONF.dexAll?all:Object.keys(dex[k]||{}).length}/${all}</span>`; }).join("");
+  const tabs=TW_DEX_TABS.map(([k,n])=>{ if(k==="c") return `<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="c">${n} ${TW_CHARA_KEYS.filter(twCharaOpen).length}/${TW_CHARA_KEYS.length}</span>`; const all=Object.keys(k==="e"?C.enemies:k==="m"?Object.assign({},C.marks,TW_ENCH):C.relics).length; return `<span class="dt${k===tab?" on":""}" data-act="dexTab" data-v="${k}">${n} ${TW_CONF.dexAll?all:Object.keys(dex[k]||{}).length}/${all}</span>`; }).join("");
   let rows="";
   if(tab==="c"){   // キャラ: ドット絵・説明・解放・記録
     const L=twLoad(), cl=L.clears||{}, bb=L.bestBy||{};
@@ -8511,7 +8495,7 @@ function twDexHTML(tab){
       rows+=`<h3>${nm}</h3>`;
       for(const k of keys){ const E=C.enemies[k], o=g[k];
         if(!o && !TW_CONF.dexAll){ rows+=`<div class="dc lock"><div class="st"><span class="q">？</span></div><div class="tx"><b>？？？</b><p>まだ会っていない</p></div></div>`; continue; }
-        const tr=E.traits||{}, t=[]; if(tr.shell) t.push(twShellTxt(tr.shell,twDexFoeToe())); if(tr.curse) t.push(`🎋 呪い: ${twDexFoeToe()?"まちがえる":"ミスする"}たびに${tr.curse}ダメージ`); if(tr.lives) t.push("🍒 倒すと、もう1つ出てくる"); if(tr.phases) t.push("🌳 3段階: 攻撃の印しか効かない → すべての語が逆さま → ネジの詩で止め"); if(tr.booze) t.push("🍶 はじめから酔わされ、ターンごとに酔いが深まる(酔いざましの印がよく出る)"); t.push(...twPassiveTxt(tr,null));
+        const tr=E.traits||{}, t=[]; if(tr.shell) t.push(twShellTxt(tr.shell,twDexFoeToe())); if(tr.curse) t.push(`🎋 呪い: ${twDexFoeToe()?"まちがえる":"ミスする"}たびに${tr.curse}ダメージ`); if(tr.lives) t.push("🍒 倒すと、もう1つ出てくる"); if(tr.phases) t.push("🌳 3段階: エンチャントが効かない → すべての語が逆さま → ネジの詩で止め"); if(tr.booze) t.push("🍶 はじめから酔わされ、ターンごとに酔いが深まる(回復の印がよく出て、打つと酔いがさめる)"); t.push(...twPassiveTxt(tr,null));
         const uniq=[...new Set(E.moves.filter(m=>!["atk","blk","str","heal"].includes(m.k)).map(m=>{ const D=TW_DEB[m.k]; return m.k==="teiou"?`👑 ていおうざん: 守りを無視して断ち切る大技`:m.k==="mimic"?`👤 まね: ${m.v>=1?"与えたダメージをそのまま返す":`与えたダメージの${Math.round(m.v*100)}%を返す`}`:m.k==="steal"?`${TW_DEB.steal[0]}: 次のラッシュが${m.v}秒短くなる`:m.k==="drunk"?`${TW_DEB.drunk[0]}: ${TW_DEB.drunk[1]}`:D?`${D[0]}: ${D[1]}(${twDebLen(m.k)})`:twMoveTxt(m); }))];
         const all=[...uniq,...t];
         rows+=`<div class="dc${E.boss?" boss":""}"><div class="st${k==="core"?" forms":""}">${k==="core" ? `<button type="button" class="cf-a" data-act="coreForm" data-v="-1" tabindex="-1">◀</button><span class="fm"><span class="px art-core"><span class="core-f core-f${twCoreForm}">${twPixHTML("core"+twCoreForm)}${twCoreForm>1?'<i class="cglow"></i>':""}</span></span><small>第${twCoreForm}段 / 3</small></span><button type="button" class="cf-a" data-act="coreForm" data-v="1" tabindex="-1">▶</button>` : twFoeHTML({ key:k, ic:E.ic, boss:!!E.boss, elite:"" })}</div><div class="tx"><b>${E.nm}${E.boss?" <small>ぬし</small>":""}${E.guest?" <small>ゲスト</small>":""}</b>${TW_CONF.dexAll?`<button type="button" class="tw-dbgf" data-act="dbgFight" data-v="${k}" tabindex="-1">⚔ 戦う</button>`:""}<p>${TW_LORE[k]||""}</p>${all.length?`<ul>${all.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<ul><li>とくべつな行動はない。攻撃と守りで、まっすぐ向かってくる</li></ul>`}<span class="n">${o?`会った ${o.met||0} ・ 倒した ${o.beat||0}${o.elite?` ・ じまん ${o.elite}`:""}`:"(試作のため図鑑を全部見せています)"}</span></div></div>`;
@@ -8519,22 +8503,23 @@ function twDexHTML(tab){
     }
   }else{
     /* 印・部品: レア度ごとに、カードで並べる。キャラ限定は別の棚 */
-    const isM=tab==="m", all=isM?C.marks:C.relics, kd=isM?"m":"r";
+    const isM=tab==="m", all=isM?Object.assign({},C.marks,TW_ENCH):C.relics;
+    const rk=k=>isM ? TW_ENCH[k]?"e":"m" : "r";
     const shelf=(nm,keys,note)=>{ if(!keys.length) return ""; let h=`<h3>${nm}${note?` <small>${note}</small>`:""}</h3><div class="tw-cards">`;
-      for(const k of keys){ const X=all[k], o=g[k], ra=twRare(kd,k), open=o||TW_CONF.dexAll;
+      for(const k of keys){ const X=all[k], o=g[k], ra=twRare(rk(k),k), open=o||TW_CONF.dexAll;
         if(!open){ h+=`<div class="dk lock rar-${ra}"><span class="rb">${TW_RARE_NM[ra]}</span><span class="ic">？</span><b>？？？</b><p>まだ手に入れていない</p></div>`; continue; }
         const ch=X.ch?`<span class="cb">${TW_CONF.charas[X.ch].ic} ${TW_CONF.charas[X.ch].nm}限定</span>`:"";
-        const E=isM && twEnOn() && TW_ENCH[k];
-        const desc=E ? E.d(1) : isM ? (twDexToe ? twMd(X,true,true) : X.d) : twRelD(k,1,twDexToe), up=E ? `Lv2: ${E.d(2)}` : isM ? `鍛えると: ${twForgeTxt(X)}` : `鍛えると: ${twRelicUp(k,1,twDexToe)}`;
+        const E=isM && TW_ENCH[k];
+        const desc=E ? twEnD(k,1,twDexToe) : isM ? (twDexToe ? twMd(X,true,true) : X.d) : twRelD(k,1,twDexToe), up=E ? `Lv2: ${twEnD(k,2,twDexToe)}` : isM ? `鍛えると: ${twForgeTxt(X)}` : `鍛えると: ${twRelicUp(k,1,twDexToe)}`;
         h+=`<div class="dk rar-${ra}"><span class="rb">${TW_RARE_NM[ra]}</span>${ch}<span class="ic">${twIcon(X.ic)}</span><b>${X.nm}${E?`<small>(${C.marks[E.on].nm}に付ける)</small>`:isM?"の印":""}</b><p>${desc}</p><p class="up">${up}</p>`
           +`<span class="n">${o?`手に入れた ${o.got||0}回${o.lv?` ・ いちばん鍛えた Lv${o.lv}`:""}`:"まだ手に入れていない(試作のため見せています)"}${isM&&X.base?" ・ はじめから混ざる":""}</span></div>`; }
       return h+"</div>"; };
     const ks=Object.keys(all); let plain=ks.filter(k=>!all[k].ch);
     if(TW_CONF.dexAll) rows+=`<div class="tw-dtoe"><button type="button" class="dt${twDexToe?"":" on"}" data-act="dexToe" data-v="0" tabindex="-1">打つキャラの文</button><button type="button" class="dt${twDexToe?" on":""}" data-act="dexToe" data-v="1" tabindex="-1">🎓 TOEくんの文</button><small>試作のため</small></div>`;
     if(isM && twDexToe) rows+=`<p class="tw-dnote">🎓 問題の点数は、1問ごとに 12+階×1.5(1階で14、5階で20、10階で27)</p>`;
-    if(isM && twEnOn()) plain=plain.filter(k=>!TW_ENCH[k]);
-    rows+=shelf("🔰 スターター", plain.filter(k=>twRare(kd,k)==="s"))+shelf("🥉 ふつう", plain.filter(k=>twRare(kd,k)==="c"))+shelf("🥈 レア", plain.filter(k=>twRare(kd,k)==="r"))+shelf("🥇 伝説", plain.filter(k=>twRare(kd,k)==="l"), isM?"":"3階から")
-      +(isM && twEnOn() ? ["atk","blk","time","heal"].map(on=>shelf(`✨ ${C.marks[on].nm}の印に付けるもの`, ks.filter(k=>TW_ENCH[k]&&TW_ENCH[k].on===on), "2つまで")).join("") : "")
+    if(isM) plain=plain.filter(k=>!TW_ENCH[k]);
+    rows+=shelf("🔰 スターター", plain.filter(k=>twRare(rk(k),k)==="s"))+shelf("🥉 ふつう", plain.filter(k=>twRare(rk(k),k)==="c"))+shelf("🥈 レア", plain.filter(k=>twRare(rk(k),k)==="r"))+shelf("🥇 伝説", plain.filter(k=>twRare(rk(k),k)==="l"), isM?"":"3階から")
+      +(isM ? ["atk","blk","time","heal"].map(on=>shelf(`✨ ${C.marks[on].nm}の印に付けるもの`, ks.filter(k=>TW_ENCH[k]&&TW_ENCH[k].on===on), "2つまで")).join("") : "")
       +shelf("🎓 キャラ限定", ks.filter(k=>all[k].ch), "そのキャラで登るときだけ出る");
   }
   return `<h2>📖 タワー図鑑</h2><div class="tw-dtabs">${tabs}</div><div class="tw-dex">${rows}</div><p class="sub"><span class="kbdh">←</span><span class="kbdh">→</span> 切り替え</p><div class="tw-backrow"><button type="button" class="tw-back" data-act="dexClose" tabindex="-1">← もどる <span class="kbdh">Esc</span></button></div>`;
@@ -8570,17 +8555,15 @@ function twMarkOdds(){
 }
 function twKitHTML(full){
   const C=TW_CONF, odds=twMarkOdds();
+  const enRow=on=>twEnOf(on).map(k=>`<div class="kr sub"><span class="ic">${twIcon(TW_ENCH[k].ic)}</span><b>${TW_ENCH[k].nm}${twEnLv(k)>1?` Lv${twEnLv(k)}`:""}</b><span class="od"></span><span class="d">${twEnD(k,twEnLv(k))}</span></div>`).join("");
   const marks=Object.keys(C.marks).filter(k=>tw.marks[k].on).map(k=>{ const M=C.marks[k], l=tw.marks[k].lv;
-    return full ? `<div class="kr"><span class="ic">${twIcon(M.ic)}</span><b>${M.nm}${l?` Lv${l}`:""}</b><span class="od">${Math.round(odds[k]*100)}%</span><span class="d">${twMd(M)}${l?`(${twForgeTxt(M,l)})`:""}</span></div>`
-      : `<span class="ki" title="${M.nm}${l?" Lv"+l:""}: ${twMd(M)}">${twIcon(M.ic)}${l?`<sup>${l}</sup>`:""}</span>`; }).join("");
+    return full ? `<div class="kr"><span class="ic">${twIcon(M.ic)}</span><b>${M.nm}${l?` Lv${l}`:""}</b><span class="od">${Math.round(odds[k]*100)}%</span><span class="d">${twMd(M)}${l?`(${twForgeTxt(M,l)})`:""}</span></div>${enRow(k)}`
+      : `<span class="ki" title="${M.nm}${l?" Lv"+l:""}: ${twMd(M)}${twEnOf(k).map(x=>`&#10;${TW_ENCH[x].nm}: ${twEnD(x,twEnLv(x))}`).join("")}">${twIcon(M.ic)}${l?`<sup>${l}</sup>`:""}${twEnOf(k).length?`<span class="en">${twEnIcs(k)}</span>`:""}</span>`; }).join("");
   const rel=Object.keys(tw.relics).map(k=>{ const R=C.relics[k], l=tw.relics[k];
     return full ? `<div class="kr"><span class="ic">${twIcon(R.ic)}</span><b>${R.nm}${l>1?(R.again?` ×${l}`:` Lv${l}`):""}</b><span class="od"></span><span class="d">${twRelD(k,l)}</span></div>`
       : `<span class="ki rel" title="${R.nm}: ${twRelD(k,l)}">${twIcon(R.ic)}${l>1?`<sup>${l}</sup>`:""}</span>`; }).join("");
-  const ens=twEnOn() ? twEnList().map(k=>{ const M=C.marks[k], l=twEn(k), on=C.marks[TW_ENCH[k].on];
-    return full ? `<div class="kr"><span class="ic">${twIcon(M.ic)}</span><b>${M.nm}${l>1?` Lv${l}`:""}</b><span class="od">${on.nm}</span><span class="d">${TW_ENCH[k].d(l)}</span></div>`
-      : `<span class="ki" title="${on.nm}に ${M.nm}: ${TW_ENCH[k].d(l)}">${twIcon(M.ic)}${l>1?`<sup>${l}</sup>`:""}</span>`; }).join("") : "";
-  if(full) return `<h3>印(どの語にどれが付くか)</h3>${marks}${twEnOn()?`<h3>エンチャント(1つの印に${TW_ENCH_MAX}つまで)</h3>${ens||'<p class="sub">まだありません</p>'}`:""}<h3>部品</h3>${rel||'<p class="sub">まだありません</p>'}<p class="sub">ラッシュ ${tw.rushBase+twRelSum("sec")}秒 ・ 最大体力 ${tw.maxHp}</p>`;
-  return `<span class="kl">印</span>${marks}${ens?`<span class="kl">付</span>${ens}`:""}<span class="kl">部品</span>${rel||'<span class="kn">なし</span>'}<span class="kl">⌛${tw.rushBase+twRelSum("sec")}秒</span>`;
+  if(full) return `<h3>印と、付けたエンチャント</h3>${marks}<h3>部品</h3>${rel||'<p class="sub">まだありません</p>'}<p class="sub">ラッシュ ${tw.rushBase+twRelSum("sec")}秒 ・ 最大体力 ${tw.maxHp}</p>`;
+  return `<span class="kl">印</span>${marks}<span class="kl">部品</span>${rel||'<span class="kn">なし</span>'}<span class="kl">⌛${tw.rushBase+twRelSum("sec")}秒</span>`;
 }
 function twInfo(on){
   if(!tw) return;
@@ -8620,7 +8603,7 @@ function twRenderEnemy(){
   if($("twEIc").dataset.k!==ak){ $("twEIc").innerHTML=twFoeHTML(Object.assign({},e,{ elite:shown })); $("twEIc").dataset.k=ak; } $("twEName").innerHTML=(shown?`<span class="epi">${TW_ELITE[shown].ic} ${TW_ELITE[shown].pre}</span>`:"")+escH(e.nm)+(e.boss?"(ぬし)":"");
   $("twEnemy").classList.toggle("boss",!!e.boss);
   $("twEHp").textContent=e.hp; $("twEHpMax").textContent=e.max;
-  const tr=[]; if(e.traits.shell) tr.push(twCh().quizOnly?`🛞 殻(${TW_SHELL_EN}文字未満の英単語は半分)`:`🛞 殻(${e.traits.shell}文字未満は半分)`); if(e.traits.curse) tr.push(`🎋 呪い(${twCh().quizOnly?"まちがい":"ミス"}で${e.traits.curse}ダメージ)`); if(e.lives>1) tr.push("🍒 もう1つ控えている"); if(e.traits.phases) tr.push(TW_PHASE[twPhase(e)]); if(e.traits.booze) tr.push(`🍶 酔い ${e.drunkLv}/4`);
+  const tr=[]; if(e.traits.shell) tr.push(twCh().quizOnly?`🛞 殻(${TW_SHELL_EN}文字未満の英単語は半分)`:`🛞 殻(${e.traits.shell}文字未満は半分)`); if(e.traits.curse) tr.push(`🎋 呪い(${twCh().quizOnly?"まちがい":"ミス"}で${e.traits.curse}ダメージ)`); if(e.lives>1) tr.push("🍒 もう1つ控えている"); if(e.traits.phases) tr.push(TW_PHASE[twPhase(e)]); if(e.traits.booze) tr.push(`🍶 酔い ${e.drunkLv}/4(回復の印でさめる)`);
   if(shown) tr.push(`${TW_ELITE[shown].ic} ${TW_ELITE[shown].nm}(${TW_ELITE[shown].d}・倒すと報酬+1)`);
   for(const t of twPassiveTxt(e.traits, e)) tr.push(t);
   if(e.burn.length) tr.push(`🔥 焼け ${e.burn.reduce((a,b)=>a+b.d,0)}`);
@@ -8633,7 +8616,7 @@ function twRenderEnemy(){
 function twRenderHelp(){
   const sb=$("twSkipBtn"); if(sb) sb.hidden = !(window.IS_MOBILE && tw && tw.phase==="rush");   // スマホ: Space の代わりのボタン
   $("twHelp").innerHTML = !tw ? "&nbsp;"
-    : tw.phase==="ready" ? `<span class="kbdh">Enter</span> ラッシュ開始 ・ <span class="kbdh">Tab</span> 印と部品`
+    : tw.phase==="ready" ? `${twGuideOn()?`<span class="kbdh">←</span><span class="kbdh">→</span> 最初の印 ・ `:""}<span class="kbdh">Enter</span> ラッシュ開始 ・ <span class="kbdh">Tab</span> 印と部品`
     : tw.phase==="rush" ? `${twCh().quizOnly?"数字キーかタップで答える":"打ち続ける"} ・ <span class="kbdh">Space</span> 飛ばす(${twRel("feather")?"時間は減らない":"−"+TW_CONF.skipCost+"秒"})`
     : "&nbsp;";
 }
@@ -8702,8 +8685,8 @@ function twKey(e){
   if(k==="Tab" && tw.phase!=="rush"){ twInfo(true); return; }
   if(tw.opts){   // 報酬・焚き火の選択
     if(/^[1-9]$/.test(k)){ e.preventDefault(); twPick(+k-1); return; }
-    if(k==="ArrowLeft"||k==="ArrowUp"){ e.preventDefault(); twPickMove(-1); return; }
-    if(k==="ArrowRight"||k==="ArrowDown"){ e.preventDefault(); twPickMove(1); return; }
+    if(k==="ArrowLeft"||k==="ArrowRight"){ e.preventDefault(); twPickMove(k==="ArrowRight"?1:-1); return; }
+    if(k==="ArrowUp"||k==="ArrowDown"){ e.preventDefault(); twPickRow(k==="ArrowDown"?1:-1); return; }
     if(k==="Enter"){ e.preventDefault(); twPick(tw.sel); return; }
     if(k==="Escape"){ e.preventDefault(); if(tw.phase==="forge"||tw.phase==="cull") twCamp(); else twQuit(); return; }
     return;
@@ -8713,7 +8696,13 @@ function twKey(e){
   if(tw.phase==="morph"){ if(k==="Enter"){ e.preventDefault(); twSkipMorph(); } return; }
   if(tw.phase==="enemy"){ if(k==="Enter"){ e.preventDefault(); twSkipEnemy(); } return; }
   if(tw.phase==="dbg"){ if(k==="Enter"){ e.preventDefault(); twDebugFight(tw.dbg); } return; }
-  if(tw.phase==="ready"){ if(k==="Enter"){ e.preventDefault(); twRushStart(); } return; }
+  if(tw.phase==="ready"){
+    if(k==="Enter"){ e.preventDefault(); twRushStart(); }
+    else if(twGuideOn()){   // 導きの栞
+      if(/^[1-9]$/.test(k)){ e.preventDefault(); twGuideSet(twGuideKs()[+k-1]); }
+      else if(k==="ArrowLeft"||k==="ArrowRight"){ e.preventDefault(); twGuideMove(k==="ArrowRight"?1:-1); }
+    }
+    return; }
   if(tw.phase!=="rush" || !tw.cur) return;
   if(k===" "){ e.preventDefault(); if(!e.repeat) twSkip(); return; }
   if(tw.cur.quiz){ if(/^[1-9]$/.test(k)){ e.preventDefault(); twAnswer(+k-1); } return; }   // 英語の問題は数字で答える
@@ -8753,7 +8742,7 @@ $("twSkipBtn").addEventListener("click",()=>twSkip());
 $("twOv").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twRomaji").addEventListener("click",ev=>{ const b=ev.target.closest && ev.target.closest("[data-act]"); if(b) twAct(b.dataset.act,b.dataset.v); });
 $("twKit").addEventListener("click",()=>{ if(tw && tw.phase!=="rush") twInfo(true); });
-$("twPanel").addEventListener("click",ev=>{ if(ev.target.closest && ev.target.closest("[data-act]")) return; if(tw && tw.phase==="ready") twRushStart(); else if(tw && tw.phase==="morph") twSkipMorph(); else if(tw && tw.phase==="enemy") twSkipEnemy(); });
+$("twPanel").addEventListener("click",ev=>{ const g=ev.target.closest && ev.target.closest("[data-act]"); if(g){ if(g.dataset.act==="gm") twGuideSet(g.dataset.v); return; } if(tw && tw.phase==="ready") twRushStart(); else if(tw && tw.phase==="morph") twSkipMorph(); else if(tw && tw.phase==="enemy") twSkipEnemy(); });
 if(TW_ON){ const g=$("twGroup"); if(g) g.hidden=false; }   // スマホでは TOEくん(英語の問題だけ)で遊べる
 $("twBtn") && $("twBtn").addEventListener("click",()=>twOpen());
 
