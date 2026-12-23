@@ -7142,11 +7142,11 @@ const TW_ENCH={
   reflect: { nm:"反射", ic:"🪞", on:"blk", v:1.2, d:l=>`守りの印の守りが ${120*l}% 増える。その守りで受けた攻撃は、そのまま敵に返す` },
   root: { nm:"根", ic:"🌱", on:"blk",  v:0.5,  d:l=>`守りの印で得た守りの ${50*l}% が、次のラッシュにも残る` },
   bash: { nm:"盾殴り", ic:"🪨", on:"blk", v:2.7, d:l=>`守りの印を打つと、得た守りの ${270*l}% のダメージも与える` },
-  ice: { nm:"氷", ic:"❄️", on:"blk", v:0.2, d:l=>`守りの印を打つと、2ターンのあいだ敵の攻撃が ${20*l}% 弱くなる(最大80%)` },
+  ice: { nm:"氷", ic:"❄️", on:"blk", v:0.2, max:4, d:l=>`守りの印を打つと、2ターンのあいだ敵の攻撃が ${20*l}% 弱くなる(最大80%)` },
   charge: { nm:"ため", ic:"🔋", on:"time", v:1.2, d:l=>`時間の印で増えた時間の ${120*l}% が、次のラッシュにも足される` },
   wave: { nm:"波", ic:"🌊", on:"time", v:1,    d:l=>`時間の印を打つと、このあとの攻撃 ${1+l}回が +80%` },
   chain: { nm:"連鎖", ic:"🔁", on:"time", v:1.5, d:l=>`時間の印を打つと、次の語の効果が ${1+1.5*l}倍` },
-  sleep: { nm:"眠り", ic:"💤", on:"time", v:0.8, d:l=>`時間の印を打つと、敵が次の行動をとばす確率が ${80*l}% 上がる(最大90%)` },
+  sleep: { nm:"眠り", ic:"💤", on:"time", max:3, val:l=>0.55+0.15*l, d:l=>`時間の印を打つと、敵が次の行動をとばす確率が ${Math.min(100,55+15*l)}% 上がる` },
   dew: { nm:"夜露", ic:"🌙", on:"heal", v:0.6,  d:l=>`回復の印を打つと、次の2ラッシュのはじめにも、回復量の ${60*l}% だけ回復する` },
   ward: { nm:"予防", ic:"🧿", on:"heal", v:15, d:l=>`回復の印を打つと、守り +${15*l}。妨害を1つ消し、次の妨害を1つ防ぐ` },
   sober: { nm:"酔いざまし", ic:"🍵", on:"heal", v:4, d:l=>`回復の印を打つたび、最大体力 +${4*l}(体力も同じだけ回復する)。お酒の妨害も消える` },
@@ -7161,7 +7161,8 @@ const twEnD = (k,l,toe) => { const d=TW_ENCH[k].d(l); return (toe!=null?toe:twCh
 const twEnTag = on => { const ks=twEnOf(on); return ks.length ? `<span class="en">付いている: ${ks.map(k=>`${twIcon(TW_ENCH[k].ic)} ${TW_ENCH[k].nm}${twEnLv(k)>1?` Lv${twEnLv(k)}`:""}`).join("・")}</span>` : ""; };
 const twEnIcs = on => twEnOf(on).map(k=>`${twIcon(TW_ENCH[k].ic)}${twEnLv(k)>1?`<sup>${twEnLv(k)}</sup>`:""}`).join("");
 const twEnList = () => tw && tw.ench ? Object.values(tw.ench).flatMap(o=>Object.keys(o)) : [];
-const twEnV = k => TW_ENCH[k].v*twEn(k);
+const twEnV = k => { const E=TW_ENCH[k], l=twEn(k); return l ? E.val ? E.val(l) : E.v*l : 0; };
+const twEnMax = k => !!TW_ENCH[k].max && twEnLv(k)>=TW_ENCH[k].max;   // もう強くならない
 
 function twShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 /* 語録を文字数の順に並べて、TW_CONF.tiers 段に分ける(よみがなの長さで数える) */
@@ -8062,7 +8063,7 @@ function twApply(it, cd, q, sp, mul){
     if(twEn("charge")) tw.charge=(tw.charge||0)+ +(v*twEnV("charge")).toFixed(1);
     if(twEn("wave")) tw.wave+=1+twEn("wave");
     if(twEn("chain")) tw.chain=1+twEnV("chain");
-    if(twEn("sleep")){ e.sleep=Math.min(0.9,(e.sleep||0)+twEnV("sleep")); twRenderEnemy(); }
+    if(twEn("sleep")){ e.sleep=Math.min(1,(e.sleep||0)+twEnV("sleep")); twRenderEnemy(); }
     return;
   }
 }
@@ -8141,7 +8142,7 @@ function twKill(){
 /* ---- 報酬・焚き火 ---- */
 /* 部品2つと、エンチャント(ときどき印・印の強化)1つ */
 function twEnRewards(n, relics, newm, upm){
-  const no=twCh().noMarks||[], en=Object.keys(TW_ENCH).filter(k=>!no.includes(TW_ENCH[k].on) && !(twCh().noItems||[]).includes(k) && tw.marks[TW_ENCH[k].on].on).map(k=>({ t:"ench", k }));
+  const no=twCh().noMarks||[], en=Object.keys(TW_ENCH).filter(k=>!no.includes(TW_ENCH[k].on) && !(twCh().noItems||[]).includes(k) && tw.marks[TW_ENCH[k].on].on && !twEnMax(k)).map(k=>({ t:"ench", k }));
   const rel=twWShuffle(relics,"r"), side=[]; let e2=twWShuffle(en,"e"), m2=twWShuffle(newm,"m"), u2=twWShuffle(upm,"m");
   while(side.length<3){ const r=Math.random(), g = r<0.6 ? e2 : r<0.8 ? (m2.length?m2:e2) : (u2.length?u2:e2); if(!g.length) break; side.push(g.shift()); }
   const out=[]; for(let i=0;i<n;i++){ const g = i%3===2 ? (side.length?side:rel) : (rel.length?rel:side); if(g.length) out.push(g.shift()); }
@@ -8285,7 +8286,7 @@ function twForge(){
   const C=TW_CONF, opts=[];
   for(const k of Object.keys(tw.relics)){ const R=C.relics[k], l=tw.relics[k]; if(R.max && l>=R.max) continue; opts.push({ t:"relic", k, v:{ ic:R.ic, nm:`${R.nm} Lv${l}→${l+1}`, tag:"部品", d:`<span class="now">今: ${twRelD(k,l)}</span><span class="up">鍛えると: ${twRelicUp(k,l)}</span>` } }); }
   for(const k of Object.keys(C.marks)) if(tw.marks[k].on){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+1}`, tag:"印", d:twForgeTxt(M)+twEnTag(k) } }); }
-  for(const k of twEnList()){ const l=twEnLv(k), E=TW_ENCH[k]; if(l) opts.push({ t:"enchf", k, v:{ ic:E.ic, nm:`${E.nm} Lv${l}→${l+1}`, tag:`${C.marks[E.on].nm}に付いている`, d:`<span class="now">今: ${twEnD(k,l)}</span><span class="up">鍛えると: ${twEnD(k,l+1)}</span>` } }); }
+  for(const k of twEnList()){ const l=twEnLv(k), E=TW_ENCH[k]; if(l && !twEnMax(k)) opts.push({ t:"enchf", k, v:{ ic:E.ic, nm:`${E.nm} Lv${l}→${l+1}`, tag:`${C.marks[E.on].nm}に付いている`, d:`<span class="now">今: ${twEnD(k,l)}</span><span class="up">鍛えると: ${twEnD(k,l+1)}</span>` } }); }
   opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
   twShowPick("🔨 鍛える", "強くするものを1つ", opts);
 }
