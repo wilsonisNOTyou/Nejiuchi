@@ -6950,24 +6950,24 @@ const TW_CONF = {
     moss:    { nm:"苔の包帯",     ic:"🩹", d:l=>`敵を倒すたびに体力 +${5*l}` },
     metro:   { nm:"メトロノーム", ic:"🎵", d:l=>`ノーミスで打ち続けたときの攻撃のボーナスが、1語ごとに +${5+2*l}%、最大 +${100+50*l}% になる`, dt:l=>`正解が続いたときの攻撃のボーナスが、1問ごとに +${5+2*l}%、最大 +${100+50*l}% になる。まちがえても、続いた数が半分残る` },
     oil:     { nm:"錆止め油",     ic:"🧴", d:l=>`毎ラッシュ、最初の${l+2}回のミスを数えない`, dt:l=>`毎ラッシュ、最初の${l>1?l+"回の":""}まちがいは、もう一度選び直せる` },
-    gsand:   { nm:"金の砂",       ic:"🏺", d:l=>`時間の印の効果 +${60*l}%` },
-    feather: { nm:"渡り鳥の羽",   ic:"🪶", max:1, sec:0.5, d:l=>`ラッシュ +0.5秒。Space で飛ばしても時間が減らない`, dt:l=>`ラッシュ +0.5秒。問題を飛ばしても時間が減らない`, up:l=>"鍛えられない" },
+    gsand:   { nm:"金の砂",       ic:"🏺", d:l=>`時間の印の効果 +${120*l}%` },
+    feather: { nm:"渡り鳥の羽",   ic:"🪶", max:1, sec:1, d:l=>`ラッシュ +1秒。Space で飛ばしても時間が減らない`, dt:l=>`ラッシュ +1秒。問題を飛ばしても時間が減らない`, up:l=>"鍛えられない" },
     cup:     { nm:"千鳥足の杯",   ic:"🍶", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。酔っているあいだは、さらに守り +${8*l}、攻撃 +${20*l}%` },
-    flute:   { nm:"巻き舌の笛",   ic:"🎺", d:l=>`ら行の入った語を打ち切ると、力 +1。この登頂のあいだずっと続く。1回の戦闘に${l+1}回まで`, dt:l=>`r の入った英単語に正解すると、力 +1。この登頂のあいだずっと続く。1回の戦闘に${l+1}回まで` },
-    rclock:  { nm:"逆さ時計",     ic:"rclock", d:l=>`6語に1語くらい、語がさかさまになる。さかさまの語の威力 ×${(2+0.5*l).toFixed(1)}`, dt:l=>`逆引きの問題の威力 ×${(1.25+0.25*l).toFixed(2).replace(/0$/,"")}` },
+    flute:   { nm:"巻き舌の笛",   ic:"🎺", d:l=>`ら行の入った語を打ち切ると、力 +1。この登頂のあいだずっと続く。1回の戦闘に${l+2}回まで`, dt:l=>`r の入った英単語に正解すると、力 +1。この登頂のあいだずっと続く。1回の戦闘に${l+2}回まで` },
+    rclock:  { nm:"逆さ時計",     ic:"rclock", d:l=>`6語に1語くらい、語がさかさまになる。さかさまの語の威力 ×${(2.5+0.5*l).toFixed(1).replace(".0","")}`, dt:l=>`逆引きの問題の威力 ×${(1.5+0.25*l).toFixed(2).replace(/0$/,"")}` },
     twin:    { nm:"双子のネジ",   ic:"twin", d:l=>`${Math.max(3,7-l)}語ごとに、次の語の効果が2回出る(ラッシュが変わっても数え続ける)`, dt:l=>`${Math.max(3,7-l)}問正解するごとに、次の正解の効果が2回出る(ラッシュが変わっても数え続ける)` },
     key:     { nm:"古い鍵",       ic:"🗝️", d:l=>`報酬の選択肢が ${3+l}つになり、レアと伝説が2倍出やすくなる` },
-    scope:   { nm:"遠眼鏡",       ic:"🔭", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。敵の次の行動の、${l>1?"その次と、そのまた次":"その次"}まで見える` },
-    whet:    { nm:"砥石",         ic:"🔪", d:l=>`攻撃の語のダメージ +${2*l}` },
+    scope:   { nm:"遠眼鏡",       ic:"🔭", grd:4, d:l=>`ラッシュのはじめに守り +${4*l}。敵の次の行動の、${l>1?"その次と、そのまた次":"その次"}まで見える` },
+    whet:    { nm:"砥石",         ic:"🔪", d:l=>`攻撃の語のダメージ +${4*l}` },
     flint:   { nm:"火打ち石",     ic:"🎇", d:l=>`ラッシュ最初の攻撃で敵が焼ける。3ターン、敵の番ごとに${12*l}%のダメージ。火のエンチャントは +${l+1}ターン` },
     honey:   { nm:"蜜の壺",       ic:"🫙", d:l=>`回復の印の効果 +${100*l}%` },
     lantern: { nm:"夜光茸の灯り", ic:"🏮", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。霧・胞子・かじるの妨害がかからない` },
     compass: { nm:"方位磁石",     ic:"🧭", sec:1, d:l=>`ラッシュ +${l}秒。さかさま・鏡写し・入れ替えの妨害がかからない` },
     earplug: { nm:"耳栓",         ic:"🦻", sec:0.5, d:l=>`ラッシュ +${0.5*l}秒。早口・時間どろぼう・時計の早回しの妨害がかからない` },
-    awl:     { nm:"千枚通し",     ic:"📌", hit:4, d:l=>`攻撃の語のダメージ +${4*l}。敵の守りの ${Math.min(90,40+20*l)}% を無視する` },
+    awl:     { nm:"千枚通し",     ic:"📌", hit:7, d:l=>`攻撃の語のダメージ +${7*l}。敵の守りの ${Math.min(90,40+20*l)}% を無視する` },
     charm:   { nm:"お守り",       ic:"📿", grd:2, d:l=>`ラッシュのはじめに守り +${2*l}。戦闘のはじめに、予防を${Math.min(3,1+l)}つ持つ` },
     /* 伝説の部品 */
-    guide:   { nm:"導きの栞",     ic:"📑", each:true, x:1.5, d:l=>`ラッシュのはじめに毎回、最初の語の印を自分で選べる。その語の効果は${1+0.5*l}倍`, dt:l=>`ラッシュのはじめに毎回、最初の問題の印を自分で選べる。正解すると効果は${1+0.5*l}倍` },
+    guide:   { nm:"導きの栞",     ic:"📑", x:3, d:l=>`戦闘ごとに1回、最初の語の印を、敵の次の行動を見ながら選べる。その語の効果は${l+2}倍`, dt:l=>`戦闘ごとに1回、最初の問題の印を、敵の次の行動を見ながら選べる。正解すると効果は${l+2}倍` },
     ring:    { nm:"千年の年輪",   ic:"🪵", max:1, d:l=>`手に入れたとき、すぐに焚き火に寄れる。焚き火で2回選べて、休むと体力が全部戻る`, up:l=>"鍛えられない" },
     twohead: { nm:"双頭のネジ",   ic:"🔱", d:l=>`報酬の選択肢が1つ増えて、${1+l}つ選べる` },
     heart:   { nm:"錆びない心",   ic:"❤️‍🔥", d:l=>`体力が0になっても、${l>1?l+"回まで":"1回だけ"}、最大体力の半分で立ち上がる`, up:l=>`立ち上がれる回数が、${l}回から${l+1}回にふえる` },
@@ -7122,7 +7122,7 @@ function twForgeTxt(M,l){ l=l||1; const f=M.f||[TW_CONF.forge,"効果"];
 const twChMul = c => c||1;   // 次の語にかかる倍率(導きの栞・連鎖のエンチャント)
 /* 持っている部品の、いつも効く分を足す。f: sec ラッシュの秒 / grd ラッシュのはじめの守り / hit 攻撃の語のダメージ */
 const twRelSum = f => tw ? Object.keys(tw.relics).reduce((a,k)=>{ const r=TW_CONF.relics[k]; return a+(r&&r[f]?r[f]*tw.relics[k]:0); },0) : 0;
-const twHitAdd = () => tw.str+2*twRel("whet")+twRelSum("hit");
+const twHitAdd = () => tw.str+4*twRel("whet")+twRelSum("hit");
 const twRelD = (k,l,toe) => { const r=TW_CONF.relics[k]; return ((toe!=null?toe:twCh().quizOnly) && r.dt ? r.dt : r.d)(l); };   // 部品の説明(TOEくんは dt)
 const twComboMax = () => TW_CONF.combo.max+0.5*twRel("metro"), twComboStep = () => TW_CONF.combo.step+0.02*twRel("metro");
 const TW_REGEN_T=5;   // 再生が続くターン数(打つのが遅いと、いつまでも倒せなくなるので)
@@ -7130,23 +7130,23 @@ const TW_SHELL_EN=7;   // 殻: 英語の問題では、この文字数に足り�
 /* ---- エンチャント ----
    攻撃・守り・時間・回復の印に、効果を2つまで付ける。同じものをもう1度取るとLvが上がる */
 const TW_ENCH={
-  poison: { nm:"毒", ic:"🧪", on:"atk", v:2, d:l=>`攻撃が当たるたび、敵に毒 +${2*l}。敵の番ごとに毒の数だけダメージを与え、毒は1ずつ減る` },
+  poison: { nm:"毒", ic:"🧪", on:"atk", v:4, d:l=>`攻撃が当たるたび、敵に毒 +${4*l}。敵の番ごとに毒の数だけダメージを与え、毒は1ずつ減る` },
   fire: { nm:"火", ic:"🔥", on:"atk", v:0.09, d:l=>`攻撃が当たるたび、敵が焼ける。3ターン、敵の番ごとに ${9*l}% のダメージ` },
   drain: { nm:"吸収", ic:"🧲", on:"atk", v:0.05, d:l=>`攻撃で与えたダメージの ${5*l}% だけ、体力を回復する` },
   pierce: { nm:"貫通", ic:"🗡️", on:"atk", v:7, d:l=>`攻撃が、敵の守りを無視する。ダメージ +${7*l}` },
   axe: { nm:"割る", ic:"🪓", on:"atk", v:1, d:l=>`敵に守りがあるとき、攻撃のダメージ +${100*l}%。ないときは +${20*l}%` },
   lucky: { nm:"幸運", ic:"🍀", on:"atk", v:0.15, d:l=>`攻撃が ${15*l}% の確率で3倍になる` },
   back: { nm:"背水", ic:"🌋", on:"atk", v:0.7, d:l=>`体力が減っているほど、攻撃が強くなる。最大 +${70*l}%` },
-  reflect: { nm:"反射", ic:"🪞", on:"blk", v:0.8, d:l=>`守りの印の守りが ${80*l}% 増える。その守りで受けた攻撃は、そのまま敵に返す` },
+  reflect: { nm:"反射", ic:"🪞", on:"blk", v:1.2, d:l=>`守りの印の守りが ${120*l}% 増える。その守りで受けた攻撃は、そのまま敵に返す` },
   root: { nm:"根", ic:"🌱", on:"blk",  v:0.5,  d:l=>`守りの印で得た守りの ${50*l}% が、次のラッシュにも残る` },
-  bash: { nm:"盾殴り", ic:"🪨", on:"blk", v:1.8, d:l=>`守りの印を打つと、得た守りの ${180*l}% のダメージも与える` },
+  bash: { nm:"盾殴り", ic:"🪨", on:"blk", v:2.7, d:l=>`守りの印を打つと、得た守りの ${270*l}% のダメージも与える` },
   ice: { nm:"氷", ic:"❄️", on:"blk", v:0.2, d:l=>`守りの印を打つと、2ターンのあいだ敵の攻撃が ${20*l}% 弱くなる(最大80%)` },
   charge: { nm:"ため", ic:"🔋", on:"time", v:1.2, d:l=>`時間の印で増えた時間の ${120*l}% が、次のラッシュにも足される` },
   wave: { nm:"波", ic:"🌊", on:"time", v:1,    d:l=>`時間の印を打つと、このあとの攻撃 ${1+l}回が +80%` },
   chain: { nm:"連鎖", ic:"🔁", on:"time", v:1.5, d:l=>`時間の印を打つと、次の語の効果が ${1+1.5*l}倍` },
-  sleep: { nm:"眠り", ic:"💤", on:"time", v:0.6, d:l=>`時間の印を打つと、敵が次の行動をとばす確率が ${60*l}% 上がる(最大90%)` },
+  sleep: { nm:"眠り", ic:"💤", on:"time", v:0.8, d:l=>`時間の印を打つと、敵が次の行動をとばす確率が ${80*l}% 上がる(最大90%)` },
   dew: { nm:"夜露", ic:"🌙", on:"heal", v:0.6,  d:l=>`回復の印を打つと、次の2ラッシュのはじめにも、回復量の ${60*l}% だけ回復する` },
-  ward: { nm:"予防", ic:"🧿", on:"heal", v:9, d:l=>`回復の印を打つと、守り +${9*l}。妨害を1つ消し、次の妨害を1つ防ぐ` },
+  ward: { nm:"予防", ic:"🧿", on:"heal", v:15, d:l=>`回復の印を打つと、守り +${15*l}。妨害を1つ消し、次の妨害を1つ防ぐ` },
   sober: { nm:"酔いざまし", ic:"🍵", on:"heal", v:4, d:l=>`回復の印を打つたび、最大体力 +${4*l}(体力も同じだけ回復する)。お酒の妨害も消える` },
 };
 const TW_ENCH_MAX=2;
@@ -7671,14 +7671,14 @@ function twShowLog(late){
   twBoardMsg(`${lg?`<div class="tw-logs">${lg}</div>`:""}<div class="tw-go${lg&&late?" late":""}"><span class="kbdh">Enter</span> でラッシュ開始${tw.enemy.traits.phases?`<br><small>${TW_PHASE[ph]}</small>`:""}</div>${twGuideHTML()}`);
 }
 /* 導きの栞: ラッシュ開始の案内の下に、最初の語の印を並べる。敵の次の行動を見ながら選べる */
-const twGuideX = l => TW_CONF.relics.guide.x+0.5*(l-1);
-const twGuideOn = () => twRel("guide")>0 && (TW_CONF.relics.guide.each || !(tw.enemy&&tw.enemy.guided));
+const twGuideX = l => TW_CONF.relics.guide.x+l-1;
+const twGuideOn = () => twRel("guide")>0 && !!tw.enemy && !tw.enemy.guided;
 const twGuideKs = () => Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && twChOk(TW_CONF.marks[k]) && !(twCh().noMarks||[]).includes(k));
 const twGuideK = () => { const ks=twGuideKs(); return ks.includes(tw.guideK) ? tw.guideK : ks[0]; };   // 前に選んだ印を覚えておく
 function twGuideHTML(){
   if(tw.phase!=="ready" || !twGuideOn()) return "";
   const M=TW_CONF.marks, sel=twGuideK(), en=twEnOf(sel), x=twGuideX(twRel("guide"));
-  return `<div class="tw-guide"><div class="gh">📑 最初の${twCh().quizOnly?"問題":"語"}の印${x>1?`(効果${x}倍)`:""}</div><div class="gs">${twGuideKs().map((k,i)=>`<button type="button" class="g${k===sel?" sel":""}" data-act="gm" data-v="${k}" tabindex="-1"><small>${i+1}</small>${twIcon(M[k].ic)} ${M[k].nm}${twEnOf(k).length?`<span class="en">${twEnIcs(k)}</span>`:""}</button>`).join("")}</div>`
+  return `<div class="tw-guide"><div class="gh">📑 最初の${twCh().quizOnly?"問題":"語"}の印(効果${x}倍)</div><div class="gs">${twGuideKs().map((k,i)=>`<button type="button" class="g${k===sel?" sel":""}" data-act="gm" data-v="${k}" tabindex="-1"><small>${i+1}</small>${twIcon(M[k].ic)} ${M[k].nm}${twEnOf(k).length?`<span class="en">${twEnIcs(k)}</span>`:""}</button>`).join("")}</div>`
     +`<div class="gd">${twMd(M[sel])}${en.map(k=>`<br>${twIcon(TW_ENCH[k].ic)} ${TW_ENCH[k].nm}${twEnLv(k)>1?` Lv${twEnLv(k)}`:""}: ${twEnD(k,twEnLv(k))}`).join("")}</div></div>`;
 }
 function twGuideSet(k){ if(!tw || tw.phase!=="ready" || !twGuideOn() || !twGuideKs().includes(k)) return; tw.guideK=k; beep(660,.04,"square",.03); twShowLog(false); }
@@ -7743,7 +7743,7 @@ function twRushStart(){
   if(window.FX && FX.now) FX.now();   // 音楽を、押した瞬間に速くする
   const gd=twGuideOn();   // 導きの栞: 最初の語の印を選んである
   tw.q=[twItem(gd?twGuideK():null),twItem(),twItem()];
-  if(gd){ tw.enemy.guided=true; tw.chain=twGuideX(twRel("guide")); if(tw.chain<=1) tw.chain=false; }
+  if(gd){ tw.enemy.guided=true; tw.chain=twGuideX(twRel("guide")); }
   twRunSave("rush");   // ここでやめたら、このラッシュは時間切れ(やり直しはできない)
   twSetWord();
   twRenderAll();
@@ -7886,13 +7886,11 @@ function twAnswer(i){
     if(tw.wave>0){ tw.wave--; a*=1.8; }
     if(tw.deb.dry){ if(/r/i.test(Q.en)) a*=3; else a=0; }   // r抜きの構え: 英語は r の入った単語なら
     if(ph===3) a*=2;
-    if(twRel("rclock") && Q.kind==="rev") a*=1.25+0.25*twRel("rclock");
+    if(twRel("rclock") && Q.kind==="rev") a*=1.5+0.25*twRel("rclock");
     if(e.traits.shell && Q.en.replace(/[^a-z]/gi,"").length<TW_SHELL_EN) a*=0.5;   // 殻
     if(a===0) twPop("🐍 はじかれた(r がない)","time");
     else for(let t=0;t<times && tw.phase==="rush";t++){
-      const en=TW_CONF.enAll, X=en?twEnHit():{ x:1 };
-      const v=(M.dmg0+M.per*tw.floor)*(twCh().quizOnly?1:M.typ||1)*a*X.x*(1+(sp?sp.add:0))*twChMul(ch)*twML(it.m)*(tw.deb.awe?0.75:1)*pf+twHitAdd()+(en?twEnV("pierce"):0), n0=twHit(v, (X.lk?" 🍀×3":"")+(sp?" "+sp.nm:""), en&&twEn("pierce")?"pierce":it.m);
-      if(en && tw.phase==="rush") twEnAtk(v,n0);
+      const v=(M.dmg0+M.per*tw.floor)*(twCh().quizOnly?1:M.typ||1)*a*(1+(sp?sp.add:0))*twChMul(ch)*twML(it.m)*(tw.deb.awe?0.75:1)*pf+twHitAdd(), n0=twHit(v, sp?" "+sp.nm:"", it.m);
       twFlint(v);
       if(e.traits.thorn && n0>0 && tw.phase==="rush"){ const n=twHurtMe(e.traits.thorn); if(n) twFloat(`🦔−${n}`,"me atk"); }   // トゲ
     }
@@ -7979,7 +7977,7 @@ function twTwin(){
   return t;
 }
 /* 巻き舌の笛: 1回の戦闘に Lv 回まで、力 +1 */
-function twFlute(){ const e=tw.enemy; if(twRel("flute") && twRel("flute")+1>(e.flute||0)){ e.flute=(e.flute||0)+1; tw.str++; twFloat("🎺 力+1","me buf"); beep(990,.08,"triangle",.05); } }
+function twFlute(){ const e=tw.enemy; if(twRel("flute") && twRel("flute")+2>(e.flute||0)){ e.flute=(e.flute||0)+1; tw.str++; twFloat("🎺 力+1","me buf"); beep(990,.08,"triangle",.05); } }
 /* 印の効果を出す */
 /* 自分がダメージを受ける(守りから先に減る)。受けた分を返す */
 function twHurtMe(n){
@@ -7998,8 +7996,8 @@ function twApply(it, cd, q, sp, mul){
     let a=1+Math.min(twComboMax(), twComboStep()*Math.max(0,tw.combo-1));
     if(tw.hex>0){ tw.hex--; a*=2; }
     if(twRel("cup") && TW_DRINKS.some(x=>tw.deb[x])) a*=1+0.2*twRel("cup");
-    if(twRel("rclock") && w.rev) a*=2+0.5*twRel("rclock");
-    if(twRel("rclock") && it.quiz && it.quiz.kind==="rev") a*=1.25+0.25*twRel("rclock");
+    if(twRel("rclock") && w.rev) a*=2.5+0.5*twRel("rclock");
+    if(twRel("rclock") && it.quiz && it.quiz.kind==="rev") a*=1.5+0.25*twRel("rclock");
     if(e.traits.shell && it.quiz && it.quiz.en.replace(/[^a-z]/gi,"").length<TW_SHELL_EN) a*=0.5;   // 殻(英語の問題)
     if(e.traits.shell && (w.orig||w).k && Array.from((w.orig||w).k).length<e.traits.shell) a*=0.5;   // 錆の大ナット: 短い語は殻にはじかれる
     if(tw.deb.dry && (w.orig||w).k){ if(/[らりるれろ]/.test((w.orig||w).k)) a*=3; else { twPop("🐍 はじかれた(ら行がない)","time"); return; } }   // 巻き舌の大蛇の r抜きの構え
@@ -8009,7 +8007,7 @@ function twApply(it, cd, q, sp, mul){
     const ch=Array.from((w.orig||w).k).length;
     let mm=M.mul;
     if(k==="moon") mm = cd.miss>0 ? 0.1 : M.x;
-    const en=k==="atk"||TW_CONF.enAll, X=en?twEnHit():null; if(X) mm*=X.x;   // エンチャント: 攻撃の強さ
+    const en=k==="atk", X=en?twEnHit():null; if(X) mm*=X.x;   // エンチャント: 攻撃の強さ
     if(tw.deb.awe) a*=0.75;   // 威圧
     const hitV=base*mm*a+(twHitAdd()+(en?twEnV("pierce"):0))*mul;
     const dealt=twHit(hitV, (X&&X.lk?" 🍀×3":"")+spTxt, en&&twEn("pierce")?"pierce":k);
@@ -8034,7 +8032,7 @@ function twApply(it, cd, q, sp, mul){
     return; }
   if(k==="time"){
     const ch=Array.from((w.orig||w).k).length;
-    const v=+((twCh().quizOnly ? M.toe : Math.max(M.min, ch*M.per))*q*(1+spAdd)*mul*twML(k)*(1+0.6*twRel("gsand"))).toFixed(1);
+    const v=+((twCh().quizOnly ? M.toe : Math.max(M.min, ch*M.per))*q*(1+spAdd)*mul*twML(k)*(1+1.2*twRel("gsand"))).toFixed(1);
     tw.left=Math.min(C.rushMax,tw.left+v); tw.total=Math.max(tw.total,tw.left); twPop(`⏳ +${v}秒${spTxt}`,"time");
     if(twEn("charge")) tw.charge=(tw.charge||0)+ +(v*twEnV("charge")).toFixed(1);
     if(twEn("wave")) tw.wave+=1+twEn("wave");
