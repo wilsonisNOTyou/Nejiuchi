@@ -6971,10 +6971,10 @@ const TW_CONF = {
     twohead: { nm:"双頭のネジ",   ic:"🔱", d:l=>`報酬を ${1+l}つ選べる。手に入れたとき、最大体力 −10`, up:l=>`選べる報酬が、${1+l}つから${2+l}つにふえる(鍛えるときは体力は減らない)` },
     heart:   { nm:"錆びない心",   ic:"❤️‍🔥", d:l=>`体力が0になっても、${l>1?l+"回まで":"1回だけ"}体力1で踏みとどまる`, up:l=>`踏みとどまれる回数が、${l}回から${l+1}回にふえる` },
     perfect: { nm:"満点の証",     ic:"🏅", ch:"toe", d:l=>`英語の問題に正解が続くほど、すべての印の効果が上がる(1問 +10%、最大 +${100+50*(l-1)}%。まちがえると0に戻る)` },
-    /* 手に入れたときに効く部品(鍛えられない。何度でも出る) */
-    sandbag: { nm:"砂時計の砂",   ic:"⌛", max:1, again:true, d:l=>`手に入れたとき、このあとのラッシュが毎回 +3秒${l>1?`(今 +${3*l}秒)`:""}`, up:l=>"鍛えられない" },
-    spring:  { nm:"湧き水",       ic:"💧", max:1, again:true, d:l=>`手に入れたとき、体力が25回復する`, up:l=>"鍛えられない" },
-    sap:     { nm:"樹液の実",     ic:"🍯", max:1, again:true, d:l=>`手に入れたとき、最大体力 +12(体力も12回復する)${l>1?`(今 +${12*l})`:""}`, up:l=>"鍛えられない" },
+    /* 手に入れたときに効く部品(鍛えられない。again: 何度でも出る) */
+    sandbag: { nm:"砂時計の砂",   ic:"⌛", max:1, again:true, d:l=>`手に入れたとき、このあとのラッシュが毎回 +2秒。何度でも出る${l>1?`(今 +${2*l}秒)`:""}`, up:l=>"鍛えられない" },
+    spring:  { nm:"湧き水",       ic:"💧", max:1, again:true, d:l=>`手に入れたとき、体力が25回復する。何度でも出る`, up:l=>"鍛えられない" },
+    sap:     { nm:"樹液の実",     ic:"🍯", max:1, d:l=>`手に入れたとき、最大体力 +15(体力も15回復する)`, up:l=>"鍛えられない" },
     gear:    { nm:"錆びた歯車",   ic:"⚙️", d:l=>`戦闘の最初のラッシュ +${3*l}秒` },
   },
   /* 助け(何度でも選べる)。tag は選ぶ画面の札 */
@@ -7642,7 +7642,7 @@ function twReady(){
   { const e=tw.enemy; if(e && e.weakT>0 && (e.actN||0)!==e.weakAt){ e.weakAt=e.actN||0; e.weakT--; if(!e.weakT) e.weak=0; } }   // 氷: 敵の番が来るたびに1ターン減る
   twRunSave("ready");   // 先制・変身の前にも残す(そこでやめても、この階から)
   if(tw.enemy.elite && !tw.enemy.revealed){ tw.phase="morph"; twEliteReveal(); twLater(3.0, twReady); return; }   // じまんの個体: 1ターン目の先攻で変わる
-  if(!tw.enemy.opened && twFirstStrike()){ twLater(3.0, twReady); return; }   // 固有の行動は、1ターン目の先制で使う
+  if(!tw.enemy.opened && twFirstStrike()){ tw.phase="morph"; twLater(3.0, twReady); return; }   // 先制の知らせのあいだは morph(Enter で、待たずにラッシュへ)   // 固有の行動は、1ターン目の先制で使う
   if(twRel("guide") && !tw.enemy.guided){   // 導きの栞: 最初の語の印を選ぶ
     tw.enemy.guided=true; tw.phase="guide";
     const C=TW_CONF, opts=Object.keys(C.marks).filter(k=>tw.marks[k].on && twChOk(C.marks[k])).map(k=>{ const M=C.marks[k]; return { t:"guide", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"最初の語", d:twMd(M) } }; });
@@ -8064,9 +8064,9 @@ function twRelicUp(k,l){ const R=TW_CONF.relics[k]; return R.up ? R.up(l) : R.d(
 function twRelicGot(k){
   if(k==="twohead"){ tw.maxHp=Math.max(10,tw.maxHp-10); tw.hp=Math.min(tw.hp,tw.maxHp); }
   if(k==="ring") tw.extraCamp=(tw.extraCamp||0)+1;
-  if(k==="sandbag") tw.rushBase+=3;
+  if(k==="sandbag") tw.rushBase+=2;
   if(k==="spring") tw.hp=Math.min(tw.maxHp,tw.hp+25);
-  if(k==="sap"){ tw.maxHp+=12; tw.hp+=12; }
+  if(k==="sap"){ tw.maxHp+=15; tw.hp+=15; }
 }
 function twReward(){ tw.phase="reward"; tw.pickLeft=twRel("twohead"); tw.lastOpts=twRewardOpts(); twShowPick(`${tw.floor}階 突破! 報酬を${1+tw.pickLeft}つ`, "", tw.lastOpts); twRunSave("reward"); twRenderAll(); }
 function twPickMove(d){ if(!tw.opts) return; tw.sel=(tw.sel+d+tw.opts.length)%tw.opts.length; document.querySelectorAll("#twOvBox .tw-pick").forEach((b,i)=>b.classList.toggle("sel",i===tw.sel)); }
@@ -8385,6 +8385,7 @@ function twDebugFight(k){
   const C=TW_CONF, f = C.bosses.includes(k) ? C.floors : C.pool2.includes(k) ? C.layer2 : 1;
   twDexClose(); twOv(""); twRunClear(); tw=null; twStart(twDbgCh);
   tw.gen++;   // はじめの敵の先制などを止める
+  tw.debs={}; tw.log=[]; tw.logNow=false; tw.hp=tw.maxHp; tw.blk=0; twDebSync();   // はじめの敵の先制で受けたものは消す
   tw.floor=f; tw.forceEnemy=k; tw.enemy=twEnemyFor(f); tw.forceEnemy=null;
   if(!C.enemies[k].boss){ tw.enemy.elite=""; }
   twRenderAll(); twReady();
