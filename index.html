@@ -7513,7 +7513,7 @@ function twItem(force){
   if(TW_CONF.marks[m0].quiz){ const qz=twQuizMake(twQuizKind(TW_CONF.marks[m0].quiz)); return { w:{ t:TW_CONF.marks[m0].ic+" "+(qz.kind==="rev"?qz.q:qz.en), k:"" }, m:m0, a:m0, quiz:qz }; }
   const w=twWord(), m=m0; let a=m;
   if(tw.deb.trap && Math.random()<0.25) return { w, m:"trap", a:"trap" };   // ネジ罠
-  if(tw.deb.trick && Math.random()<0.35){ const ks=Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && k!==m); if(ks.length) a=ks[Math.floor(Math.random()*ks.length)]; }   // すり替え: 本当の効果は別の印
+  if(tw.deb.trick && Math.random()<0.35){ const ks=Object.keys(TW_CONF.marks).filter(k=>tw.marks[k].on && k!==m && !TW_CONF.marks[k].quiz); if(ks.length) a=ks[Math.floor(Math.random()*ks.length)]; }   // すり替え: 本当の効果は別の印(英語の問題の印には化けない)
   return { w, m, a };
 }
 
@@ -7969,7 +7969,7 @@ function twApply(it, cd, q, sp, mul){
 /* 敵にダメージ(守りから先に減る)。与えたダメージを返す */
 function twHit(v, note, k){
   if(!tw || tw.phase!=="rush") return 0;
-  const e=tw.enemy; let n=Math.max(0,Math.round(v));
+  const e=tw.enemy; let n=Math.max(0,Math.round(v))||0;   // 数でないときは0(敵の体力がこわれないように)
   if(e.guard>0 && n>0){ e.guard--; twPop("🫧 身代わりで、はじかれた","time"); twSlash(k,0); twRenderEnemy(); return 0; }   // 身代わり
   let b = k==="pierce" ? 0 : Math.min(e.blk,n);   // 貫通の印は守りを無視
   if(b && twRel("awl")) b=Math.round(b*(1-Math.min(.9,.3*twRel("awl"))));   // 千枚通し
