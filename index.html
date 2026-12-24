@@ -6954,16 +6954,15 @@ const TW_CONF = {
     eng:   { nm:"英単語",     ic:"📘", f:[0.25,"ダメージ"], w:10, atk:true, quiz:"mean", dmg0:20, per:2, typ:2, d:"英単語の意味を4択で答える。そのあいだ、時間は半分の速さで減る。正解で 40+階×4 のダメージ", dq:"英単語の意味を選ぶ。正解で 20+階×2 のダメージ" },
     fill:  { nm:"穴埋め",     ic:"📝", f:[0.25,"ダメージ"], w:8, atk:true, quiz:"fill", dmg0:30, per:3, typ:3, d:"英文の空所に入る語を4択で答える。そのあいだ、時間は半分の速さで減る。正解で 90+階×9 のダメージ", dq:"英文の空所に入る語を選ぶ。正解で 30+階×3 のダメージ" },
     erev:  { nm:"逆引き",       ic:"🔁", f:[0.25,"ダメージ"], w:9, atk:true, quiz:"rev", dmg0:20, per:2, typ:2, d:"日本語の意味から、英単語を選ぶ(逆4択)。そのあいだ、時間は半分の速さで減る。正解で 40+階×4 のダメージ", dq:"日本語の意味から、英単語を選ぶ。正解で 20+階×2 のダメージ" },
-    quick: { nm:"早撃ち",     ic:"⚡", st:"t", f:[0.25,"ダメージ"], w:10, atk:true, mul:2, hi:5, sec:3, d:"打鍵数×2 のダメージ。語が出てから3秒以内に打ち切ると ×5", dq:"問題の点数×2 のダメージ。即答(2.5秒以内)なら ×5" },
+    quick: { nm:"早撃ち",     ic:"⚡", f:[0.25,"ダメージ"], w:10, atk:true, mul:2, hi:5, sec:3, d:"打鍵数×2 のダメージ。語が出てから3秒以内に打ち切ると ×5", dq:"問題の点数×2 のダメージ。即答(2.5秒以内)なら ×5" },
     herb:  { nm:"薬草",       ic:"🌿", f:[0.25,"ダメージ"], w:10, atk:true, mul:2, heal:0.3, d:"打鍵数×2 のダメージ。さらに、打鍵数×0.3 だけ体力を回復する" },
     parry: { nm:"攻守",       ic:"🔰", f:[0.25,"ダメージ"], w:10, atk:true, mul:2, blk:1, d:"打鍵数×2 のダメージ。さらに、打鍵数×1 の守り" },
     cheer: { nm:"鼓舞",       ic:"📣", f:[0.25,"ダメージ"], w:9, atk:true, mul:2.2, up:0.3, d:"打鍵数×2.2 のダメージ。さらに、この戦闘のあいだ、攻撃が +30%(何度でも重なる)" },
     drum:  { nm:"連打",       ic:"🥁", f:[0.25,"ダメージ"], w:10, atk:true, mul:1.6, hits:2, d:"打鍵数×1.6 のダメージを2回。力や砥石の分は、2回とも足される" },
     spice: { nm:"辛口",       ic:"🌶️", f:[0.25,"ダメージ"], w:10, atk:true, mul:3.6, sec:1, d:"打鍵数×3.6 のダメージ。ラッシュの時間が1秒減る" },
-    final: { nm:"とどめ",     ic:"🎯", st:"t", f:[0.25,"ダメージ"], w:8, atk:true, mul:4, hi:10, d:"打鍵数×4 のダメージ。敵の体力が4割以下なら ×10" },
+    final: { nm:"とどめ",     ic:"🎯", f:[0.25,"ダメージ"], w:8, atk:true, mul:4, hi:10, d:"打鍵数×4 のダメージ。敵の体力が半分以下なら ×10" },
     gem:   { nm:"結晶",       ic:"💎", f:[0.25,"ダメージ"], w:8, atk:true, mul:1.5, step:0.6, top:10, d:"打鍵数×1.5 のダメージ。ノーミスで続いている語1つごとに ×0.6 ずつ上がる(10語まで)", dq:"問題の点数×1.5 のダメージ。続けて正解している問題1つごとに ×0.6 ずつ上がる(10問まで)" },
-    echo:  { nm:"こだま",     ic:"🎧", st:"t", f:[0.2,"効果"], w:8, x:4, d:"すぐ前に打った印の効果を、この語の打鍵数で、もう一度 4倍で出す", dq:"すぐ前に正解した印の効果を、もう一度 4倍で出す" },
-    slot:  { nm:"一か八か",   ic:"🎰", st:"t", f:[0.25,"ダメージ"], w:8, atk:true, mul:1, odds:[0,5,12], d:"打鍵数の 0倍・5倍・12倍のどれかのダメージ。どれが出るかは同じ確率" },
+    slot:  { nm:"一か八か",   ic:"🎰", f:[0.25,"ダメージ"], w:8, atk:true, mul:1, odds:[0,5,12], d:"打鍵数の 0倍・5倍・12倍のどれかのダメージ。どれが出るかは同じ確率" },
     rainbow:{ nm:"虹",        ic:"🌈", f:[0.3,"効果"], w:14, atk:true, mul:3, d:"攻撃・守り・時間・回復の全部が出る。打鍵数×3 のダメージ、×1.5 の守り、×0.4 の回復、時間 +2秒" },
     star:  { nm:"一番星",     ic:"🌟", f:[0.25,"効果"], w:12, atk:true, mul:3, up:0.5, d:"打鍵数×3 のダメージ。さらに、この戦闘のあいだ、すべての印の効果が +50%(何度でも重なる)" },
   },
@@ -6994,9 +6993,9 @@ const TW_CONF = {
     chizu:   { nm:"見取り図",     ic:"🗺️", sec:1, d:l=>`ラッシュ +${l}秒。ラッシュを始める前に、最初の3つの印が見える` },
     dice:    { nm:"振り直しのサイコロ", ic:"🎲", d:l=>`ラッシュを始める前に、最初の3つの印が見えて、1回の戦闘に${2+l}回まで引き直せる。最初の3つは効果 +${10+10*l}%` },
     midori:  { nm:"緑の玉",       ic:"🟢", grd:2, d:l=>`守りと回復の印が ${60*l}% 出やすくなる。ラッシュのはじめに守り +${2*l}` },
-    mekiki:  { nm:"目利きの目",   ic:"👁️", st:"t", d:l=>`エンチャントの付いた印が、付いている数1つにつき ${25*l}% 出やすくなり、効果も +${10*l}% される` },
+    mekiki:  { nm:"目利きの目",   ic:"👁️", d:l=>`エンチャントの付いた印が、付いている数1つにつき ${25*l}% 出やすくなり、効果も +${10*l}% される` },
     kippu:   { nm:"順番の切符",   ic:"🎟️", d:l=>`すぐ前とちがう印を打つたび、すべての効果が +${15*l}%ずつ上がる(+${75*l}%まで。同じ印を続けると0に戻る)`, dt:l=>`すぐ前とちがう印に正解するたび、すべての効果が +${15*l}%ずつ上がる(+${75*l}%まで。同じ印が続くと0に戻る)` },
-    kago:    { nm:"行商のかご",   ic:"🧺", st:"t", d:l=>`報酬の選択肢を、1回の報酬につき${1+l}回まで引き直せる` },
+    kago:    { nm:"行商のかご",   ic:"🧺", d:l=>`報酬の選択肢を、1回の報酬につき${1+l}回まで引き直せる` },
     bell:    { nm:"始業のベル",   ic:"🔔", d:l=>`戦闘の最初のラッシュは、攻撃 +${40*l}%` },
     hachimaki:{ nm:"底力の鉢巻き", ic:"🎀", d:l=>`体力が半分より少ないあいだ、攻撃 +${40*l}%` },
     /* 伝説の部品 */
@@ -7072,7 +7071,7 @@ const TW_CONF = {
 try{ TW_CONF.tryOn=!!localStorage.getItem("nejiuchi:towerTry"); }catch(e){}
 /* レア度: c ふつう(銅) / r レア(銀) / l 伝説(金)。報酬に出る重み */
 const TW_RARE={
-  m:{ atk:"s", blk:"s", time:"s", heal:"s", final:"r", gem:"r", echo:"r", slot:"r", rainbow:"l", star:"l", crit:"r", reckless:"r", swing:"r", moon:"l" },
+  m:{ atk:"s", blk:"s", time:"s", heal:"s", final:"r", gem:"r", slot:"r", rainbow:"l", star:"l", crit:"r", reckless:"r", swing:"r", moon:"l" },
   e:{ swirl:"r", gemini:"l", daunt:"r", castle:"l", focus:"r", gap:"l", turn:"r", spring:"l", reflect:"r", axe:"r", lucky:"r", sleep:"r", ward:"r", back:"r", bash:"r", pierce:"r" },
   r:{ mamehon:"r", dice:"r", mekiki:"r", kippu:"r", kago:"r", yottsu:"l", kozuchi:"l", okan:"l", hexnut:"l", oil:"r", shield:"r", sandbag:"r", metro:"r", cup:"r", flute:"r", rclock:"r", key:"r", scope:"r", lantern:"r", compass:"r", awl:"r", charm:"r", twin:"r", guide:"l", ring:"l", twohead:"l", heart:"l", perfect:"l" },
 };
@@ -7200,7 +7199,7 @@ const TW_ENCH={
   breath:{ nm:"ひと息", ic:"🍃", on:"time", v:4, d:l=>`時間の印を打つと、体力が ${4*l} 回復する` },
   focus: { nm:"集中", ic:"🔮", on:"time", v:1.5, d:l=>`時間の印を打つと、そのラッシュのあいだ攻撃が +${150*l}%(重なる)` },
   gap:   { nm:"時の狭間", ic:"🌌", on:"time", v:1, d:l=>`時間の印が2倍出やすくなる。打つと、敵は次の行動をとばし、時間がさらに ${2*l}秒増える` },
-  over:  { nm:"あふれ", ic:"💦", on:"heal", st:"t", v:3, d:l=>`回復の印で、満タンを超えた分の ${300*l}% が守りになる` },
+  over:  { nm:"あふれ", ic:"💦", on:"heal", v:3, d:l=>`回復の印で、満タンを超えた分の ${300*l}% が守りになる` },
   rich:  { nm:"滋養", ic:"🍲", on:"heal", v:0.8, d:l=>`回復の印の回復が +${80*l}%` },
   turn:  { nm:"反転", ic:"🔄", on:"heal", v:12, d:l=>`回復の印を打つと、回復量の ${1200*l}% のダメージも与える(満タンでも出る)` },
   spring:{ nm:"命の泉", ic:"⛲", on:"heal", v:3, d:l=>`回復の印が2倍出やすくなる。打つたび、この登頂のあいだずっと、力 +${3*l}(攻撃の語のダメージに足される)` },
@@ -8110,9 +8109,6 @@ function twHurtMe(n){
 }
 function twApply(it, cd, q, sp, mul){
   const C=TW_CONF, k=it.a||it.m, M=C.marks[k], w=it.w, e=tw.enemy, ph=twPhase(e);
-  if(k==="echo"){   // こだま: すぐ前の印をもう一度
-    const L=tw.lastK && !C.marks[tw.lastK].quiz ? tw.lastK : "atk"; twFloat("🎧","me ic");   // 英語の印のあとは、攻撃として出す
-    twApply(Object.assign({},it,{ m:L, a:L }), cd, q, sp, mul*M.x*twML("echo")); return; }
   if(!cd.moonEnd) mul*=twAllX(k,it);
   if(k!=="moon") tw.lastK=k;
   if(k!=="atk") tw.swirl=0;
@@ -8136,7 +8132,7 @@ function twApply(it, cd, q, sp, mul){
     let mm=M.mul;
     if(k==="moon") mm = cd.miss>0 ? 0.1 : M.x;
     if(k==="quick" && (it.quiz ? sp&&sp.nm==="即答" : (performance.now()-cd.ts)/1000<=M.sec)) mm=M.hi;
-    if(k==="final" && e.hp<=e.max*0.4) mm=M.hi;
+    if(k==="final" && e.hp<=e.max*0.5) mm=M.hi;
     if(k==="gem") mm=M.mul+M.step*Math.min(M.top,tw.combo);
     if(k==="slot") mm=M.odds[Math.floor(Math.random()*M.odds.length)];
     const en=k==="atk", X=en?twEnHit():null; if(X) mm*=X.x;   // エンチャント: 攻撃の強さ
