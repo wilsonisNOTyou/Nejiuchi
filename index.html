@@ -6962,7 +6962,7 @@ const TW_CONF = {
     spice: { nm:"辛口",       ic:"🌶️", f:[0.25,"ダメージ"], w:10, atk:true, mul:3.6, sec:1, d:"打鍵数×3.6 のダメージ。ラッシュの時間が1秒減る" },
     final: { nm:"とどめ",     ic:"🎯", f:[0.25,"ダメージ"], w:8, atk:true, mul:4, hi:10, d:"打鍵数×4 のダメージ。敵の体力が半分以下なら ×10" },
     gem:   { nm:"結晶",       ic:"💎", f:[0.25,"ダメージ"], w:8, atk:true, mul:1.5, step:0.6, top:10, d:"打鍵数×1.5 のダメージ。ノーミスで続いている語1つごとに ×0.6 ずつ上がる(10語まで)", dq:"問題の点数×1.5 のダメージ。続けて正解している問題1つごとに ×0.6 ずつ上がる(10問まで)" },
-    slot:  { nm:"一か八か",   ic:"🎰", f:[0.25,"ダメージ"], w:8, atk:true, mul:1, odds:[0,5,12], d:"打鍵数の 0倍・5倍・12倍のどれかのダメージ。どれが出るかは同じ確率" },
+    slot:  { nm:"一か八か",   ic:"🎰", f:[0.25,"ダメージ"], w:8, atk:true, mul:1, odds:[1,8], d:"打鍵数×1 か、打鍵数×8 のダメージ。どちらが出るかは半々" },
     rainbow:{ nm:"虹",        ic:"🌈", f:[0.3,"効果"], w:14, atk:true, mul:3, d:"攻撃・守り・時間・回復の全部が出る。打鍵数×3 のダメージ、×1.5 の守り、×0.4 の回復、時間 +2秒" },
     star:  { nm:"一番星",     ic:"🌟", f:[0.25,"効果"], w:12, atk:true, mul:3, up:0.5, d:"打鍵数×3 のダメージ。さらに、この戦闘のあいだ、すべての印の効果が +50%(何度でも重なる)" },
   },
@@ -8143,8 +8143,7 @@ function twApply(it, cd, q, sp, mul){
     if(M.hits) for(let i=1;i<M.hits;i++) hs.push(1);
     if(en && twEn("gemini")) hs.push(0.5+twEnV("gemini")); if(en && twEn("multi") && Math.random()<twEnV("multi")) hs.push(1);
     let dealt=0;
-    if(k==="slot"&&!mm) twPop("🎰 はずれ","time");
-    else for(const r of hs){ if(tw.phase!=="rush") break; const n=twHit(hitV*r, (X&&X.lk?" 🍀×3":"")+(k==="slot"?` 🎰×${mm}`:"")+spTxt, en&&twEn("pierce")?"pierce":k); dealt+=n; if(en && tw.phase==="rush") twEnAtk(hitV*r,n); }
+    for(const r of hs){ if(tw.phase!=="rush") break; const n=twHit(hitV*r, (X&&X.lk?" 🍀×3":"")+(k==="slot"?` 🎰×${mm}`:"")+spTxt, en&&twEn("pierce")?"pierce":k); dealt+=n; if(en && tw.phase==="rush") twEnAtk(hitV*r,n); }
     if(tw.phase!=="rush") return;
     if(en && twEn("hone")) e.hone=(e.hone||0)+twEnV("hone");
     if(k==="cheer"){ e.cheer=(e.cheer||0)+M.up*mul*twML("cheer"); twFloat(`📣 攻撃 +${Math.round(e.cheer*100)}%`,"me buf"); }
