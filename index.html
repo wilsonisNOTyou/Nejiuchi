@@ -7021,7 +7021,7 @@ const TW_CONF = {
   },
   enWm: 0.15,                  // エンチャントを取ると、付けた印がこの割合だけ出やすくなる
   tryOn: false,             // 様子見のものも報酬に出す
-  camp: { heal:0.3, lean:0.6, leanLv:1, cullX:0.15 },       // 焚き火で休むと、最大体力の30%戻る
+  camp: { heal:0.3, cullX:0.15 },       // 焚き火で休むと、最大体力の30%戻る
   dexAll: true,             // 試作のあいだは、図鑑を全部見せる(出すときは false に)
   charaAll: true,           // 試作のあいだは、キャラを全員選べる(出すときは false に。need のキャラで全員登頂すると解放)
   eliteFrom: 3, eliteRate: 0.2, shigoRate: 0.01,   // この階から、ときどき「じまん」の個体(たいりょくじまん: 体力1.3倍 / いかりじまん: 毎ターン攻撃+1)。倒すと報酬が1つ多い。シゴデキ(1ターンに2回行動)は2階から1%
@@ -7731,7 +7731,7 @@ function twHow(){
     <p class="sub">敵の頭の上に「次の行動」が出ます。見てから <span class="kbdh">Enter</span> でラッシュ開始。${TW_CONF.rush}秒の砂時計が切れるまで、流れてくる語を打ち続けます。</p>
     <p class="sub">語には印が付いていて、打ち切ると効果が出ます(⚔️ 攻撃・🛡️ 守り・⏳ 時間・✨ 回復 …)。📘 英単語・📝 穴埋めの印は、打たずに <span class="kbdh">1</span>〜<span class="kbdh">4</span> で答えます。要らない語は <span class="kbdh">Space</span> で飛ばせます(−${TW_CONF.skipCost}秒)。</p>
     <p class="sub">ノーミスで打ち続けると攻撃が上がり、速く打つほど威力が上がります。ミスすると、続いた数は0に戻ります。</p>
-    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。5階と10階のあとは焚き火で、休む・鍛える・付ける・寄せる・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
+    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。5階と10階のあとは焚き火で、休む・鍛える・エンチャント・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
     <p class="sub">エンチャントは、攻撃・守り・時間・回復の印に${TW_ENCH_MAX}つまで付けられます。同じものをもう一度取ると強くなります。</p>
     <p class="sub">途中でやめても、つぎに入口から「つづきから」で続きを登れます(ラッシュの途中でやめたときは、そのラッシュは時間切れになります)。</p>
     ${twBackBtn()}`);
@@ -8398,17 +8398,12 @@ function twPick(i){
     if(o.k==="rest"){ tw.hp=Math.min(tw.maxHp,tw.hp+Math.round(tw.maxHp*twCampHeal())); return twCampDone(); }
     if(o.k==="forge") return twForge();
     if(o.k==="cull") return twCull();
-    if(o.k==="lean") return twLean();
     if(o.k==="attach") return twAttach();
   }
   if(tw.phase==="forge"){
     if(o.t==="camp") return twCamp();   // 戻る(背水の名前 back とまぎれないように、種類で見る)
-    if(o.t==="relic"){ tw.relics[o.k]++; twDexLv("r",o.k,tw.relics[o.k]); } else if(o.t==="enchf"){ tw.ench[TW_ENCH[o.k].on][o.k]++; twDexLv("m",o.k,twEnLv(o.k)); } else { tw.marks[o.k].lv++; twDexLv("m",o.k,tw.marks[o.k].lv); }
+    if(o.t==="relic"){ tw.relics[o.k]++; twDexLv("r",o.k,tw.relics[o.k]); } else if(o.t==="enchf"){ tw.ench[TW_ENCH[o.k].on][o.k]++; twDexLv("m",o.k,twEnLv(o.k)); } else { tw.marks[o.k].lv++; tw.marks[o.k].wm*=1.3; twDexLv("m",o.k,tw.marks[o.k].lv); }   // 印は、報酬の「印の強化」と同じ
     return twCampDone();
-  }
-  if(tw.phase==="lean"){
-    if(o.t==="camp") return twCamp();   // 戻る(背水の名前 back とまぎれないように、種類で見る)
-    tw.marks[o.k].wm*=1+TW_CONF.camp.lean; tw.marks[o.k].lv+=TW_CONF.camp.leanLv; twDexLv("m",o.k,tw.marks[o.k].lv); return twCampDone();
   }
   if(tw.phase==="attach"){
     if(o.t==="camp") return twCamp();   // 戻る(背水の名前 back とまぎれないように、種類で見る)
@@ -8440,8 +8435,7 @@ function twCamp(){
   twShowPick("🔥 焚き火", tw.campLeft>0 ? "🪵 千年の年輪: ここでは2回選べます(あと2回)" : twRel("ring") ? "🪵 千年の年輪: あと1回選べます" : "ひと息つける。1つだけ選べます", [
     { t:"camp", k:"rest",  v:{ ic:"😴", nm:"休む",   tag:"焚き火", d:twRel("ring") ? "体力が全部戻る" : `体力が最大の${Math.round(C.camp.heal*100)}%(${Math.round(tw.maxHp*C.camp.heal)})戻る` } },
     { t:"camp", k:"forge", v:{ ic:"🔨", nm:"鍛える", tag:"焚き火", d:"部品・エンチャント・印から1つ選んで、強くする" } },
-    { t:"camp", k:"attach", v:{ ic:"✨", nm:"付ける", tag:"焚き火", d:"エンチャント3つから、1つ選んで付ける" } },
-    { t:"camp", k:"lean",  v:{ ic:"🎯", nm:"寄せる", tag:"焚き火", d:`印を1つ選んで、強く、出やすくする(Lv+1・出やすさ +${Math.round(C.camp.lean*100)}%)` } },
+    { t:"camp", k:"attach", v:{ ic:"✨", nm:"エンチャント", tag:"焚き火", d:"エンチャント3つから、1つ選んで付ける" } },
     { t:"camp", k:"cull",  v:{ ic:"✂️", nm:"間引く", tag:"焚き火", d:`印を1つ選んで、出なくする(攻撃の印は除く)。残った印は、すべての効果が +${Math.round(C.camp.cullX*100)}%` } },
   ]);
   twRenderAll();
@@ -8450,7 +8444,7 @@ function twForge(){
   tw.phase="forge";
   const C=TW_CONF, opts=[];
   for(const k of Object.keys(tw.relics)){ const R=C.relics[k], l=tw.relics[k]; if(R.max && l>=R.max) continue; opts.push({ t:"relic", k, v:{ ic:R.ic, nm:`${R.nm} Lv${l}→${l+1}`, tag:"部品", d:`<span class="now">今: ${twRelD(k,l)}</span><span class="up">鍛えると: ${twRelicUp(k,l)}</span>` } }); }
-  for(const k of Object.keys(C.marks)) if(tw.marks[k].on){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+1}`, tag:"印", d:twForgeTxt(M)+twEnTag(k) } }); }
+  for(const k of Object.keys(C.marks)) if(tw.marks[k].on){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+1}`, tag:"印", d:twForgeTxt(M)+"・出やすさ +30%"+twEnTag(k) } }); }
   for(const k of twEnList()){ const l=twEnLv(k), E=TW_ENCH[k]; if(l && !twEnMax(k)) opts.push({ t:"enchf", k, v:{ ic:E.ic, nm:`${E.nm} Lv${l}→${l+1}`, tag:`${C.marks[E.on].nm}に付いている`, d:`<span class="now">今: ${twEnD(k,l)}</span><span class="up">鍛えると: ${twEnD(k,l+1)}</span>` } }); }
   opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
   twShowPick("🔨 鍛える", "強くするものを1つ", opts);
@@ -8461,18 +8455,11 @@ function twCull(){
   opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
   twShowPick("✂️ 間引く", `出なくする印を1つ。残った印は、すべての効果が +${Math.round(C.camp.cullX*100)}%`, opts);
 }
-/* 焚き火で寄せる: 選んだ印が出やすくなる */
-function twLean(){
-  tw.phase="lean";
-  const C=TW_CONF, od=twMarkOdds(), opts=Object.keys(C.marks).filter(k=>tw.marks[k].on && !(twCh().noMarks||[]).includes(k)).map(k=>{ const M=C.marks[k], x=od[k]*(1+C.camp.lean); return { t:"leanm", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"寄せる", d:`出る割合 ${Math.round(od[k]*100)}% → ${Math.round(x/(1+od[k]*C.camp.lean)*100)}%`+`・${twForgeTxt(M)}`+twEnTag(k) } }; });
-  opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
-  twShowPick("🎯 寄せる", "強く、出やすくする印を1つ(Lv+1)", opts);
-}
-/* 焚き火で付ける: エンチャント3つから1つ */
+/* 焚き火でエンチャントを付ける: エンチャント3つから1つ */
 function twAttach(){
   tw.phase="attach";
   if(!tw.attach || tw.attachF!==tw.floor){ tw.attachF=tw.floor; const no=twCh().noMarks||[]; tw.attach=twWShuffle(Object.keys(TW_ENCH).filter(k=>twStOk(TW_ENCH[k]) && !no.includes(TW_ENCH[k].on) && !(twCh().noItems||[]).includes(k) && tw.marks[TW_ENCH[k].on].on && !twEnMax(k)).map(k=>({ t:"ench", k })),"e").slice(0,3); }
-  twShowPick("✨ 付ける", "エンチャントを1つ", [...tw.attach,{ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } }]);
+  twShowPick("✨ エンチャント", "印に付けるものを1つ", [...tw.attach,{ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } }]);
 }
 function twNextFloor(){
   tw.opts=null; twOv("");
@@ -8893,7 +8880,7 @@ function twKey(e){
     if(k==="ArrowLeft"||k==="ArrowRight"){ e.preventDefault(); twPickMove(k==="ArrowRight"?1:-1); return; }
     if(k==="ArrowUp"||k==="ArrowDown"){ e.preventDefault(); twPickRow(k==="ArrowDown"?1:-1); return; }
     if(k==="Enter"){ e.preventDefault(); twPick(tw.sel); return; }
-    if(k==="Escape"){ e.preventDefault(); if(["forge","cull","lean","attach"].includes(tw.phase)) twCamp(); else twQuit(); return; }
+    if(k==="Escape"){ e.preventDefault(); if(["forge","cull","attach"].includes(tw.phase)) twCamp(); else twQuit(); return; }
     return;
   }
   if(tw.phase==="dbg" && k==="Escape"){ e.preventDefault(); twDbgDex(); return; }
