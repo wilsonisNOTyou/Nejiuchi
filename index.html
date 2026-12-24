@@ -3724,6 +3724,7 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-chip.blk b{color:var(--tw-blue)}
 .tw-debuff{display:inline-flex; gap:.35rem}
 .tw-debuff span{font-size:.82rem; color:var(--tw-violet); padding:.15rem .55rem; border-radius:999px; border:1px solid rgba(201,162,246,.5); background:rgba(60,30,90,.35)}
+.tw-bossi{width:1.5em; height:1.5em; image-rendering:pixelated; vertical-align:middle} .tw-kitlist .tw-bossi{width:1.8rem; height:1.8rem} .ki small{font-size:.72em}
 .tw-debuff .clv{display:inline-flex; align-items:center; gap:.25rem; color:#e8f6c8; border-color:rgba(150,200,90,.6); background:rgba(40,70,24,.5)} .tw-debuff .clv img{width:1.7em; height:1.7em; image-rendering:pixelated} .tw-debuff .clv.on{color:#3d2816; background:linear-gradient(180deg,#ffe9a0,#f0c040); border-color:#fff0c0; box-shadow:0 0 14px rgba(255,220,110,.7)}
 .tw-foot{flex:none; display:flex; justify-content:space-between; align-items:center; gap:.6rem; font-size:.85rem; color:var(--tw-ink-d)}
 .tw-help .kbdh{margin:0 .15rem}
@@ -4124,6 +4125,7 @@ html.mobile #screen-tower .tw-picks{display:flex; flex-direction:column; align-i
 html.mobile #screen-tower .tw-pick{width:auto; min-height:0; display:grid; grid-template-columns:2.4rem 1fr; grid-template-rows:auto auto auto; column-gap:.5rem; text-align:left; padding:.5rem .6rem}
 html.mobile #screen-tower .tw-pick .ic{grid-row:1/4; align-self:center} html.mobile #screen-tower .tw-pick .tag{position:static}
 html.mobile #screen-tower .tw-foot .tw-help{display:none}
+html.mobile #screen-tower .tw-kitlist .kr,html.mobile #screen-tower .tw-kitlist .kr.sub{grid-template-columns:1.8rem 1fr 3rem; row-gap:.05rem} html.mobile #screen-tower .tw-kitlist .kr .d{grid-column:2/4}
 html.mobile #screen-tower .tw-dtabs{flex-wrap:wrap; overflow:visible; justify-content:center}
 html.mobile #screen-tower.active{height:auto; min-height:100%}
 html.mobile #screen-tower .tw-wrap, html.mobile #screen-tower .tw-main{height:auto}
@@ -6912,7 +6914,7 @@ const TW_ON = /[?&]tower=1(&|$)/.test(location.search) || window.TW_FORCE===true
 const TW_CONF = {
   floors: 11,               // てっぺん(ボス)の階
   pathHp: 1.2, pathPow: 1.3,   // 強敵の道の敵: 体力と攻撃の倍率(じまんの分とは別)
-  pathAt: [3,5,8,10],       // この階に入るとき、分かれ道で敵を選ぶ
+  pathAt: [5,10],           // この階に入るとき、分かれ道で敵を選ぶ(1層と2層のおわり)
   campAfter: [5,10],        // この階を越えたあとに焚き火
   layer2: 6,                // この階から第2層「幹の洞」(敵と曲が変わる)
   hp: 70,                   // プレイヤーの体力
@@ -7006,7 +7008,7 @@ const TW_CONF = {
     twohead: { nm:"双頭のネジ",   ic:"🔱", d:l=>`報酬の選択肢が1つ増えて、${1+l}つ選べる` },
     heart:   { nm:"錆びない心",   ic:"❤️‍🔥", d:l=>`体力が0になっても、${l>1?l+"回まで":"1回だけ"}、最大体力の半分で立ち上がる`, up:l=>`立ち上がれる回数が、${l}回から${l+1}回にふえる` },
     yottsu:  { nm:"四つ葉の紋",   ic:"clover15", d:l=>`攻撃・守り・時間・回復を打つと、それぞれの葉が開く(戦闘が変わっても開いたまま)。開いた葉1枚ごとに、すべての効果 +${10+5*l}%。4枚そろうと満開になり、その戦闘のあいだ、すべての効果 +${100+100*l}%。満開の戦闘が終わると、葉は閉じる`, up:l=>`葉1枚ごとに +${10+5*l+5}%、満開で +${100+100*(l+1)}% になる` },
-    kozuchi: { nm:"ひと振りの木槌", ic:"kizuchi", max:1, d:l=>`敵を倒すたび、付いているエンチャントが1つ、Lv+1 される。体力も6回復する`, up:l=>"鍛えられない" },
+    kozuchi: { nm:"打ち出の小槌", ic:"kizuchi", max:1, d:l=>`敵を倒すたび、付いているエンチャントが1つ、Lv+1 される。体力も6回復する`, up:l=>"鍛えられない" },
     okan:    { nm:"木の王冠",     ic:"👑", max:1, d:l=>`エンチャントを、1つの印に3つまで付けられる。手に入れたとき、ランダムなエンチャントが2つ付く`, up:l=>"鍛えられない" },
     tango:   { nm:"単語帳",       ic:"🗂️", ch:"toe", d:l=>`まちがえた問題を書きとめて、少しあとにもう一度出す。そこで正解すると、効果が${2+l}倍になる` },
     akasheet:{ nm:"赤シート",     ic:"akasheet", ch:"toe", d:l=>`ラッシュのはじめの${1+l}問は、はずれの選択肢が1つ消える` },
@@ -7029,7 +7031,7 @@ const TW_CONF = {
   camp: { heal:0.3, cullX:0.15 },       // 焚き火で休むと、最大体力の30%戻る
   dexAll: true,             // 試作のあいだは、図鑑を全部見せる(出すときは false に)
   charaAll: true,           // 試作のあいだは、キャラを全員選べる(出すときは false に。need のキャラで全員登頂すると解放)
-  eliteFrom: 3, eliteRate: 0.2, shigoRate: 0.01,   // この階から、ときどき「じまん」の個体(たいりょくじまん: 体力1.3倍 / いかりじまん: 毎ターン攻撃+1)。倒すと報酬が1つ多い。シゴデキ(1ターンに2回行動)は2階から1%
+  eliteFrom: 3, eliteRate: 0.1, shigoRate: 0.01,   // この階から、ときどき「じまん」の個体(たいりょくじまん: 体力1.3倍 / いかりじまん: 毎ターン攻撃+1)。倒すと報酬が1つ多い。シゴデキ(1ターンに2回行動)は2階から1%
   /* 敵: moves を順にくり返す。v は階で強くなる。traits は持っている性質。
      atk 攻撃(v ダメージを n 回) / blk 守り / str 強化 / heal 自分を v% 回復 / steal 次のラッシュ −v秒 / mimic 次のラッシュで与えたダメージの v 倍を返す
      そのほか(fog rev roll drunk long spore bite swap mirror sticky fast ojama party dry)は妨害。続く長さは TW_DEB_T。
@@ -7098,7 +7100,7 @@ const TW_DEB = {
   bite:  ["🐭 かじる",   "語の後ろ半分が土で見えない"],
   swap:  ["🦇 入れ替え", "語の中の2文字が入れ替わる"],
   mirror:["🪞 鏡写し",   "語が左右反転して見える"],
-  sticky:["🟢 ねばねば", "速さのボーナスが出ない"],
+  sticky:["🟢 ねばねば", "どれだけ速く打っても、威力が上がらない"],
   fast:  ["🐛 早送り",   "砂時計が1.5倍の速さで減る"],
   ojama: ["🪛 割り込み", "語の途中に「ねじ」が挟まる"],
   party: ["🦝 宴会",     "酔って、語が左右に歩く"],
@@ -7115,7 +7117,7 @@ const TW_DRINKS = ["drunk","party"];
 const TW_DEB_Q = {
   fog:"選択肢が1つずつ遅れて出てくる", rev:"問題がすべて逆引き(日本語→英語)になる", roll:"選択肢が1つ増える(r が5つのときは2つ)", revroll:"逆引きになり、選択肢も1つ増える",
   drunk:"問題の板が揺れる", party:"酔って、問題の板が揺れる", long:"穴埋め(長い英文)の問題が出やすくなる", spore:"ときどき問題がかすむ",
-  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"直前の問題の正解が、選択肢に1つ加わる", mirror:"選択肢の文字が左右反転して見える", sticky:"即答・早答えのボーナスが出ない",
+  bite:"選択肢の後ろ半分が、少しのあいだ隠れる", swap:"直前の問題の正解が、選択肢に1つ加わる", mirror:"選択肢の文字が左右反転して見える", sticky:"どれだけ早く答えても、威力が上がらない",
   ojama:"選択肢に「ねじ」というはずれが3つ混ざる", dry:"r の入っていない英単語の攻撃は、はじかれて0。r の入った英単語は3倍", fox:"はずれの選択肢が、正解とつづりの似た語になる(意味の問題なら、その似た語の意味)",
   trap:"選ぶとダメージを受ける「罠」の選択肢が混ざる", shout:"1問5秒の制限時間がつく。過ぎるとまちがいになる",
 };
@@ -7243,7 +7245,7 @@ function twEnemyFor(f){
   const C=TW_CONF, boss=f>=C.floors;
   let pool = boss ? C.bosses : (f>=C.layer2 ? C.pool2 : C.pool1);
   const fresh=pool.filter(k=>!tw.seen.has(k)); if(fresh.length) pool=fresh;   // なるべく同じ敵は出さない
-  const key = (tw.forceEnemy && C.enemies[tw.forceEnemy]) ? tw.forceEnemy : pool[Math.floor(Math.random()*pool.length)];
+  const key = (tw.forceEnemy && C.enemies[tw.forceEnemy]) ? tw.forceEnemy : boss && tw.bossK ? tw.bossK : pool[Math.floor(Math.random()*pool.length)];
   tw.seen.add(key); twDex("e",key,"met");
   const e=C.enemies[key], base=C.enemyHp*Math.pow(C.enemyHpGrow,f-1)*e.hp*(boss?C.bossHp:1);
   const elite = e.boss ? "" : f>=2 && Math.random()<C.shigoRate ? "shigo" : f>=C.eliteFrom && Math.random()<C.eliteRate ? (Math.random()<0.5?"tough":"angry") : "";   // じまんの個体(モンスターリーグ ファクトリーの、たいりょくじまん・せいちょうじまん)
@@ -7749,7 +7751,7 @@ function twHow(){
     <p class="sub">敵の頭の上に「次の行動」が出ます。見てから <span class="kbdh">Enter</span> でラッシュ開始。${TW_CONF.rush}秒の砂時計が切れるまで、流れてくる語を打ち続けます。</p>
     <p class="sub">語には印が付いていて、打ち切ると効果が出ます(⚔️ 攻撃・🛡️ 守り・⏳ 時間・✨ 回復 …)。📘 英単語・📝 穴埋めの印は、打たずに <span class="kbdh">1</span>〜<span class="kbdh">4</span> で答えます。要らない語は <span class="kbdh">Space</span> で飛ばせます(−${TW_CONF.skipCost}秒)。</p>
     <p class="sub">ノーミスで打ち続けると攻撃が上がり、速く打つほど威力が上がります。ミスすると、続いた数は0に戻ります。</p>
-    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。3・5・8・10階の手前には分かれ道があり、じまんの個体と戦う道を選ぶと、報酬を1つ多く選べます。5階と10階のあとは焚き火で、休む・鍛える・エンチャント・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
+    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。5階と10階の手前には分かれ道があり、じまんの個体と戦う道を選ぶと、報酬を1つ多く選べます。5階と10階のあとは焚き火で、休む・鍛える・エンチャント・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
     <p class="sub">エンチャントは、攻撃・守り・時間・回復の印に${TW_ENCH_MAX}つまで付けられます。同じものをもう一度取ると強くなります。</p>
     <p class="sub">途中でやめても、つぎに入口から「つづきから」で続きを登れます(ラッシュの途中でやめたときは、そのラッシュは時間切れになります)。</p>
     ${twBackBtn()}`);
@@ -7775,6 +7777,7 @@ function twResume(){
   for(const k of Object.keys(tw.marks)) if(!TW_CONF.marks[k]) delete tw.marks[k];   // なくなった印
   for(const k of Object.keys(tw.relics)) if(!TW_CONF.relics[k]) delete tw.relics[k];
   for(const g of Object.values(tw.ench)) for(const k of Object.keys(g)) if(!TW_ENCH[k]) delete g[k];
+  if(!tw.bossK) tw.bossK=TW_CONF.bosses[Math.floor(Math.random()*TW_CONF.bosses.length)];
   twView=null; twOv("");
   beep(660,.08,"triangle",.05);
   if(o.sp==="rush"){   // ラッシュの途中でやめた: そのラッシュは時間切れ
@@ -7836,10 +7839,11 @@ function twStart(ch, noReady){
   tw={ gen:(tw&&tw.gen||0)+1, wave:0, floor:1, hp:hp0, maxHp:hp0, blk:0, rootBlk:0, phase:"ready", combo:0, deb:{}, debs:{}, ward:0, str:0, flute:0, dew:[],
        marks, relics:{}, rushBase:C.rush+(C.charas[ch].rushAdd||0), keys:0, sentKeys:0, words:0, used:new Set(), seen:new Set(), t0:Date.now(), q:[], cur:null,
        left:0, total:0, raf:0, rushDmg:0, lastRushDmg:0, sel:0, opts:null, info:false, forceEnemy:null, ch, ench:{ atk:{}, blk:{}, time:{}, heal:{} }, twinN:0 };
+  tw.bossK=C.bosses[Math.floor(Math.random()*C.bosses.length)];   // てっぺんのぬしは、はじめから分かっている
   for(const k of Object.keys(C.marks)) if(marks[k].on) twDex("m",k);
   if(noReady) return;   // 試作: 図鑑から選んだ敵と戦うときは、はじめの敵を出さない
   for(const on of twCh().startEn||[]) twEnRandom(on);
-  tw.enemy=twEnemyFor(1);
+  tw.enemy=twEnemyFor(1); tw.log=[`👑 てっぺんで待つぬしは、<b>${twBossNm()}</b>`];
   twOv(""); twReady();
 }
 function twReady(){
@@ -8508,6 +8512,18 @@ function twArrive(){
   if(twRel("charm")) tw.ward=Math.max(tw.ward, Math.min(3,1+twRel("charm")));   // お守り
   twReady();
 }
+/* 敵の特徴を、ひとつずつの文にする(分かれ道・ぬしの予告) */
+function twFoeLines(k){
+  const E=TW_CONF.enemies[k], tr=E.traits||{}, q=twCh().quizOnly, L=twPassiveTxt(tr,null), sp=E.moves.find(m=>!TW_PLAIN.includes(m.k));
+  if(tr.shell) L.push(twShellTxt(tr.shell,q)); if(tr.curse) L.push(`🎋 呪い: ${q?"まちがえる":"ミスする"}たびに${tr.curse}ダメージ`); if(tr.lives) L.push("🍒 倒すと、もう1つ出てくる");
+  if(tr.phases) L.push(`🌳 体力を3分の1削るごとに姿を変える: エンチャントが効かない → ${twPhaseTxt(2,q)} → ${twPhaseTxt(3,q)}`); if(tr.booze) L.push("🍶 ターンごとに酔いが深まる(回復の印を打つとさめる)");
+  if(E.moves.some(m=>m.k==="teiou")) L.push("👑 ていおうざん: 守りを無視する大技");
+  if(sp) L.push(`先制: ${(TW_DEB[sp.k]||[sp.k])[0]}`);
+  return L;
+}
+/* てっぺんのぬし(登りはじめに決まる)の、小さな絵と名前 */
+const twBossURL = () => tw && tw.bossK ? twChURL(tw.bossK==="core"?"core1":tw.bossK) : "";
+const twBossNm = () => tw && tw.bossK ? TW_CONF.enemies[tw.bossK].nm : "";
 /* 分かれ道: ふつうの敵か、じまんの個体(報酬を2つ選べる)か。敵を見てから選ぶ */
 function twPath(){
   const C=TW_CONF; tw.phase="path";
@@ -8516,7 +8532,7 @@ function twPath(){
     const k=twShuffle(fr.slice()); tw.path={ f:tw.floor, a:k[0], b:k[1], el:Math.random()<0.5?"tough":"angry" };
   }
   twRunSave("path");
-  const see=(k,el)=>{ const E=C.enemies[k], sp=E.moves.find(m=>!TW_PLAIN.includes(m.k)), L=twPassiveTxt(E.traits||{},null); if(E.traits&&E.traits.shell) L.push(twShellTxt(E.traits.shell,twCh().quizOnly)); if(E.traits&&E.traits.curse) L.push(`🎋 呪い: ${twCh().quizOnly?"まちがえる":"ミスする"}たびに${E.traits.curse}ダメージ`); if(E.traits&&E.traits.lives) L.push("🍒 倒すと、もう1つ出てくる"); if(sp) L.push(`先制: ${(TW_DEB[sp.k]||[sp.k])[0]}`);
+  const see=(k,el)=>{ const E=C.enemies[k], L=twFoeLines(k);
     return { icH:twFoeHTML({ key:k, ic:E.ic, boss:false, elite:"" }), nm:(el?TW_ELITE[el].pre:"")+E.nm, tag:el?"強敵の道":"ふつうの道", rar:el?"l":"", d:`${L.join("<br>")||"とくべつな力はない"}${el?`<span class="up">${TW_ELITE[el].ic} 体力${el==="tough"?+(C.pathHp*1.3).toFixed(1):C.pathHp}倍・攻撃${C.pathPow}倍${el==="angry"?"・毎ターン攻撃+1":""}。倒すと、報酬を1つ多く選べる</span>`:""}` }; };
   twShowPick("🌿 分かれ道", `${tw.floor}階へ、どちらから登る?`, [ { t:"path", k:tw.path.a, v:see(tw.path.a,"") }, { t:"path", k:tw.path.b, el:tw.path.el, v:see(tw.path.b,tw.path.el) } ]);
   $("twOvBox").classList.add("path"); twRenderAll();
@@ -8808,8 +8824,8 @@ function twKitHTML(full){
   const rel=Object.keys(tw.relics).map(k=>{ const R=C.relics[k], l=tw.relics[k];
     return full ? `<div class="kr"><span class="ic">${twIcon(R.ic)}</span><b>${R.nm}${l>1?(R.again?` ×${l}`:` Lv${l}`):""}</b><span class="od"></span><span class="d">${twRelD(k,l)}</span></div>`
       : `<span class="ki rel" title="${R.nm}: ${twRelD(k,l)}">${twIcon(R.ic)}${l>1?`<sup>${l}</sup>`:""}</span>`; }).join("");
-  if(full) return `<h3>印と、付けたエンチャント</h3>${marks}<h3>部品</h3>${rel||'<p class="sub">まだありません</p>'}<p class="sub">ラッシュ ${tw.rushBase+twRelSum("sec")}秒 ・ 最大体力 ${tw.maxHp}</p>`;
-  return `<span class="kl">印</span>${marks}<span class="kl">部品</span>${rel||'<span class="kn">なし</span>'}<span class="kl">⌛${tw.rushBase+twRelSum("sec")}秒</span>`;
+  if(full) return `<h3>印と、付けたエンチャント</h3>${marks}<h3>部品</h3>${rel||'<p class="sub">まだありません</p>'}${tw.bossK?`<h3>てっぺんのぬし</h3><div class="kr"><span class="ic"><img class="tw-bossi" src="${twBossURL()}" alt=""></span><b>${twBossNm()}</b><span class="od"></span><span class="d">${twFoeLines(tw.bossK).join("<br>")}</span></div>`:""}<p class="sub">ラッシュ ${tw.rushBase+twRelSum("sec")}秒 ・ 最大体力 ${tw.maxHp}</p>`;
+  return `<span class="kl">印</span>${marks}<span class="kl">部品</span>${rel||'<span class="kn">なし</span>'}<span class="kl">⌛${tw.rushBase+twRelSum("sec")}秒</span>${tw.bossK&&tw.floor<TW_CONF.floors?`<span class="kl">ぬし</span><span class="ki" title="${twBossNm()}&#10;${twFoeLines(tw.bossK).join("&#10;")}"><img class="tw-bossi" src="${twBossURL()}" alt=""> <small>${twBossNm()}</small></span>`:""}`;
 }
 function twInfo(on){
   if(!tw) return;
@@ -8880,6 +8896,7 @@ function twRenderClimb(f, top){
     g+=`<text x="${i%2?8:70}" y="${y(i)+4}" font-size="11" text-anchor="middle" fill="${cur?"#e0b456":"#bcae92"}" font-family="sans-serif">${boss?"ぬし":i}</text>`;
     if(camp) g+=`<text x="${i%2?70:8}" y="${y(i)-4}" font-size="10" text-anchor="middle">🔥</text>`;
   }
+  if(twBossURL() && !top) g+=`<image href="${twBossURL()}" x="17" y="-34" width="44" height="44" style="image-rendering:pixelated"/>`;   // てっぺんのぬし
   const py = top ? 24 : y(Math.min(f,N));
   const cu=twChURL((tw&&tw.ch)||"pingu");
   g+= cu ? `<image href="${cu}" x="27" y="${py-30}" width="24" height="24" style="image-rendering:pixelated"/></svg>` : `<text x="39" y="${py-11}" font-size="19" text-anchor="middle">${twCh().ic}</text></svg>`;
