@@ -6943,14 +6943,14 @@ const TW_CONF = {
     toe:   { nm:"TOEくん",       ic:"🎓", missDown:0.10, freeMiss:0, typeMul:1, choices:3, start:["eng","fill"], quizOnly:true, rushAdd:5, d:"英語を勉強中の大学生。タイピングの代わりに英語の問題に答えてタワーを登る。最初から英単語と穴埋めの印を持つ。ラッシュの時間が5秒長くなる。スマホでもプレイできる" },
     shigo: { nm:"シゴデキ村人",  ic:"🧑‍🌾", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], hp:40, rushes:2, noMarks:["heal"], noItems:["drain","honey"], need:["pingu","toe"], d:"庭で働くシゴデキ村人。1ターンにラッシュを2回できる。そのかわり体力が少なく、回復の印が出ない" },
     red: { nm:"レッドフラッシュ", ic:"⚡", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"redflash", tide:[2.3,-0.1,1], d:"拍手が鳴る前から走りだす、稲妻のツインテールの女の子。ラッシュのはじめは印の効果が2.3倍。1秒ごとに落ち着いて、いつもの強さに戻る" },
-    white: { nm:"ホワイトウィザード", ic:"🎩", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"whitewizard", keep:1, noItems:["castle"], d:"みんなが帰るまで明かりを消さない、心やさしい魔法使い。一度張った守りは消えずに、次のラッシュにもそのまま残る" },
+    white: { nm:"ホワイトウィザード", ic:"🎩", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"whitewizard", keep:1, carry:10, noItems:["castle"], d:"みんなが帰るまで明かりを消さない、心やさしい魔法使い。一度張った守りは消えずに、次のラッシュにもそのまま残る。次の戦闘にも、守りを10まで持ち越せる" },
     pink: { nm:"ピンクプリンセス", ic:"👑", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"pinkprincess", hp:75, rareX:{ r:1.5, l:6 }, d:"気の向くままに塔を登る、自由な姫。なぜか、いいものによく出会う。伝説の報酬が約4倍出やすく、レアも出やすい。体力75" },
     yellow: { nm:"イエローゴースト", ic:"👻", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"yellowghost", fear:2, help:0.2, d:"だれも見ていないところで、そっと手を貸す、赤いカチューシャのおばけ。敵の番ごとに敵のそでを引いて、攻撃を2ずつ下げる。与えたダメージの2割を、あとからこっそり足してくれる" },
-    green: { nm:"グリーンネックレス", ic:"📿", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"greennecklace", hp:75, deal:8, d:"どの店にも顔がきく、毛先だけ緑の女の子。胸の首飾りが目印。報酬を選んだあと、最大体力8と引き換えにもう1つもらえる(断ってもよい)。体力75" },
+    green: { nm:"グリーンネックレス", ic:"📿", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"greennecklace", hp:75, deal:5, more:1, d:"どの店にも顔がきく、毛先だけ緑の女の子。胸の首飾りが目印。報酬の選択肢がいつも1つ多い。選んだあと、最大体力5と引き換えにもう1つもらえる(断ってもよい)。体力75" },
     silver: { nm:"シルバースター", ic:"⭐", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"silverstar", firstR:[2.5,1], d:"最初の一声に全部をかける、銀の星。戦闘の最初のラッシュは、すべての印の効果が2.5倍" },
     blue: { nm:"ブルーアマリリス", ic:"🌸", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blueamaryllis", hp:80, enStart:2, startEn:["atk"], d:"となりの子までよく育ててしまう、面倒見のいい若い団長。胸の青い花が目印。エンチャントが、はじめからLv2で付く。攻撃にエンチャントが1つ付いて始まる。体力80" },
     black: { nm:"ブラックベルベット", ic:"🎀", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blackvelvet", hp:80, long:2, allX:2.2, d:"床まで響く低い声の、蝶ネクタイをしめた黒い牛。長い言葉ばかり出るかわりに、1語の重みがちがう。すべての印の効果が2.2倍。体力80" },
-    navy: { nm:"ネイビーブルー", ic:"🦉", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"navyblue", clean:[1.5,0.8], d:"どんなに小さな音でも、まちがえた音は聴き逃さない、コート姿のフクロウ。ノーミスで打った語は効果が1.5倍、ミスした語は0.8倍" },
+    navy: { nm:"ネイビーブルー", ic:"🦉", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"navyblue", clean:[1.8,0.8], d:"どんなに小さな音でも、まちがえた音は聴き逃さない、コート姿のフクロウ。ノーミスで打った語は効果が1.8倍、ミスした語は0.8倍" },
     brown: { nm:"ブラウンアイズ", ic:"👁️", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"browneyes", tide:[1,0.02,1.2], glare:4, d:"何があってもあわてない、茶色の牧羊犬。4ラッシュごとに、眼力で敵の次の行動を止める(カウントは次の戦闘に持ち越し)。ラッシュが進むほど、印の効果が1.2倍まで上がる" },
   },
   /* 印。効果を変えるものはエンチャント(TW_ENCH)にある。base: はじめから混ざる / w: 出やすさ。攻撃の印(atk:true)には、連打・部品などの攻撃の倍率がかかる */
@@ -6991,7 +6991,7 @@ const TW_CONF = {
     flute:   { nm:"巻き舌の笛",   ic:"🎺", d:l=>`ら行の入った語を打ち切ると、力 +1。この登頂のあいだずっと続く。1回の戦闘に${l+2}回まで`, dt:l=>`r の入った英単語に正解すると、力 +1。この登頂のあいだずっと続く。1回の戦闘に${l+2}回まで` },
     rclock:  { nm:"逆さ時計",     ic:"rclock", d:l=>`6語ごとに1語、語がさかさまになる。さかさまの語の威力 ×${(2.5+0.5*l).toFixed(1).replace(".0","")}`, dt:l=>`逆引きの問題の威力 ×${(1.5+0.25*l).toFixed(2).replace(/0$/,"")}` },
     twin:    { nm:"双子のネジ",   ic:"twin", d:l=>`${Math.max(3,7-l)}語ごとに、次の語の効果が2回出る(ラッシュが変わっても数え続ける)`, dt:l=>`${Math.max(3,7-l)}問正解するごとに、次の正解の効果が2回出る(ラッシュが変わっても数え続ける)` },
-    key:     { nm:"古い鍵",       ic:"🗝️", d:l=>`報酬の選択肢が ${3+l}つになり、レアと伝説が2倍出やすくなる` },
+    key:     { nm:"古い鍵",       ic:"🗝️", d:l=>`報酬の選択肢が ${Math.min(6,3+l+(tw&&twCh().more||0))}つになり、レアと伝説が2倍出やすくなる` },
     scope:   { nm:"遠眼鏡",       ic:"🔭", grd:4, d:l=>`ラッシュのはじめに守り +${4*l}。敵の次の行動の、${l>1?"その次と、そのまた次":"その次"}まで見える` },
     whet:    { nm:"砥石",         ic:"🔪", d:l=>`攻撃の語のダメージ +${4*l}` },
     flint:   { nm:"火打ち石",     ic:"🎇", d:l=>`ラッシュ最初の攻撃で敵が焼け、3ターンの間、敵の番ごとにその攻撃の${12*l}%のダメージを与える。火のエンチャントの効果が +${l+1}ターン` },
@@ -8395,7 +8395,7 @@ function twEnAdd(k){
   twShowPick(`${M[on].nm}の印には、${twEnCap()}つまで`, `${E[k].nm}(${twEnD(k,1)})を付ける代わりに、外すものを選ぶ`, opts); return true;
 }
 function twRewardOpts(){
-  const C=TW_CONF, n=Math.min(6,3+twRel("key")+(twRel("twohead")?1:0)+(tw.enemy && tw.enemy.elite && tw.enemy.revealed && !tw.enemy.path?1:0));
+  const C=TW_CONF, n=Math.min(6,3+(twCh().more||0)+twRel("key")+(twRel("twohead")?1:0)+(tw.enemy && tw.enemy.elite && tw.enemy.revealed && !tw.enemy.path?1:0));
   const relics=Object.keys(C.relics).filter(k=>twStOk(C.relics[k]) && (!tw.relics[k] || C.relics[k].again) && twChOk(C.relics[k]) && !(twCh().noItems||[]).includes(k) && (twRare("r",k)!=="l" || tw.floor>=3) && (k!=="spring" || tw.hp<tw.maxHp)).map(k=>({ t:"relic", k }));
   const newm=Object.keys(C.marks).filter(k=>twStOk(C.marks[k]) && !tw.marks[k].on && twChOk(C.marks[k]) && !(twCh().noMarks||[]).includes(k)).map(k=>({ t:"mark", k }));
   const upm=Object.keys(C.marks).filter(k=>tw.marks[k].on).map(k=>({ t:"up", k }));
@@ -8576,7 +8576,7 @@ function twNextFloor(){
   tw.enemy=twEnemyFor(tw.floor); twArrive();
 }
 function twArrive(){
-  tw.opts=null; twOv(""); tw.blk=0; tw.log=[];
+  tw.opts=null; twOv(""); tw.blk=Math.min(tw.blk||0,twCh().carry||0); tw.log=[];   // carry: 次の戦闘に持ち越せる守り
   if(twRel("charm")) tw.ward=Math.max(tw.ward, Math.min(3,1+twRel("charm")));   // お守り
   twReady();
 }
