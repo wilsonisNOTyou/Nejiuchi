@@ -6943,15 +6943,15 @@ const TW_CONF = {
     toe:   { nm:"TOEくん",       ic:"🎓", missDown:0.10, freeMiss:0, typeMul:1, choices:3, start:["eng","fill"], quizOnly:true, rushAdd:5, d:"英語を勉強中の大学生。タイピングの代わりに英語の問題に答えてタワーを登る。最初から英単語と穴埋めの印を持つ。ラッシュの時間が5秒長くなる。スマホでもプレイできる" },
     shigo: { nm:"シゴデキ村人",  ic:"🧑‍🌾", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], hp:40, rushes:2, noMarks:["heal"], noItems:["drain","honey"], need:["pingu","toe"], d:"庭で働くシゴデキ村人。1ターンにラッシュを2回できる。そのかわり体力が少なく、回復の印が出ない" },
     red: { nm:"レッドフラッシュ", ic:"⚡", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"redflash", tide:[2.3,-0.1,1], d:"拍手が鳴る前から走りだす、赤い頭巾の子。ラッシュのはじめは印の効果が2.3倍。1秒ごとに落ち着いて、いつもの強さに戻る" },
-    white: { nm:"ホワイトウィザード", ic:"🎩", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"whitewizard", hp:80, keep:0.7, atkX:1.15, d:"覚えた魔法を大事にする、見習いの女の子。ラッシュが終わっても、守りの7割が次に残る。攻撃は1.15倍、体力80" },
+    white: { nm:"ホワイトウィザード", ic:"🎩", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"whitewizard", keep:1, noItems:["castle"], d:"覚えた魔法を大事にする、見習いの女の子。一度張った守りは消えずに、次のラッシュにもそのまま残る" },
     pink: { nm:"ピンクプリンセス", ic:"👑", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"pinkprincess", hp:75, rareX:{ r:1.5, l:6 }, d:"気の向くままに塔を登る、自由な姫。なぜか、いいものによく出会う。伝説の報酬が約4倍出やすく、レアも出やすい。体力75" },
-    yellow: { nm:"イエローゴースト", ic:"👻", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"yellowghost", fear:2, help:0.15, d:"だれも見ていないところで、そっと手を貸すおばけ。敵の番ごとに敵のそでを引いて、攻撃を2ずつ下げる。与えたダメージの15%を、あとからこっそり足してくれる" },
-    green: { nm:"グリーンネックレス", ic:"📿", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"greennecklace", hp:75, deal:8, d:"だれかにもらった首飾りがお気に入りの、買い物上手な小鳥。報酬を選んだあと、最大体力8と引き換えにもう1つもらえる(断ってもよい)。体力75" },
+    yellow: { nm:"イエローゴースト", ic:"👻", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"yellowghost", fear:2, help:0.2, d:"だれも見ていないところで、そっと手を貸すおばけ。敵の番ごとに敵のそでを引いて、攻撃を2ずつ下げる。与えたダメージの2割を、あとからこっそり足してくれる" },
+    green: { nm:"グリーンネックレス", ic:"📿", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"greennecklace", hp:75, deal:8, d:"おまけをもらうのがうまい小鳥。首飾りをちらりと見せると、なぜかもう1つ出てくる。報酬を選んだあと、最大体力8と引き換えにもう1つもらえる(断ってもよい)。体力75" },
     silver: { nm:"シルバースター", ic:"⭐", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"silverstar", firstR:[2.5,1], d:"最初の一声に全部をかける、銀の星。戦闘の最初のラッシュは、すべての印の効果が2.5倍" },
     blue: { nm:"ブルーアマリリス", ic:"🌸", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blueamaryllis", hp:80, enStart:2, startEn:["atk"], d:"となりの子までよく育ててしまう、青い花。エンチャントが、はじめからLv2で付く。攻撃にエンチャントが1つ付いて始まる。体力80" },
-    black: { nm:"ブラックベルベット", ic:"🎀", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blackvelvet", hp:80, long:2, allX:2.2, d:"低くよく響く声の歌い手。長い言葉ばかり出るかわりに、1語の重みがちがう。すべての印の効果が2.2倍。体力80" },
-    navy: { nm:"ネイビーブルー", ic:"🦉", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"navyblue", clean:[1.5,0.85], d:"まばたきはするけれど、まちがえた音は聞きのがさないフクロウ。ノーミスで打った語は効果が1.5倍、ミスした語は0.85倍" },
-    brown: { nm:"ブラウンアイズ", ic:"👁️", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"browneyes", tide:[0.9,0.06,1.5], glare:4, d:"何があってもあわてない、茶色の牧羊犬。ラッシュが進むほど効果が上がり、0.9倍から1.5倍になる。4ラッシュごとに、眼力で敵の次の行動を止める" },
+    black: { nm:"ブラックベルベット", ic:"🎀", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blackvelvet", hp:80, long:2, allX:2.2, d:"床まで響く低い声の、リボンで髪を束ねた紳士。長い言葉ばかり出るかわりに、1語の重みがちがう。すべての印の効果が2.2倍。体力80" },
+    navy: { nm:"ネイビーブルー", ic:"🦉", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"navyblue", clean:[1.5,0.8], d:"どんなに小さな音でも、まちがえた音は聞きのがさないフクロウ。ノーミスで打った語は効果が1.5倍、ミスした語は0.8倍" },
+    brown: { nm:"ブラウンアイズ", ic:"👁️", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"browneyes", tide:[1,0.02,1.2], glare:4, d:"何があってもあわてない、茶色の牧羊犬。4ラッシュごとに、眼力で敵の次の行動を止める(数は次の戦闘に続く)。ラッシュが進むほど、効果が1.2倍まで上がる" },
   },
   /* 印。効果を変えるものはエンチャント(TW_ENCH)にある。base: はじめから混ざる / w: 出やすさ。攻撃の印(atk:true)には、連打・部品などの攻撃の倍率がかかる */
   marks: {
@@ -7328,7 +7328,7 @@ const TW_PIX={
   green:{ line:"#0e2416", pal:{ g:"#2f9a5a", G:"#66cf86", d:"#1c6a3c", y:"#ffd04a", k:"#0e2416", w:"#ffffff", e:"#3ce0a0", E:"#c0ffe4", o:"#f08a30", p:"#ff9aa0", l:"#d8f4c0" }, map:[".......G........","......GGg.......",".....GGGGg......","....gGGGGGg.....","...gGwwGGwwg....","...gGwkGGkwg....","...gGwkGGkwg....","...gpGooooGpg...","...gGGGooGGGg...","..geEeEeEeEeg...",".ggGlllllllGgg..",".gdGlllEEllGdg..",".gdGlllellllGdg.","..dgGllllllGgd..","....gggggggg.dd.","....oo...oo....."] },
   silver:{ line:"#161a28", pal:{ s:"#c4ccda", S:"#eef3fb", d:"#7a869c", k:"#161a28", p:"#ffa8b4", y:"#ffe680", b:"#4a5a8a", w:"#ffffff" }, map:[".......SS.......",".......SS.......","......SSss......","......SSss......",".....SSSSss.....","SSSSSSSSSSssssss",".SSSSSSSSSSssss.","..SSkkSSkkssss..","...SkkSSkkssd...","...pSSSSSSssp...","...SSSkkkSssd...","..SSSSSkSssssd..","..SSSSsssssssd..",".SSSss....ssssd.",".Sss........ssd.","sd............dd"] },
   blue:{ line:"#141c38", pal:{ b:"#2a62d8", B:"#5c96ff", l:"#b4d4ff", y:"#ffe066", s:"#ffe8d6", k:"#141c38", p:"#ffa0b4", g:"#3a9048", G:"#74cc68", w:"#ffffff" }, map:[".......bb.......","..bb..bBBb..bb..","..bBb.bBBb.bBb..","..bBBbBllBbBBb..","...bBllssllBb...",".bbBlssssssBBbb.",".bBBskssssksBBb.",".bBlskssssksBBb.","..bBpssssssplb..","...bBsskkssBb...","....bbyyyybb....",".G....gGg....G..",".GGg.gGGGg.gGG..","..GGggGGGggGG...","....g.GGG.g.....",".....gg.gg......"] },
-  black:{ line:"#0a0610", pal:{ k:"#1a1622", K:"#38304a", v:"#6a5a90", s:"#f4dcd0", e:"#2a1a3a", p:"#e898a8", r:"#c02a4a", R:"#ee5a78", w:"#f0e8ff", l:"#b03050" }, map:[".....kkkkk......","...kkKKKkkRR.RR.","..kkKKkkkkRrrrR.","..kKkkkkkkRR.RR.","..kkksssskkk....","..kkssssssskk...","..kkeesseesk....","..kkssssssskk...","..kkpsslsspkk...","..kkksssskkk....","..kkkrrrrkkk....",".kkksKkkKskkk...",".kk.sKkkKs.kk...","..k.kKkvKk.k....","...kKkkvkKk.....","..kKkkkvvkKkk..."] },
+  black:{ line:"#0a0610", pal:{ k:"#1a1622", K:"#38304a", s:"#f0cdb4", S:"#d8a88c", e:"#1a1020", p:"#c87868", r:"#b01e3c", R:"#ee5a78", w:"#f4eefc", g:"#e8c050" }, map:[".....kkkkkk.....","....kKKKkkkk....","...kKKkkkkkkk...","...kkssssskkk...","...ksssssssk....","...skkssskks....","...sekssseks....","...ssssSssss....","...kssssssskRR..","...kkkpppkkkrR..","....kkkkkkk.RR..","..kkkwwwwwkkk...",".kKKkRrrrRkKKk..",".kKkkkwwwkkkKk..",".kskkkkgkkkksk..",".kkkkkkkkkkkkk.."] },
   navy:{ line:"#0a0e24", pal:{ b:"#182c6c", B:"#2a4ca8", l:"#8ab0ee", w:"#f4f8ff", e:"#e0a828", E:"#ffe28a", k:"#0a0e24", n:"#f0a040", p:"#f0a0b8", g:"#4a6a3a" }, map:["................","..bb........bb..","..bBbbbbbbbbBb..","..bBBBBBBBBBBb..",".bBwwwwBBwwwwBb.",".bwweewwwweewwb.",".bweEkewwekEewb.",".bwekkewwekkewb.",".bwweewwwweewwb.",".bBwwwwnnwwwwBb.",".bBBpBlnnlBpBBb.","..bBBllkkllBBb..","..bbBllllllBbb..",".bbBlllllllllBb.","..bbbllllllbbb..","...bbb....bbb..."] },
   brown:{ line:"#1c0e06", pal:{ b:"#6e4020", B:"#9a6236", l:"#c89058", w:"#fff6e8", W:"#e4d2bc", k:"#1c0e06", e:"#b8701c", n:"#24140c", r:"#3f7a56" }, map:["................","..bb.......bb...",".bBBb.....bBBb..",".bBBBbwwwbBBBb..",".bbBBBBwBBBBbb..","..bBBBBwBBBBb...","..bkkkBwBkkkb...","..bwekBwBkewb...","..bBBBwwwBBBb...","...bwwnnnwwb....","...bwwwnwwwb....","....wwkkkww.....","...brrrrrrrb..b.","..bBwwwwwwwBb.bb","..bBwwwwwwwBbbB.","..bwwbbwbbwwbb.."] },
   /* リュウテイ: モンスター リーグ ファクトリーの絵(紫の体・金の冠・赤い目・両わきの黒い翼)を、32×32 で描き直したもの */
@@ -7894,7 +7894,8 @@ function twRushStart(){
   if(!again){ tw.blk=(twEn("castle")?tw.blk:Math.max(tw.rootBlk,Math.round(tw.blk*(twCh().keep||0))))+5*twRel("shield")+twRelSum("grd"); tw.rootBlk=0; }
   tw.sheet=twRel("akasheet")?1+twRel("akasheet"):0;
   tw.focus=0; tw.enemy.rushC=(tw.enemy.rushC||0)+1; tw.el=0;
-  if(twCh().glare && !again && tw.enemy.rushC%twCh().glare===0){ tw.enemy.sleep=1; tw.enemy.glared=true; twBanner("眼力","sleep",`${tw.enemy.nm}は、にらまれて動けない`); twRenderEnemy(); }
+  if(twCh().glare && !again && (tw.glareN=(tw.glareN||0)+1)>=twCh().glare){ tw.glareN=0;   // 数は、戦闘をまたいで続く
+    tw.enemy.sleep=1; tw.enemy.glared=true; twBanner("眼力","sleep",`${tw.enemy.nm}は、にらまれて動けない`); twRenderEnemy(); }
   if(!again && twRel("cup") && TW_DRINKS.some(x=>tw.deb[x])){ tw.blk+=8*twRel("cup"); twFloat(`🍶 🛡️+${8*twRel("cup")}`,"me blk"); }   // 千鳥足の杯   // 守りはラッシュのはじめに消える(根の守り・鉄の盾は残る)
   tw.left=tw.total=twRushLen(tw.deb);
   tw.hex=twRel("hexnut"); tw.oil=twRel("oil")?twRel("oil")+(twCh().quizOnly?0:2):0; tw.flintN=twRel("flint")?1:0; tw.chain=false; if(!again) tw.rushDmg=0; tw.sporeT=2+Math.random()*2;
@@ -8271,7 +8272,7 @@ function twChWord(){ const c=twCh(); if(c.redo) tw.slip=!!(tw.cur&&tw.cur.miss>0
 function twChChip(){
   const c=twCh(), e=tw.enemy, W=(t,h)=>`<span class="pw" title="${h}">${t}</span>`, r=(e&&e.rushC||0)+(tw.phase==="rush"?0:1);
   return (c.tide?W(`いま ×${twTideX().toFixed(1)}`,"ラッシュの時間で、効果が変わる"):"")+(c.firstR?W(r<=1?`一番星 ×${c.firstR[0]}`:"一番星 おわり","戦闘の最初のラッシュだけ、効果が上がる"):"")+(c.cresc?W(`声 ×${(1+Math.min(c.cresc[1],c.cresc[0]*(r-1))).toFixed(2)}`,"ラッシュを重ねるほど、効果が上がる"):"")
-    +(c.glare?W(r%c.glare===0?"👁️ 次は眼力":`👁️ 眼力まで あと${c.glare-r%c.glare}`,`${c.glare}ラッシュごとに、敵の次の行動を止める`):"")+(c.redo&&tw.slip?W(`次の語 ×${c.redo}`,"ミスした次の語をノーミスで打つと、効果が上がる"):"")+(c.fear&&e&&e.daunt?W(`敵の攻撃 −${e.daunt}`,"敵の番ごとに下がっていく"):"");
+    +(c.glare?W((tw.glareN||0)>=c.glare-1?"👁️ 次は眼力":`👁️ 眼力まで あと${c.glare-(tw.glareN||0)}`,`${c.glare}ラッシュごとに、敵の次の行動を止める。数は次の戦闘に続く`):"")+(c.redo&&tw.slip?W(`次の語 ×${c.redo}`,"ミスした次の語をノーミスで打つと、効果が上がる"):"")+(c.fear&&e&&e.daunt?W(`敵の攻撃 −${e.daunt}`,"敵の番ごとに下がっていく"):"");
 }
 /* 四つ葉の紋: 攻撃・守り・時間・回復の葉。tw.leaf に、開いた葉を1ビットずつ */
 const TW_LEAF=["atk","blk","time","heal"], TW_LEAF_C=["#e8604a","#5a9cf0","#f2c23c","#7ccf4c"];
