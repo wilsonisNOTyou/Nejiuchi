@@ -3780,7 +3780,7 @@ body.towerbg #app{width:min(1000px,96vw); height:100vh; padding:.7rem 0 .6rem; b
 .tw-pick.sel{transform:translateY(-5px); border-color:#4f8a30; box-shadow:0 4px 0 #4f7a35, 0 0 0 3px rgba(185,226,140,.9), 0 10px 18px rgba(0,0,0,.3)}
 .tw-ov .box.path .tw-pick{width:17rem} .tw-ov .box.path .tw-pick .ic{position:relative; display:grid; place-items:center; width:6rem; height:5.6rem; font-size:4.4rem; line-height:1} .tw-ov .box.path .tw-pick .ic>*{grid-area:1/1; margin:0} .tw-ov .box.path .tw-pick .ic .tw-aura,.tw-ov .box.path .tw-pick .ic .tw-fx{display:none} .tw-ov .box.path .tw-pick .ic .tw-body{font-size:4.4rem}
 .tw-pick .en{display:block; margin-top:.2rem; padding-top:.2rem; border-top:1px dashed rgba(90,61,36,.35); font-size:.74rem; color:#3d2816}
-/* 札が多いとき(鍛える・間引く): 低い札を並べて、はみ出す分は中で送る */
+/* 札が多いとき(鍛える・くべる): 低い札を並べて、はみ出す分は中で送る */
 .tw-ov .box.pick{display:flex; flex-direction:column; max-height:100%; box-sizing:border-box}
 .tw-ov .box.pick>*{flex:none} .tw-ov .box.pick .tw-picks{flex:0 1 auto; min-height:0; overflow-y:auto; padding:.4rem .3rem .5rem}
 .tw-picks.many{display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); grid-auto-rows:max-content; align-content:start; gap:.55rem}
@@ -6908,7 +6908,7 @@ $("romaji").addEventListener("click",e=>{ const c=e.target.closest(".bq"); if(c 
    ?tower=1 で開いたときだけ、ホーム画面にボタンが出る(W キーでも入れる)。
    打ち込みラッシュ: 敵は次の行動を予告する。Enter でラッシュ(10秒)が始まり、砂時計が切れるまで語を連続で打つ。
    語には印(攻撃・守り・時間・回復…)が付いていて、どれを打つか(Space で飛ばす)が作戦になる。時間が切れたら敵の番。
-   戦闘のあとは報酬を3つから1つ(部品・印・その場の助け)。5階と10階のあとは焚き火(休む・鍛える・間引く)。11階はボス。
+   戦闘のあとは報酬を3つから1つ(部品・印・その場の助け)。5階と10階のあとは焚き火(休む・鍛える・エンチャント・くべる)。11階はボス。
    打鍵の判定はネジ打ちと同じ(setWord / handleKey)。数字はすべて TW_CONF で変えられる */
 const TW_ON = /[?&]tower=1(&|$)/.test(location.search) || window.TW_FORCE===true;
 const TW_CONF = {
@@ -6949,7 +6949,7 @@ const TW_CONF = {
     green: { nm:"グリーンネックレス", ic:"📿", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"greennecklace", hp:75, deal:8, d:"どの店にも顔がきく、市場の常連。緑の首飾りが目印。報酬を選んだあと、最大体力8と引き換えにもう1つもらえる(断ってもよい)。体力75" },
     silver: { nm:"シルバースター", ic:"⭐", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"silverstar", firstR:[2.5,1], d:"最初の一声に全部をかける、銀の星。戦闘の最初のラッシュは、すべての印の効果が2.5倍" },
     blue: { nm:"ブルーアマリリス", ic:"🌸", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blueamaryllis", hp:80, enStart:2, startEn:["atk"], d:"となりの子までよく育ててしまう、青い花。エンチャントが、はじめからLv2で付く。攻撃にエンチャントが1つ付いて始まる。体力80" },
-    black: { nm:"ブラックベルベット", ic:"🎀", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blackvelvet", hp:80, long:2, allX:2.2, d:"床まで響く低い声の、帽子にリボンを巻いた紳士。長い言葉ばかり出るかわりに、1語の重みがちがう。すべての印の効果が2.2倍。体力80" },
+    black: { nm:"ブラックベルベット", ic:"🎀", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"blackvelvet", hp:80, long:2, allX:2.2, d:"床まで響く低い声の、蝶ネクタイの翼をもつコウモリ。長い言葉ばかり出るかわりに、1語の重みがちがう。すべての印の効果が2.2倍。体力80" },
     navy: { nm:"ネイビーブルー", ic:"🦉", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"navyblue", clean:[1.5,0.8], d:"どんなに小さな音でも、まちがえた音は聴き逃さないフクロウ。ノーミスで打った語は効果が1.5倍、ミスした語は0.8倍" },
     brown: { nm:"ブラウンアイズ", ic:"👁️", missDown:0.10, freeMiss:0, typeMul:1, choices:4, start:[], own:"browneyes", tide:[1,0.02,1.2], glare:4, d:"何があってもあわてない、茶色の牧羊犬。4ラッシュごとに、眼力で敵の次の行動を止める(カウントは次の戦闘に持ち越し)。ラッシュが進むほど、印の効果が1.2倍まで上がる" },
   },
@@ -7036,7 +7036,7 @@ const TW_CONF = {
   },
   enWm: 0.15,                  // エンチャントを取ると、付けた印がこの割合だけ出やすくなる
   tryOn: false,             // 様子見のものも報酬に出す
-  camp: { heal:0.3, cullX:0.15 },       // 焚き火で休むと、最大体力の30%戻る
+  camp: { heal:0.3, burnLv:2 },       // 焚き火で休むと、最大体力の30%戻る / 印をくべると、ほかのもの1つの Lv が2上がる
   dexAll: true,             // 試作のあいだは、図鑑を全部見せる(出すときは false に)
   charaAll: true,           // 試作のあいだは、キャラを全員選べる(出すときは false に。need のキャラで全員登頂すると解放)
   eliteFrom: 3, eliteRate: 0.1, shigoRate: 0.01,   // この階から、ときどき「じまん」の個体(たいりょくじまん: 体力1.3倍 / いかりじまん: 毎ターン攻撃+1)。倒すと報酬が1つ多い。シゴデキ(1ターンに2回行動)は2階から1%
@@ -7328,7 +7328,7 @@ const TW_PIX={
   green:{ line:"#0e2416", pal:{ g:"#2f9a5a", G:"#66cf86", d:"#1c6a3c", y:"#ffd04a", k:"#0e2416", w:"#ffffff", e:"#3ce0a0", E:"#c0ffe4", o:"#f08a30", p:"#ff9aa0", l:"#d8f4c0" }, map:[".......G........","......GGg.......",".....GGGGg......","....gGGGGGg.....","...gGwwGGwwg....","...gGwkGGkwg....","...gGwkGGkwg....","...gpGooooGpg...","...gGGGooGGGg...","..geEeEeEeEeg...",".ggGlllllllGgg..",".gdGlllEEllGdg..",".gdGlllellllGdg.","..dgGllllllGgd..","....gggggggg.dd.","....oo...oo....."] },
   silver:{ line:"#161a28", pal:{ s:"#c4ccda", S:"#eef3fb", d:"#7a869c", k:"#161a28", p:"#ffa8b4", y:"#ffe680", b:"#4a5a8a", w:"#ffffff" }, map:[".......SS.......",".......SS.......","......SSss......","......SSss......",".....SSSSss.....","SSSSSSSSSSssssss",".SSSSSSSSSSssss.","..SSkkSSkkssss..","...SkkSSkkssd...","...pSSSSSSssp...","...SSSkkkSssd...","..SSSSSkSssssd..","..SSSSsssssssd..",".SSSss....ssssd.",".Sss........ssd.","sd............dd"] },
   blue:{ line:"#141c38", pal:{ b:"#2a62d8", B:"#5c96ff", l:"#b4d4ff", y:"#ffe066", s:"#ffe8d6", k:"#141c38", p:"#ffa0b4", g:"#3a9048", G:"#74cc68", w:"#ffffff" }, map:[".......bb.......","..bb..bBBb..bb..","..bBb.bBBb.bBb..","..bBBbBllBbBBb..","...bBllssllBb...",".bbBlssssssBBbb.",".bBBskssssksBBb.",".bBlskssssksBBb.","..bBpssssssplb..","...bBsskkssBb...","....bbyyyybb....",".G....gGg....G..",".GGg.gGGGg.gGG..","..GGggGGGggGG...","....g.GGG.g.....",".....gg.gg......"] },
-  black:{ line:"#0a0610", pal:{ k:"#1a1622", K:"#38304a", s:"#f0cdb4", S:"#d8a88c", e:"#1a1020", p:"#c87868", r:"#b01e3c", R:"#ee5a78", w:"#f4eefc", g:"#e8c050" }, map:["....kkkkkkkk....","....kKKkkkkk....","....kKkkkkkk....","....rrrrrrrRR...","..kkkkkkkkkkRk..","...ksssssssk....","...skkssskks....","...sekssseks....","...ssssSssss....","...sskkkkkss....","....ssspss......","..kkkRrrRkkk....",".kKKkwRRwkKKk...",".kKkkkwwkkkKk...",".kskkkggkkksk...",".kkkkkkkkkkkk..."] },
+  black:{ line:"#0a0610", pal:{"a":"#4b4656","b":"#1d1828","c":"#090414","d":"#40365a","e":"#c87898","f":"#00000a","g":"#f6f1fb","h":"#120c18","i":"#cbbcd8","j":"#a6a6ba","k":"#5c5c70","l":"#454556","m":"#2c2440","n":"#0c0c10","o":"#c8c8d8","p":"#8a8a9a","q":"#22222a","r":"#33333d"}, map:["....aaaa................aaaa....","....bbbc................bbbc....","....bbddaa............aabbbc....","....bbddbc............bbbbbc....","....bbeebbaaaaaaaaaaaabbeebc....","....ffeebbbbbbbbbbbbbbbbeeff....","......bbddddbbbbbbbbbbbbbc......","......bbddddbbbbbbbbbbbbbc......","......bbggggbbbbbbbbggggbc......","......bbggggbbbbbbbbggggbc......","......bbhhggbbbbbbbbgghhbc......","......bbhhggbbbbbbbbgghhbc......","......bbbbggiiiiiiiiggbbbc......","......ffbbggiiiiiiiiggbbff......","........bbbbbbbbbbbbbbbc........","........ffffffffffffffff........","jj.........dddddddddd.........jj","kkjj.......dddddddddd.......jjll","kkkkjj.....dddddddddd.....jjllll","kkkkkkjj...mmmmmmmmmm...jjllllll","kkkkkkkkjj.mmmmmmmmmm.jjllllllll","kkkkkkkkkkjjmmnnnnmmjjllllllllll","kkkkkkkkkkkkjnopnnnjllllllllllll","kkkkkkkkkkkkknnnnnnlllllllllllll","kkkkkkkkkkkkqnnnnnnqllllllllllll","kkkkkkkkkkqq..nnnn..qqllllllllll","kkkkkkkkqq..qq....rr..qqllllllll","kkkkkkqq....qq....rr....qqllllll","kkkkqq.....qq......rr.....qqllll","kkqq.......qq......rr.......qqll","qq........qq........rr........qq","..........qq........rr.........."] },
   navy:{ line:"#0a0e24", pal:{ b:"#182c6c", B:"#2a4ca8", l:"#8ab0ee", w:"#f4f8ff", e:"#e0a828", E:"#ffe28a", k:"#0a0e24", n:"#f0a040", p:"#f0a0b8", g:"#4a6a3a" }, map:["................","..bb........bb..","..bBbbbbbbbbBb..","..bBBBBBBBBBBb..",".bBwwwwBBwwwwBb.",".bwweewwwweewwb.",".bweEkewwekEewb.",".bwekkewwekkewb.",".bwweewwwweewwb.",".bBwwwwnnwwwwBb.",".bBBpBlnnlBpBBb.","..bBBllkkllBBb..","..bbBllllllBbb..",".bbBlllllllllBb.","..bbbllllllbbb..","...bbb....bbb..."] },
   brown:{ line:"#1c0e06", pal:{ b:"#6e4020", B:"#9a6236", l:"#c89058", w:"#fff6e8", W:"#e4d2bc", k:"#1c0e06", e:"#b8701c", n:"#24140c", r:"#3f7a56" }, map:["................","..bb.......bb...",".bBBb.....bBBb..",".bBBBbwwwbBBBb..",".bbBBBBwBBBBbb..","..bBBBBwBBBBb...","..bkkkBwBkkkb...","..bwekBwBkewb...","..bBBBwwwBBBb...","...bwwnnnwwb....","...bwwwnwwwb....","....wwkkkww.....","...brrrrrrrb..b.","..bBwwwwwwwBb.bb","..bBwwwwwwwBbbB.","..bwwbbwbbwwbb.."] },
   /* リュウテイ: モンスター リーグ ファクトリーの絵(紫の体・金の冠・赤い目・両わきの黒い翼)を、32×32 で描き直したもの */
@@ -7773,7 +7773,7 @@ function twHow(){
     <p class="sub">敵の頭の上に「次の行動」が出ます。見てから <span class="kbdh">Enter</span> でラッシュ開始。${TW_CONF.rush}秒の砂時計が切れるまで、流れてくる語を打ち続けます。</p>
     <p class="sub">語には印が付いていて、打ち切ると効果が出ます(⚔️ 攻撃・🛡️ 守り・⏳ 時間・✨ 回復 …)。📘 英単語・📝 穴埋めの印は、打たずに <span class="kbdh">1</span>〜<span class="kbdh">4</span> で答えます。要らない語は <span class="kbdh">Space</span> で飛ばせます(−${TW_CONF.skipCost}秒)。</p>
     <p class="sub">ノーミスで打ち続けると攻撃が上がり、速く打つほど威力が上がります。ミスすると、続いた数は0に戻ります。</p>
-    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。5階と10階の手前には分かれ道があり、じまんの個体と戦う道を選ぶと、報酬を1つ多く選べます。5階と10階のあとは焚き火で、休む・鍛える・エンチャント・間引くから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
+    <p class="sub">敵を倒すと、報酬を1つ選べます(部品・エンチャント・新しい印・印の強化)。5階と10階の手前には分かれ道があり、じまんの個体と戦う道を選ぶと、報酬を1つ多く選べます。5階と10階のあとは焚き火で、休む・鍛える・エンチャント・くべるから1つ。<span class="kbdh">Tab</span> で、今の印と部品をいつでも見られます。</p>
     <p class="sub">エンチャントは、攻撃・守り・時間・回復の印に${TW_ENCH_MAX}つまで付けられます。同じものをもう一度取ると強くなります。</p>
     <p class="sub">途中でやめても、つぎに入口から「つづきから」で続きを登れます(ラッシュの途中でやめたときは、そのラッシュは時間切れになります)。</p>
     ${twBackBtn()}`);
@@ -8287,9 +8287,9 @@ function twCloverX(k){
   }
   return 1+twCloverRate();
 }
-/* すべての印にかかる倍率: 一番星・四つ葉の紋・順番の切符・目利きの目・早口・間引き */
+/* すべての印にかかる倍率: 一番星・四つ葉の紋・順番の切符・目利きの目・早口 */
 function twAllX(k,it){
-  const e=tw.enemy; let x=(1+(e.star||0))*(1+(tw.cullX||0));
+  const e=tw.enemy; let x=1+(e.star||0);
   x*=twChX();
   if(twRel("yottsu")) x*=twCloverX(k);
   if(twRel("mekiki")) x*=1+0.1*twRel("mekiki")*twEnOf(k).length;
@@ -8495,8 +8495,12 @@ function twPick(i){
     if(o.k==="attach") return twAttach();
   }
   if(tw.phase==="forge"){
-    if(o.t==="camp") return twCamp();   // 戻る(背水の名前 back とまぎれないように、種類で見る)
-    if(o.t==="relic"){ tw.relics[o.k]++; twDexLv("r",o.k,tw.relics[o.k]); } else if(o.t==="enchf"){ tw.ench[TW_ENCH[o.k].on][o.k]++; twDexLv("m",o.k,twEnLv(o.k)); } else { tw.marks[o.k].lv++; tw.marks[o.k].wm*=1.3; twDexLv("m",o.k,tw.marks[o.k].lv); }   // 印は、報酬の「印の強化」と同じ
+    const B=tw.burn, n=B?C.camp.burnLv:1;
+    if(o.t==="camp") return B ? twCull() : twCamp();   // 戻る(背水の名前 back とまぎれないように、種類で見る)
+    if(B){ tw.marks[B].on=false; tw.burn=null; twFloat(`🔥 ${C.marks[B].nm}の印をくべた`,"me atk"); }
+    if(o.t==="relic"){ tw.relics[o.k]+=twForgeN(o.k,n); twDexLv("r",o.k,tw.relics[o.k]); }
+    else if(o.t==="enchf"){ const g=tw.ench[TW_ENCH[o.k].on], m=TW_ENCH[o.k].max; g[o.k]=m?Math.min(m,g[o.k]+n):g[o.k]+n; twDexLv("m",o.k,twEnLv(o.k)); }
+    else { tw.marks[o.k].lv+=n; tw.marks[o.k].wm*=Math.pow(1.3,n); twDexLv("m",o.k,tw.marks[o.k].lv); }   // 印は、報酬の「印の強化」と同じ
     return twCampDone();
   }
   if(tw.phase==="attach"){
@@ -8505,8 +8509,7 @@ function twPick(i){
   }
   if(tw.phase==="cull"){
     if(o.t==="camp") return twCamp();   // 戻る(背水の名前 back とまぎれないように、種類で見る)
-    tw.marks[o.k].on=false; tw.cullX=(tw.cullX||0)+TW_CONF.camp.cullX;   // 残った印は、よく育つ
-    return twCampDone();
+    tw.burn=o.k; return twForge();   // くべる印を決めた。次に、鍛えるものを選ぶ(選ぶまでは、くべない)
   }
 }
 /* 報酬を1つ選び終えた */
@@ -8532,30 +8535,33 @@ function twPickDone(o){
 const twCampHeal = () => twRel("ring") ? 1 : TW_CONF.camp.heal;
 function twCampDone(){ if(tw.campLeft>0){ tw.campLeft--; return twCamp(); } return twNextFloor(); }
 function twCamp(){
-  tw.phase="camp"; twRunSave("camp");
+  tw.phase="camp"; tw.burn=null; twRunSave("camp");
   const C=TW_CONF;
   twShowPick("🔥 焚き火", tw.campLeft>0 ? `あと${tw.campLeft+1}回選べます` : twRel("ring") ? "あと1回選べます" : "ひと息つける。1つだけ選べます", [
     { t:"camp", k:"rest",  v:{ ic:"😴", nm:"休む",   tag:"焚き火", d:twRel("ring") ? "体力が全部戻る" : `体力が最大の${Math.round(C.camp.heal*100)}%(${Math.round(tw.maxHp*C.camp.heal)})戻る` } },
     { t:"camp", k:"forge", v:{ ic:"🔨", nm:"鍛える", tag:"焚き火", d:"部品・エンチャント・印から1つ選んで、強くする" } },
     { t:"camp", k:"attach", v:{ ic:"✨", nm:"エンチャント", tag:"焚き火", d:"エンチャント3つから、1つ選んで付ける" } },
-    { t:"camp", k:"cull",  v:{ ic:"✂️", nm:"間引く", tag:"焚き火", d:`印を1つ選んで、出なくする(攻撃の印は除く)。残った印の効果が +${Math.round(C.camp.cullX*100)}%` } },
+...(twBurnOk() ? [{ t:"camp", k:"cull",  v:{ ic:"🔥", nm:"くべる", tag:"焚き火", d:`印を1つ火にくべて、ほかのもの1つを一気に Lv+${C.camp.burnLv} 鍛える(くべた印は出なくなる。攻撃の印はくべられない)` } }] : []),
   ]);
   twRenderAll();
 }
+/* 鍛えられるもの。n は上がる Lv、burn はくべる印(その印と、付いているものは選べない) */
 function twForge(){
   tw.phase="forge";
-  const C=TW_CONF, opts=[];
-  for(const k of Object.keys(tw.relics)){ const R=C.relics[k], l=tw.relics[k]; if(R.max && l>=R.max) continue; opts.push({ t:"relic", k, v:{ ic:R.ic, nm:`${R.nm} Lv${l}→${l+1}`, tag:"部品", d:`<span class="now">今: ${twRelD(k,l)}</span><span class="up">鍛えると: ${twRelicUp(k,l)}</span>` } }); }
-  for(const k of Object.keys(C.marks)) if(tw.marks[k].on){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+1}`, tag:"印", d:twForgeTxt(M)+"・出やすさ +30%"+twEnTag(k) } }); }
-  for(const k of twEnList()){ const l=twEnLv(k), E=TW_ENCH[k]; if(l && !twEnMax(k)) opts.push({ t:"enchf", k, v:{ ic:E.ic, nm:`${E.nm} Lv${l}→${l+1}`, tag:`${C.marks[E.on].nm}に付いている`, d:`<span class="now">今: ${twEnD(k,l)}</span><span class="up">鍛えると: ${twEnD(k,l+1)}</span>` } }); }
-  opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
-  twShowPick("🔨 鍛える", "強くするものを1つ", opts);
+  const C=TW_CONF, opts=[], B=tw.burn, n=B?C.camp.burnLv:1, U=t=>`<span class="up">${B?"くべると":"鍛えると"}: ${t}</span>`;
+  for(const k of Object.keys(tw.relics)){ const R=C.relics[k], l=tw.relics[k], g=twForgeN(k,n); if(g<1) continue; opts.push({ t:"relic", k, v:{ ic:R.ic, nm:`${R.nm} Lv${l}→${l+g}`, tag:"部品", d:`<span class="now">今: ${twRelD(k,l)}</span>${U(B?twRelD(k,l+g):twRelicUp(k,l))}` } }); }
+  for(const k of Object.keys(C.marks)) if(tw.marks[k].on && k!==B){ const M=C.marks[k], l=tw.marks[k].lv; opts.push({ t:"markf", k, v:{ ic:M.ic, nm:`${M.nm}の印 Lv${l}→${l+n}`, tag:"印", d:twForgeTxt(M,n)+`・出やすさ +${Math.round((Math.pow(1.3,n)-1)*100)}%`+twEnTag(k) } }); }
+  for(const k of twEnList()){ const l=twEnLv(k), E=TW_ENCH[k]; if(!l || E.on===B) continue; const g=E.max?Math.min(n,E.max-l):n; if(g>0) opts.push({ t:"enchf", k, v:{ ic:E.ic, nm:`${E.nm} Lv${l}→${l+g}`, tag:`${C.marks[E.on].nm}に付いている`, d:`<span class="now">今: ${twEnD(k,l)}</span>${U(twEnD(k,l+g))}` } }); }
+  opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:B?"くべる印を選び直す":"焚き火の選択に戻る" } });
+  twShowPick(B?"🔥 くべる":"🔨 鍛える", B?`${C.marks[B].nm}の印をくべて、一気に Lv+${n} 鍛えるものを1つ`:"強くするものを1つ", opts);
 }
+const twForgeN = (k,n) => { const m=TW_CONF.relics[k].max; return m ? Math.min(n,m-tw.relics[k]) : n; };
+const twBurnOk = () => Object.keys(TW_CONF.marks).some(k=>k!=="atk" && tw.marks[k].on);
 function twCull(){
-  tw.phase="cull";
-  const C=TW_CONF, opts=Object.keys(C.marks).filter(k=>k!=="atk" && tw.marks[k].on).map(k=>{ const M=C.marks[k]; return { t:"cullm", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"間引く", d:twMd(M)+(twEnOf(k).length?twEnTag(k)+`<span class="up">間引くと、付けたものも働かなくなる</span>`:"") } }; });
+  tw.phase="cull"; tw.burn=null;
+  const C=TW_CONF, opts=Object.keys(C.marks).filter(k=>k!=="atk" && tw.marks[k].on).map(k=>{ const M=C.marks[k]; return { t:"cullm", k, v:{ ic:M.ic, nm:`${M.nm}の印`, tag:"くべる", d:twMd(M)+(twEnOf(k).length?twEnTag(k)+`<span class="up">くべると、付けたものも働かなくなる</span>`:"") } }; });
   opts.push({ t:"camp", k:"back", v:{ ic:"↩️", nm:"戻る", tag:"", d:"焚き火の選択に戻る" } });
-  twShowPick("✂️ 間引く", `出なくする印を1つ。残った印の効果が +${Math.round(C.camp.cullX*100)}%`, opts);
+  twShowPick("🔥 くべる", "火にくべる印を1つ。次に、鍛えるものを選ぶ", opts);
 }
 /* 焚き火でエンチャントを付ける: エンチャント3つから1つ */
 function twAttach(){
@@ -9015,7 +9021,7 @@ function twKey(e){
     if(k==="ArrowLeft"||k==="ArrowRight"){ e.preventDefault(); twPickMove(k==="ArrowRight"?1:-1); return; }
     if(k==="ArrowUp"||k==="ArrowDown"){ e.preventDefault(); twPickRow(k==="ArrowDown"?1:-1); return; }
     if(k==="Enter"){ e.preventDefault(); twPick(tw.sel); return; }
-    if(k==="Escape"){ e.preventDefault(); if(["forge","cull","attach"].includes(tw.phase)) twCamp(); else twQuit(); return; }
+    if(k==="Escape"){ e.preventDefault(); if(tw.phase==="forge" && tw.burn) twCull(); else if(["forge","cull","attach"].includes(tw.phase)) twCamp(); else twQuit(); return; }
     return;
   }
   if(tw.phase==="dbg" && k==="Escape"){ e.preventDefault(); twDbgDex(); return; }
