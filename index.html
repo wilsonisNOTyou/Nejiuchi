@@ -7045,7 +7045,7 @@ const TW_CONF = {
      そのほか(fog rev roll drunk long spore bite swap mirror sticky fast ojama party dry)は妨害。続く長さは TW_DEB_T。
      固有の行動(妨害)は、1ターン目の先制で使う。
      ryutei はモンスターリーグ ファクトリーからのゲスト。teiou(ていおうざん)は守りを無視する大技。
-     traits の常時効果: thorn 攻撃の語を当てると、自分が v ダメージ / pack 2ターンごとに仲間が来て守り v / rage 体力が半分を切ると攻撃1.5倍 / boom 倒すと、最大体力の v% のダメージ / regen 敵の番ごとに最大体力の v% 回復 / armor 敵の番ごとに守り v / grow 敵の番ごとに攻撃 +v / leech 与えたダメージの v% 回復 / guard 戦闘ごとに、はじめの v 回の攻撃を無効 */
+     traits の常時効果: thorn 攻撃の語を当てると、自分が v ダメージ / pack 2ターンごとに仲間が来て守り v / rage 体力が半分を切ると攻撃1.5倍 / boom 倒すと、最大体力の v% のダメージ(守りで防げる) / regen 敵の番ごとに最大体力の v% 回復 / armor 敵の番ごとに守り v / grow 敵の番ごとに攻撃 +v / leech 与えたダメージの v% 回復 / guard 戦闘ごとに、はじめの v 回の攻撃を無効 */
   pool1: ["rust","crow","nut","frog","tokuri","worm","shroom","rat","chame","ladybug","hedge","ant"],
   pool2: ["bat","drop","slime","clock","ojama","tanuki","bignut","tanzaku","shadow","cherry","fox","spider","parrot","bee","chestnut"],
   bosses: ["core","barrel","snake","ryutei"],
@@ -7076,7 +7076,7 @@ const TW_CONF = {
     hedge:  { nm:"針ネズミ",         ic:"🦔", hp:0.95, traits:{ thorn:1 }, moves:[ {k:"atk",v:8}, {k:"blk",v:8}, {k:"atk",v:5,n:2} ] },
     ant:    { nm:"群れアリ",         ic:"🐜", hp:0.9, traits:{ pack:10, packStr:2 }, moves:[ {k:"atk",v:4,n:3}, {k:"atk",v:9} ] },
     bee:    { nm:"怒りバチ",         ic:"🐝", hp:1.0, traits:{ rage:true }, moves:[ {k:"atk",v:7,n:2}, {k:"atk",v:12}, {k:"blk",v:10} ] },
-    chestnut:{ nm:"はぜ栗",          ic:"🌰", hp:1.05, traits:{ boom:10 }, moves:[ {k:"atk",v:11}, {k:"blk",v:12}, {k:"atk",v:13} ] },
+    chestnut:{ nm:"はぜ栗",          ic:"🌰", hp:1.05, traits:{ boom:30 }, moves:[ {k:"atk",v:11}, {k:"blk",v:12}, {k:"atk",v:13} ] },
     core:   { nm:"千年の芯",         ic:"🌳", boss:true, hp:1.15, traits:{ phases:true }, moves:[ {k:"atk",v:14}, {k:"blk",v:16}, {k:"atk",v:9,n:2}, {k:"steal",v:3} ] },
     barrel: { nm:"大酒呑みの古樽",   ic:"🛢️", boss:true, hp:1.0, traits:{ booze:true }, moves:[ {k:"atk",v:12}, {k:"atk",v:8,n:2}, {k:"heal",v:6}, {k:"atk",v:16} ] },
     ryutei: { nm:"リュウテイ",       ic:"🐉", boss:true, guest:true, hp:1.05, traits:{ rage:true }, moves:[ {k:"awe"}, {k:"teiou",v:11}, {k:"str",v:3}, {k:"atk",v:10,n:2}, {k:"teiou",v:11}, {k:"blk",v:18} ] },
@@ -7786,7 +7786,7 @@ function twRunClear(){ try{ localStorage.removeItem(TW_SAVE); }catch(e){} }
 function twRunSave(sp){
   if(!tw) return;
   try{
-    const o=Object.assign({}, tw, { v:1, sp, used:[...tw.used], seen:[...tw.seen], cur:null, q:[], raf:0, info:false });
+    const o=Object.assign({}, tw, { v:1, sp, used:[...tw.used], seen:[...tw.seen], cur:null, q:[], raf:0, info:false, lastShow:null });
     delete o.gen;
     localStorage.setItem(TW_SAVE, JSON.stringify(o));
   }catch(e){}
@@ -8355,9 +8355,10 @@ function twKill(){
   const C=TW_CONF;
   cancelAnimationFrame(tw.raf);
   const bm=tw.enemy.traits.boom;
-  if(bm && !tw.enemy.boomed){   // 道連れ: 倒れるときに、はぜる(守りでは防げない)
-    tw.enemy.boomed=true; const n=Math.max(1,Math.round(tw.maxHp*bm/100)); tw.hp=Math.max(0,tw.hp-n);
-    twFloat(`💥−${n}`,"me atk"); twMeShake(); twFlash(); sndPenalty(); twBanner("💥 ぱちん!", "morph", `${tw.enemy.nm}がはぜた`);
+  if(bm && !tw.enemy.boomed){   // 道連れ: 倒れるときに、はぜる(残っている守りで防げる)
+    tw.enemy.boomed=true; const n0=Math.max(1,Math.round(tw.maxHp*bm/100)), b=Math.min(tw.blk||0,n0), n=n0-b; tw.blk-=b; tw.hp=Math.max(0,tw.hp-n);
+    twFloat((b?`🛡️${b} `:"")+`💥−${n}`,"me atk"); if(n){ twMeShake(); twFlash(); sndPenalty(); } else beep(700,.1,"triangle",.05);
+    twBanner("💥 ぱちん!", "morph", n ? `${tw.enemy.nm}がはぜた${b?`(守りで ${b} 防いだ)`:""}` : `${tw.enemy.nm}がはぜたが、守りで受けきった`);
     if(tw.hp<=0 && twEnd(false)) return;
   }
   tw.cur=null; tw.q=[]; tw.debs={}; twDebSync(); tw.rootBlk=0;
@@ -8385,13 +8386,14 @@ function twEnRewards(n, relics, newm, upm){
 /* ランダムなエンチャントを1つ付ける(空きがなければ何もしない) */
 function twEnRandom(on){ const no=twCh().noMarks||[], ks=Object.keys(TW_ENCH).filter(k=>twStOk(TW_ENCH[k]) && twRare("e",k)!=="l" && (!on||TW_ENCH[k].on===on) && !no.includes(TW_ENCH[k].on) && !(twCh().noItems||[]).includes(k) && !twEnLv(k) && twEnOf(TW_ENCH[k].on).length<twEnCap()); if(ks.length) twEnAdd(ks[Math.floor(Math.random()*ks.length)]); }
 /* エンチャントを付ける。2つ付いていたら、入れ替える相手を選ばせて true を返す */
+const twEnFull = k => { const g=tw.ench[TW_ENCH[k].on]; return !g[k] && Object.keys(g).length>=twEnCap(); };
 function twEnAdd(k){
-  const g=tw.ench[TW_ENCH[k].on]; twDex("m",k); tw.marks[TW_ENCH[k].on].wm*=1+(TW_CONF.enWm||0);
-  if(g[k]){ g[k]++; twDexLv("m",k,g[k]); return false; }
-  if(Object.keys(g).length<twEnCap()){ g[k]=twCh().enStart||1; return false; }
+  const g=tw.ench[TW_ENCH[k].on]; twDex("m",k);
+  if(!twEnFull(k)){ tw.marks[TW_ENCH[k].on].wm*=1+(TW_CONF.enWm||0); if(g[k]){ g[k]++; twDexLv("m",k,g[k]); } else g[k]=twCh().enStart||1; return false; }
+  tw.enBack={ opts:tw.lastShow.opts, title:tw.lastShow.title, sub:tw.lastShow.sub };   // 選び直すときに戻る画面
   tw.phase="enswap"; tw.enNew=k;
   const M=TW_CONF.marks, E=TW_ENCH, on=E[k].on, opts=Object.keys(g).map(x=>({ t:"enout", k:x, v:{ ic:E[x].ic, nm:`${E[x].nm}${g[x]>1?` Lv${g[x]}`:""} を外す`, tag:`${M[on].nm}の印`, d:twEnD(x,g[x]) } }));
-  opts.push({ t:"enout", k:"", v:{ ic:"↩️", nm:"付けない", tag:"", d:`${E[k].nm}をあきらめる` } });
+  opts.push({ t:"enout", k:"", v:{ ic:"↩️", nm:"選び直す", tag:"", d:"付けずに、前の選択に戻る" } });
   twShowPick(`${M[on].nm}の印には、${twEnCap()}つまで`, `${E[k].nm}(${twEnD(k,1)})を付ける代わりに、外すものを選ぶ`, opts); return true;
 }
 function twRewardOpts(){
@@ -8412,7 +8414,7 @@ function twOptHTML(o){
   return { ic:"?", nm:"?", tag:"", d:"" };
 }
 function twShowPick(title, sub, opts){
-  tw.opts=opts; tw.sel=0;
+  tw.opts=opts; tw.sel=0; tw.lastShow={ title, sub, opts };
   twOv(`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="tw-now">${twNowHTML()}</div><div class="tw-picks${opts.length>6?" many":""}">${opts.map((o,i)=>{ const h=twOptHTML(o); return `<button type="button" class="tw-pick${i===0?" sel":""}${h.rar?" rar-"+h.rar:""}" data-act="pick" data-v="${i}" tabindex="-1"><span class="k">${i+1}</span><span class="tag">${h.tag}</span><span class="ic">${h.icH||twIcon(h.ic)}</span><b>${h.nm}</b><span class="d">${h.d}</span></button>`; }).join("")}</div>
     <p class="sub">${window.IS_MOBILE?"タップで選ぶ":`<span class="kbdh">1</span>〜<span class="kbdh">${Math.min(9,opts.length)}</span> か ${opts.length>6?"←→↑↓":"←→"} と <span class="kbdh">Enter</span> で選ぶ(クリックでも選べます)`} ・ <button type="button" class="tw-mini" data-act="info" tabindex="-1">今の印と部品 <span class="kbdh">Tab</span></button></p>`);
   $("twOvBox").classList.add("wide","pick");
@@ -8471,11 +8473,12 @@ function twPick(i){
     return twArrive();
   }
   if(tw.phase==="reward"){
-    if(tw.dealing){ tw.dealing=false; if(o.t==="no") return twPickDone(o); const v=twCh().deal; tw.maxHp-=v; tw.hp=Math.min(tw.hp,tw.maxHp); twFloat(`最大体力 −${v}`,"me atk"); }
+    if(o.t==="ench" && twEnFull(o.k)){ twEnAdd(o.k); tw.enFrom=o; return; }   // 入れ替え: 決めるまでは、取引の体力も減らさない
+    if(tw.dealing){ if(o.t==="no"){ tw.dealing=false; return twPickDone(o); } twDealPay(); }
     if(o.t==="relic"){ tw.relics[o.k]=(tw.relics[o.k]||0)+1; twDex("r",o.k); twRelicGot(o.k); }
     else if(o.t==="mark"){ tw.marks[o.k].on=true; twDex("m",o.k); }
     else if(o.t==="up"){ tw.marks[o.k].lv++; tw.marks[o.k].wm*=1.3; twDexLv("m",o.k,tw.marks[o.k].lv); }
-    else if(o.t==="ench"){ if(twEnAdd(o.k)){ tw.enFrom=o; return; } }
+    else if(o.t==="ench") twEnAdd(o.k);
     else if(o.t==="boon"){
       const B=C.boons[o.k];
       if(o.k==="sand") tw.rushBase+=B.v;
@@ -8485,7 +8488,13 @@ function twPick(i){
     return twPickDone(o);
   }
   if(tw.phase==="enswap"){   // エンチャントの入れ替え
-    const g=tw.ench[TW_ENCH[tw.enNew].on]; if(o.k){ delete g[o.k]; g[tw.enNew]=twCh().enStart||1; }
+    const E=TW_ENCH[tw.enNew], g=tw.ench[E.on], B=tw.enBack; tw.enBack=null;
+    if(!o.k){   // 選び直す: 何も使わずに、前の画面へ戻る
+      if(tw.enCamp){ tw.enCamp=false; return twAttach(); }
+      tw.enFrom=null; tw.phase="reward"; return twShowPick(B.title,B.sub,B.opts);
+    }
+    delete g[o.k]; g[tw.enNew]=twCh().enStart||1; tw.marks[E.on].wm*=1+(C.enWm||0);
+    if(tw.dealing) twDealPay();
     if(tw.enCamp){ tw.enCamp=false; return twCampDone(); }
     tw.phase="reward"; return twPickDone(tw.enFrom);
   }
@@ -8513,6 +8522,8 @@ function twPick(i){
     tw.burn=o.k; return twForge();   // くべる印を決めた。次に、鍛えるものを選ぶ(選ぶまでは、くべない)
   }
 }
+/* 首飾りの取引の代償を払う */
+function twDealPay(){ tw.dealing=false; const v=twCh().deal; tw.maxHp-=v; tw.hp=Math.min(tw.hp,tw.maxHp); twFloat(`最大体力 −${v}`,"me atk"); }
 /* 報酬を1つ選び終えた */
 function twDealShow(o){ const v=twCh().deal; twShowPick("📿 もう1つ、取引できる", `最大体力 ${v} と引き換えに、もう1つもらえる(最大体力 ${tw.maxHp} → ${tw.maxHp-v})。取引しなくてもよい`, o); }
 function twPickDone(o){
@@ -8645,7 +8656,7 @@ function twPassiveTxt(tr,e){
   if(tr.thorn) o.push(`🦔 トゲ: 攻撃の語を当てると、自分が${tr.thorn}ダメージ`);
   if(tr.pack) o.push(`🐜 群れ: 2ターンごとに仲間が来て、守り ${v(tr.pack)}${tr.packStr?`・攻撃 +${tr.packStr}`:""}`);
   if(tr.rage) o.push(`💢 怒り: 体力が半分を切ると、攻撃が1.5倍`);
-  if(tr.boom) o.push(`💥 道連れ: 倒れるときに、最大体力の${tr.boom}%のダメージ(守りでは防げない)`);
+  if(tr.boom) o.push(`💥 道連れ: 倒れるときに、最大体力の${tr.boom}%のダメージ(守りで防げる)`);
   if(tr.leech) o.push(`🩸 吸血: 与えたダメージの${tr.leech}%回復`);
   if(tr.guard) o.push(`🫧 身代わり: 戦闘のはじめの攻撃${tr.guard>1?tr.guard+"回":""}は効かない${e&&e.guard===0?"(もう使った)":""}`);
   return o;
